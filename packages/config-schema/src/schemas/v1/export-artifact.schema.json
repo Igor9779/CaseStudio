@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/export-artifact.schema.json",
+  "title": "ExportArtifact",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ExportArtifact"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "format": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/CadFormat"
+    },
+    "targetRole": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "status": {
+      "enum": ["completed", "failed", "skipped"]
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "relativePath": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/RelativePath"
+    },
+    "byteSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "sha256": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+    },
+    "error": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/BuildDiagnostic"
+    }
+  },
+  "required": ["type", "schemaVersion", "format", "targetRole", "status", "unit"],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/RelativePath"
+              },
+              "byteSize": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Count"
+              },
+              "sha256": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+              }
+            },
+            "required": ["relativePath", "byteSize", "sha256"]
+          },
+          {
+            "not": {
+              "type": "object",
+              "anyOf": [
+                {
+                  "properties": {
+                    "error": true
+                  },
+                  "required": ["error"]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "enum": ["failed", "skipped"]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "type": "object",
+          "anyOf": [
+            {
+              "properties": {
+                "relativePath": true
+              },
+              "required": ["relativePath"]
+            },
+            {
+              "properties": {
+                "byteSize": true
+              },
+              "required": ["byteSize"]
+            },
+            {
+              "properties": {
+                "sha256": true
+              },
+              "required": ["sha256"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/BuildDiagnostic"
+          }
+        },
+        "required": ["error"]
+      }
+    }
+  ]
+}

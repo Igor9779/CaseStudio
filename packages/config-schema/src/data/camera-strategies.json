@@ -1,0 +1,102 @@
+{
+  "type": "CameraStrategyRegistry",
+  "schemaVersion": "1.0.0",
+  "id": "case-studio.camera-strategies",
+  "revision": "1.0.0",
+  "strategies": [
+    {
+      "id": "auto",
+      "title": {
+        "ru": "Автоматический выбор"
+      },
+      "implementation": "partial",
+      "requiredCapabilities": [],
+      "controls": [],
+      "geometryInputs": [],
+      "references": []
+    },
+    {
+      "id": "asymmetric",
+      "title": {
+        "ru": "Асимметричный контур"
+      },
+      "implementation": "implemented",
+      "requiredCapabilities": [
+        "cameraPlatform",
+        "rearLensLandmarks",
+        "rearFlashMeridians",
+        "rearMicrophoneLandmark",
+        "rearRfKeepout"
+      ],
+      "controls": [
+        "camera-system.asymmetricContour",
+        "camera-system.cameraClearance",
+        "camera-system.flashClearance",
+        "camera-system.variableHeightProfile"
+      ],
+      "geometryInputs": [
+        "physicalEnvelope",
+        "lensFov",
+        "flashMeridians",
+        "microphoneAccess",
+        "rfKeepouts"
+      ],
+      "references": [
+        {
+          "profileRef": {
+            "id": "apple.iphone16",
+            "revision": "1.0.0",
+            "sha256": "3fc51585314f904500e8306407d76ae1b85211aefc32ae2c3191be3ffa9729bd"
+          },
+          "geometryProfile": {
+            "path": "FusionIPhone16CaseV64/frame_profile_v64.json",
+            "sha256": "8abde4f29041d86d29715f358929f7adb0e31b81a3e38ad450eb72b43f065ddc"
+          },
+          "mode": "experimental"
+        }
+      ]
+    },
+    {
+      "id": "roundedRectangle",
+      "title": {
+        "ru": "Скруглённый прямоугольник"
+      },
+      "implementation": "planned",
+      "requiredCapabilities": ["cameraPlatform"],
+      "controls": [
+        "camera-system.openingWidth",
+        "camera-system.openingHeight",
+        "camera-system.openingPosition",
+        "camera-system.cornerRadius"
+      ],
+      "geometryInputs": ["platformOutline", "lensFov", "flashMeridians", "microphoneAccess"],
+      "references": []
+    },
+    {
+      "id": "capsule",
+      "title": {
+        "ru": "Капсульный контур"
+      },
+      "implementation": "planned",
+      "requiredCapabilities": ["cameraPlatform"],
+      "controls": [
+        "camera-system.openingWidth",
+        "camera-system.openingHeight",
+        "camera-system.openingPosition"
+      ],
+      "geometryInputs": ["platformOutline", "lensFov", "flashMeridians", "microphoneAccess"],
+      "references": []
+    },
+    {
+      "id": "customContour",
+      "title": {
+        "ru": "Произвольный контур"
+      },
+      "implementation": "planned",
+      "requiredCapabilities": ["cameraPlatform"],
+      "controls": ["camera-system.openingPosition", "camera-system.asymmetricContour"],
+      "geometryInputs": ["validatedContour", "lensFov", "flashMeridians", "microphoneAccess"],
+      "references": []
+    }
+  ]
+}

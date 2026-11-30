@@ -1,0 +1,38 @@
+{
+  "name": "case-studio",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25",
+    "npm": ">=11.0.0 <12"
+  },
+  "packageManager": "npm@11.19.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "contracts:generate": "node packages/config-schema/scripts/generate-types.mjs && node packages/config-schema/scripts/generate-catalog.mjs",
+    "contracts:check": "node packages/config-schema/scripts/generate-types.mjs --check && node packages/config-schema/scripts/generate-catalog.mjs --check",
+    "build": "tsc -b packages/config-schema packages/shared",
+    "typecheck": "npm run build && tsc -p tsconfig.tests.json",
+    "lint": "eslint packages scripts tests/contracts",
+    "format:check": "prettier --check package.json package-lock.json tsconfig*.json eslint.config.mjs .prettierrc.json packages scripts tests/contracts phone-profiles case-templates case-configurations",
+    "reference:check": "node scripts/python-tests.mjs reference",
+    "test:ts": "npm run build && vitest run",
+    "test:python": "node scripts/python-tests.mjs contracts",
+    "test:legacy": "node scripts/python-tests.mjs legacy",
+    "test": "npm run test:ts && npm run test:python",
+    "check": "npm run contracts:check && npm run reference:check && npm run typecheck && npm run lint && npm run format:check && npm test && npm run test:legacy"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "ajv": "8.20.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "^7.3.1",
+    "vitest": "5.1.2"
+  }
+}

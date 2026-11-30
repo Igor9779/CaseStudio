@@ -1,0 +1,939 @@
+{
+  "type": "ParameterCatalog",
+  "schemaVersion": "1.0.0",
+  "id": "case-studio.camera-parameters-planned",
+  "revision": "1.0.0",
+  "definitions": [
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.strategy",
+      "title": {
+        "ru": "Стратегия камерного контура"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraOpenings",
+      "classification": "userEditable",
+      "dataType": "enum",
+      "unit": "unitless",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": [],
+      "allowedValues": ["auto", "asymmetric", "roundedRectangle", "capsule", "customContour"]
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.openingWidth",
+      "title": {
+        "ru": "Ширина проёма"
+      },
+      "description": {
+        "ru": "Результат согласованного вычисления. Ручное переопределение требует отдельной политики и проверок."
+      },
+      "category": "cameraOpenings",
+      "classification": "derived",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "calculation",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.openingHeight",
+      "title": {
+        "ru": "Высота проёма в плане"
+      },
+      "description": {
+        "ru": "Результат согласованного вычисления. Ручное переопределение требует отдельной политики и проверок."
+      },
+      "category": "cameraOpenings",
+      "classification": "derived",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "calculation",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.openingPosition",
+      "title": {
+        "ru": "Положение проёма"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraOpenings",
+      "classification": "userEditable",
+      "dataType": "object",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.cornerRadius",
+      "title": {
+        "ru": "Радиус скруглений"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraOpenings",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.asymmetricContour",
+      "title": {
+        "ru": "Параметры асимметричного контура"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraOpenings",
+      "classification": "userEditable",
+      "dataType": "object",
+      "unit": "unitless",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.cameraClearance",
+      "title": {
+        "ru": "Зазор камеры"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraOpenings",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.flashClearance",
+      "title": {
+        "ru": "Зазор вспышки"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraOpenings",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.frameEnabled",
+      "title": {
+        "ru": "Установка рамки"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "boolean",
+      "unit": "unitless",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.frameWallThickness",
+      "title": {
+        "ru": "Толщина стенки рамки"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.frameHeight",
+      "title": {
+        "ru": "Высота рамки"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.variableHeightProfile",
+      "title": {
+        "ru": "Переменная высота по контуру"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "array",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.grooveDepth",
+      "title": {
+        "ru": "Радиальная глубина паза"
+      },
+      "description": {
+        "ru": "Результат согласованного вычисления. Ручное переопределение требует отдельной политики и проверок."
+      },
+      "category": "cameraFrame",
+      "classification": "derived",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": ["camera-system.radialFitClearance", "camera-system.flangeOverlap"],
+      "source": {
+        "kind": "calculation",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.grooveWidth",
+      "title": {
+        "ru": "Осевая ширина паза"
+      },
+      "description": {
+        "ru": "Результат согласованного вычисления. Ручное переопределение требует отдельной политики и проверок."
+      },
+      "category": "cameraFrame",
+      "classification": "derived",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": ["camera-system.retainedStack", "camera-system.axialFitClearance"],
+      "source": {
+        "kind": "calculation",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.radialFitClearance",
+      "title": {
+        "ru": "Радиальный монтажный зазор"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.axialFitClearance",
+      "title": {
+        "ru": "Осевой монтажный зазор"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.innerFlangeThickness",
+      "title": {
+        "ru": "Толщина нижнего удерживающего выступа"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.outerFlangeThickness",
+      "title": {
+        "ru": "Толщина верхнего удерживающего выступа"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.flangeOverlap",
+      "title": {
+        "ru": "Перекрытие удерживающих выступов"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.innerBevelEnabled",
+      "title": {
+        "ru": "Внутренний скос"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "boolean",
+      "unit": "unitless",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.bevelAngle",
+      "title": {
+        "ru": "Угол скоса"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "deg",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.bevelWidth",
+      "title": {
+        "ru": "Ширина скоса"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.transitionLength",
+      "title": {
+        "ru": "Длина плавного перехода"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.frameMaterial",
+      "title": {
+        "ru": "Материал рамки"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "cameraFrame",
+      "classification": "userEditable",
+      "dataType": "string",
+      "unit": "unitless",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.leatherOpeningAllowance",
+      "title": {
+        "ru": "Допуск отверстия кожи"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "leather",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.liningOpeningAllowance",
+      "title": {
+        "ru": "Допуск отверстия подкладки"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "innerLining",
+      "classification": "userEditable",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.magsafeEnabled",
+      "title": {
+        "ru": "Установка MagSafe"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "magSafe",
+      "classification": "userEditable",
+      "dataType": "boolean",
+      "unit": "unitless",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.leatherEnabled",
+      "title": {
+        "ru": "Установка кожи"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "leather",
+      "classification": "userEditable",
+      "dataType": "boolean",
+      "unit": "unitless",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.liningEnabled",
+      "title": {
+        "ru": "Установка подкладки"
+      },
+      "description": {
+        "ru": "Планируемый вход. Допустимые диапазоны и возможность редактирования требуют инженерной проверки."
+      },
+      "category": "innerLining",
+      "classification": "userEditable",
+      "dataType": "boolean",
+      "unit": "unitless",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "caseDesign",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    },
+    {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "camera-system.retainedStack",
+      "title": {
+        "ru": "Толщина удерживаемого пакета"
+      },
+      "description": {
+        "ru": "Результат согласованного вычисления. Ручное переопределение требует отдельной политики и проверок."
+      },
+      "category": "cameraFrame",
+      "classification": "derived",
+      "dataType": "number",
+      "unit": "mm",
+      "editPolicy": "readOnly",
+      "level": "expert",
+      "changeImpact": "recompileStrategy",
+      "dependsOn": [],
+      "source": {
+        "kind": "calculation",
+        "confidence": "unknown"
+      },
+      "implementation": "planned",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": []
+    }
+  ]
+}

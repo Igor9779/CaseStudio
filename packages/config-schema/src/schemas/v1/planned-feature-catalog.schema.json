@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/planned-feature-catalog.schema.json",
+  "title": "PlannedFeatureCatalog",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "PlannedFeatureCatalog"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "revision": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "title": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/LocalizedText",
+            "type": "object",
+            "minProperties": 1
+          },
+          "description": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/LocalizedText",
+            "type": "object",
+            "minProperties": 1
+          },
+          "category": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Category"
+          },
+          "implementation": {
+            "enum": ["planned", "unsupported"]
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": ["id", "title", "description", "category", "implementation", "prerequisites"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["type", "schemaVersion", "id", "revision", "features"],
+  "additionalProperties": false
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/case-validation-policy.schema.json",
+  "title": "CaseValidationPolicy",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "CaseValidationPolicy"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "revision": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "requiredChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "category": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/EngineeringCategory"
+          },
+          "legacyGate": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "required": ["id", "category"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "experimentalExceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "checkId": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "referenceConfigurationId": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "mode": {
+            "const": "experimental"
+          },
+          "evidence": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PinnedFile"
+          }
+        },
+        "required": ["id", "checkId", "referenceConfigurationId", "mode", "evidence"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "id",
+    "revision",
+    "requiredChecks",
+    "experimentalExceptions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1013 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/phone-profile.schema.json",
+  "title": "PhoneProfile",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "PhoneProfile"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "manufacturer": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+        },
+        "modelName": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+        },
+        "displayName": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/LocalizedText"
+        },
+        "formFactor": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        }
+      },
+      "required": ["id", "manufacturer", "modelName"],
+      "additionalProperties": false
+    },
+    "profileRevision": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "coordinateFrame": {
+      "type": "object",
+      "properties": {
+        "originRef": {
+          "const": "rearGlassAtPlanTopLeft"
+        },
+        "x": {
+          "const": "rearViewRight"
+        },
+        "y": {
+          "const": "rearViewDown"
+        },
+        "z": {
+          "const": "towardFrontGlass"
+        },
+        "depthFromRearGlass": {
+          "const": "negativeZ"
+        },
+        "lengthUnit": {
+          "const": "mm"
+        },
+        "angleUnit": {
+          "const": "deg"
+        },
+        "sourceTransforms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceId": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "view": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "operation": {
+                "enum": [
+                  "identity",
+                  "mirrorXAboutWidth",
+                  "depthFromFrontGlass",
+                  "depthFromRearGlass"
+                ]
+              }
+            },
+            "required": ["sourceId", "view", "operation"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["originRef", "x", "y", "z", "depthFromRearGlass", "lengthUnit", "angleUnit"],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "minItems": 1
+    },
+    "body": {
+      "type": "object",
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            },
+            "height": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            },
+            "thickness": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            },
+            "evidenceRef": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            }
+          },
+          "required": ["width", "height", "thickness", "evidenceRef"],
+          "additionalProperties": false
+        },
+        "outline": {
+          "$ref": "#/$defs/Contour"
+        },
+        "cornerProfiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/CurveSegment"
+                },
+                "minItems": 1
+              },
+              "evidenceRef": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "continuity": {
+                "enum": ["G0", "G1", "G2", "C0", "C1", "C2"]
+              },
+              "maximumSampledDeviation": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+              }
+            },
+            "required": ["id", "segments", "evidenceRef"],
+            "additionalProperties": false
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Section"
+          }
+        }
+      },
+      "required": ["dimensions"],
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": ["present", "absent", "unknown"]
+      },
+      "propertyNames": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      }
+    },
+    "screen": {
+      "$ref": "#/$defs/Screen"
+    },
+    "buttons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Button"
+      }
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Port"
+      }
+    },
+    "speakers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AcousticFeature"
+      }
+    },
+    "microphones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AcousticFeature"
+      }
+    },
+    "cameraPlatforms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CameraPlatform"
+      }
+    },
+    "opticalEnvelopes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/OpticalEnvelope"
+      }
+    },
+    "magSafe": {
+      "$ref": "#/$defs/MagSafe"
+    },
+    "keepouts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Keepout"
+      }
+    },
+    "acousticGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "face": {
+            "enum": ["top", "bottom", "left", "right", "front", "rear"]
+          },
+          "diameter": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+          },
+          "projectedXInterval": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "end": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              }
+            },
+            "required": ["start", "end"],
+            "additionalProperties": false
+          },
+          "evidenceRef": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "required": ["id", "face", "diameter", "projectedXInterval", "evidenceRef"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "identity",
+    "profileRevision",
+    "coordinateFrame",
+    "sources",
+    "evidence",
+    "body",
+    "capabilities"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "kind": {
+          "enum": ["manufacturerDrawing", "measurement", "engineeringReport"]
+        },
+        "revision": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+        },
+        "sha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "file": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/RelativePath"
+        },
+        "locator": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+        }
+      },
+      "required": ["id", "kind", "revision", "sha256"],
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "confidence": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Confidence"
+        },
+        "sourceId": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "locator": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+        },
+        "notes": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+        }
+      },
+      "required": ["id", "confidence"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": ["confidence"],
+            "properties": {
+              "confidence": {
+                "not": {
+                  "enum": ["unknown", "notApplicable"]
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "sourceId": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              }
+            },
+            "required": ["sourceId"]
+          }
+        }
+      ]
+    },
+    "CurveSegment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "line"
+            },
+            "start": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            },
+            "end": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            }
+          },
+          "required": ["kind", "start", "end"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "arc"
+            },
+            "start": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            },
+            "mid": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            },
+            "end": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            }
+          },
+          "required": ["kind", "start", "mid", "end"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "cubicBezier"
+            },
+            "controlPoints": {
+              "type": "array",
+              "items": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": ["kind", "controlPoints"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "bSpline"
+            },
+            "degree": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "controlPoints": {
+              "type": "array",
+              "items": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+              },
+              "minItems": 2
+            },
+            "knots": {
+              "type": "array",
+              "items": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "minItems": 2
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          },
+          "required": ["kind", "degree", "controlPoints", "knots"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Contour": {
+      "type": "object",
+      "properties": {
+        "closed": {
+          "const": true
+        },
+        "winding": {
+          "enum": ["clockwise", "counterclockwise"]
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CurveSegment"
+          },
+          "minItems": 1
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        }
+      },
+      "required": ["closed", "winding", "segments", "evidenceRef"],
+      "additionalProperties": false
+    },
+    "Section": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "plane": {
+          "enum": ["xy", "xz", "yz"]
+        },
+        "offset": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CurveSegment"
+          },
+          "minItems": 1
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        }
+      },
+      "required": ["id", "plane", "offset", "segments", "evidenceRef"],
+      "additionalProperties": false
+    },
+    "Screen": {
+      "type": "object",
+      "properties": {
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "coverGlass": {
+          "$ref": "#/$defs/Contour"
+        },
+        "activeArea": {
+          "$ref": "#/$defs/Contour"
+        },
+        "surfaceZ": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "keepoutIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "coverGlassSize": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            },
+            "height": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            }
+          },
+          "required": ["width", "height"],
+          "additionalProperties": false
+        },
+        "activeAreaSize": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            },
+            "height": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            }
+          },
+          "required": ["width", "height"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["evidenceRef"],
+      "additionalProperties": false
+    },
+    "Button": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "role": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "side": {
+          "enum": ["left", "right", "top", "bottom", "front", "rear"]
+        },
+        "center": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+        },
+        "length": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+        },
+        "width": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+        },
+        "protrusion": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "contour": {
+          "$ref": "#/$defs/Contour"
+        },
+        "keepoutIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["id", "role", "side", "center", "length", "width", "protrusion", "evidenceRef"],
+      "additionalProperties": false
+    },
+    "Port": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "connector": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "face": {
+          "enum": ["left", "right", "top", "bottom", "front", "rear"]
+        },
+        "center": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "contour": {
+          "$ref": "#/$defs/Contour"
+        },
+        "keepoutIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "openingSize": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            },
+            "height": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            }
+          },
+          "required": ["width", "height"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["id", "connector", "face", "center", "evidenceRef"],
+      "additionalProperties": false
+    },
+    "AcousticFeature": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "role": {
+          "enum": ["speaker", "microphone", "receiver"]
+        },
+        "face": {
+          "enum": ["left", "right", "top", "bottom", "front", "rear"]
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "center": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+        },
+        "diameter": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+        },
+        "groupOutline": {
+          "$ref": "#/$defs/Contour"
+        },
+        "keepoutIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "length": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+        }
+      },
+      "required": ["id", "role", "face", "evidenceRef"],
+      "additionalProperties": false
+    },
+    "Lens": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "center": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "diameter": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+        },
+        "contour": {
+          "$ref": "#/$defs/Contour"
+        },
+        "opticalEnvelopeIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "glassProtrusion": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+        }
+      },
+      "required": ["id", "center", "evidenceRef"],
+      "additionalProperties": false
+    },
+    "Flash": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "center": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "diameter": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+        },
+        "contour": {
+          "$ref": "#/$defs/Contour"
+        },
+        "opticalEnvelopeIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["id", "center", "evidenceRef"],
+      "additionalProperties": false
+    },
+    "CameraPlatform": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "outline": {
+          "$ref": "#/$defs/Contour"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Section"
+          }
+        },
+        "height": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+        },
+        "lenses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Lens"
+          }
+        },
+        "flashes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Flash"
+          }
+        },
+        "microphones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AcousticFeature"
+          }
+        },
+        "outerTransitionBounds": {
+          "type": "object",
+          "properties": {
+            "minX": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            "maxX": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            "minY": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            "maxY": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            }
+          },
+          "required": ["minX", "maxX", "minY", "maxY"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["id", "evidenceRef"],
+      "additionalProperties": false
+    },
+    "OpticalEnvelope": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "featureId": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "datum": {
+          "enum": ["frontGlass", "rearGlass", "featureLocal"]
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "meridians": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "azimuth": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "baseOffset": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "baseRadius": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+              },
+              "stages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDepth": {
+                      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+                    },
+                    "fullAngle": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "exclusiveMaximum": 180
+                    }
+                  },
+                  "required": ["startDepth", "fullAngle"],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "maximumDepth": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+              }
+            },
+            "required": ["azimuth", "baseOffset", "baseRadius", "stages"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "interpolation": {
+          "enum": ["documented", "conservativeCircularBound", "unknown"]
+        }
+      },
+      "required": ["id", "featureId", "datum", "evidenceRef", "meridians"],
+      "additionalProperties": false
+    },
+    "MagSafe": {
+      "type": "object",
+      "properties": {
+        "availability": {
+          "enum": ["present", "absent", "unknown"]
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "coilCenter": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+        },
+        "orientation": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "keepoutIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "productCenter": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+        }
+      },
+      "required": ["availability", "evidenceRef"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": ["availability"],
+            "properties": {
+              "availability": {
+                "not": {
+                  "const": "present"
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "type": "object",
+              "anyOf": [
+                {
+                  "properties": {
+                    "coilCenter": true
+                  },
+                  "required": ["coilCenter"]
+                },
+                {
+                  "properties": {
+                    "orientation": true
+                  },
+                  "required": ["orientation"]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Keepout": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "kind": {
+          "enum": ["mechanical", "optical", "acoustic", "rf", "magnetic"]
+        },
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "projectedOutline": {
+          "$ref": "#/$defs/Contour"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Section"
+          }
+        },
+        "opticalEnvelopeId": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "materialRules": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "datum": {
+          "enum": ["frontGlass", "rearGlass", "featureLocal"]
+        },
+        "limitDepth": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+        },
+        "fullSectionAngle": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "footprint": {
+          "type": "object",
+          "properties": {
+            "center": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            },
+            "width": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            },
+            "height": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+            },
+            "cornerRadius": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+            }
+          },
+          "required": ["center", "width", "height"],
+          "additionalProperties": false
+        },
+        "normalExtent": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+        },
+        "applicability": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "footprintPlane": {
+          "enum": ["xy", "xz", "yz"]
+        },
+        "flareAngleFromSurface": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 90
+        },
+        "normalSections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["distance", "width", "height"],
+            "additionalProperties": false,
+            "properties": {
+              "distance": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+              },
+              "width": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+              },
+              "height": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+              }
+            }
+          }
+        }
+      },
+      "required": ["id", "kind", "evidenceRef"],
+      "additionalProperties": false
+    }
+  }
+}

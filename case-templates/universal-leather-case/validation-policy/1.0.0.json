@@ -1,0 +1,103 @@
+{
+  "type": "CaseValidationPolicy",
+  "schemaVersion": "1.0.0",
+  "id": "universal-leather-case.validation",
+  "revision": "1.0.0",
+  "requiredChecks": [
+    {
+      "id": "camera.phone",
+      "category": "geometry",
+      "legacyGate": "phone"
+    },
+    {
+      "id": "camera.flash",
+      "category": "opticalClearance",
+      "legacyGate": "flash"
+    },
+    {
+      "id": "camera.fov",
+      "category": "opticalClearance",
+      "legacyGate": "camera_fov"
+    },
+    {
+      "id": "camera.microphone",
+      "category": "geometry",
+      "legacyGate": "microphone"
+    },
+    {
+      "id": "camera.frame-wall",
+      "category": "geometry",
+      "legacyGate": "thickness"
+    },
+    {
+      "id": "camera.retention",
+      "category": "geometry",
+      "legacyGate": "retention"
+    },
+    {
+      "id": "camera.simple",
+      "category": "geometry",
+      "legacyGate": "simple"
+    },
+    {
+      "id": "camera.connectivity",
+      "category": "geometry",
+      "legacyGate": "connectivity"
+    },
+    {
+      "id": "camera.sidewalls",
+      "category": "geometry",
+      "legacyGate": "sidewalls"
+    },
+    {
+      "id": "camera.magsafe",
+      "category": "geometry",
+      "legacyGate": "magsafe"
+    },
+    {
+      "id": "camera.lens-protection",
+      "category": "geometry",
+      "legacyGate": "protection"
+    },
+    {
+      "id": "keepout.dielectricThickness",
+      "category": "keepoutCompliance"
+    },
+    {
+      "id": "keepout.materialCompliance",
+      "category": "keepoutCompliance"
+    },
+    {
+      "id": "camera.tpu-thickness",
+      "category": "geometry"
+    },
+    {
+      "id": "camera.mating-fit",
+      "category": "geometry"
+    },
+    {
+      "id": "camera.mechanical-installation",
+      "category": "physicalFit"
+    },
+    {
+      "id": "camera.printability",
+      "category": "manufacturing"
+    },
+    {
+      "id": "camera.sensor-access",
+      "category": "geometry"
+    }
+  ],
+  "experimentalExceptions": [
+    {
+      "id": "iphone16-v64.keepout2.uniform-thickness",
+      "checkId": "keepout.dielectricThickness",
+      "referenceConfigurationId": "iphone16-v64-experimental",
+      "mode": "experimental",
+      "evidence": {
+        "path": "analysis/V6_4_experimental_geometry.json",
+        "sha256": "29db7beade2e9bb7e28c39d1386e429bac8b9e4e8b8e1bc58d3650ea12443de4"
+      }
+    }
+  ]
+}

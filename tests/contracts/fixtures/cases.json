@@ -1,0 +1,1613 @@
+{
+  "synthetic": true,
+  "description": "Synthetic conformance fixtures for both validators. No values describe a product.",
+  "valid": {
+    "PhoneProfile": {
+      "type": "PhoneProfile",
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "synthetic.phone",
+        "manufacturer": "Synthetic",
+        "modelName": "Synthetic only"
+      },
+      "profileRevision": "1.0.0",
+      "coordinateFrame": {
+        "originRef": "rearGlassAtPlanTopLeft",
+        "x": "rearViewRight",
+        "y": "rearViewDown",
+        "z": "towardFrontGlass",
+        "depthFromRearGlass": "negativeZ",
+        "lengthUnit": "mm",
+        "angleUnit": "deg"
+      },
+      "sources": [
+        {
+          "id": "synthetic.source",
+          "kind": "engineeringReport",
+          "revision": "test-only",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "Synthetic"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "synthetic.evidence",
+          "confidence": "notApplicable",
+          "sourceId": "synthetic.source"
+        }
+      ],
+      "body": {
+        "dimensions": {
+          "width": 12.34567890123,
+          "height": 24,
+          "thickness": 2,
+          "evidenceRef": "synthetic.evidence"
+        },
+        "outline": {
+          "closed": true,
+          "winding": "clockwise",
+          "evidenceRef": "synthetic.evidence",
+          "segments": [
+            {
+              "kind": "line",
+              "start": {
+                "x": 0,
+                "y": 0
+              },
+              "end": {
+                "x": 1,
+                "y": 0
+              }
+            },
+            {
+              "kind": "line",
+              "start": {
+                "x": 1,
+                "y": 0
+              },
+              "end": {
+                "x": 0,
+                "y": 1
+              }
+            },
+            {
+              "kind": "line",
+              "start": {
+                "x": 0,
+                "y": 1
+              },
+              "end": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        },
+        "sections": [
+          {
+            "id": "synthetic.section",
+            "plane": "xy",
+            "offset": 0,
+            "segments": [
+              {
+                "kind": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1,
+                  "y": 0
+                }
+              },
+              {
+                "kind": "line",
+                "start": {
+                  "x": 1,
+                  "y": 0
+                },
+                "end": {
+                  "x": 0,
+                  "y": 1
+                }
+              },
+              {
+                "kind": "line",
+                "start": {
+                  "x": 0,
+                  "y": 1
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ],
+            "evidenceRef": "synthetic.evidence"
+          }
+        ]
+      },
+      "capabilities": {
+        "synthetic.capability": "unknown"
+      },
+      "buttons": [
+        {
+          "id": "synthetic.feature",
+          "evidenceRef": "synthetic.evidence",
+          "role": "synthetic.button",
+          "side": "left",
+          "center": {
+            "x": 1,
+            "y": 2,
+            "z": 0
+          },
+          "length": 1,
+          "width": 0.2,
+          "protrusion": 0.1
+        }
+      ],
+      "ports": [
+        {
+          "id": "synthetic.feature",
+          "evidenceRef": "synthetic.evidence",
+          "connector": "synthetic.port",
+          "face": "bottom",
+          "center": {
+            "x": 1,
+            "y": 2,
+            "z": 0
+          }
+        }
+      ],
+      "microphones": [
+        {
+          "id": "synthetic.feature",
+          "evidenceRef": "synthetic.evidence",
+          "role": "microphone",
+          "face": "rear",
+          "center": {
+            "x": 1,
+            "y": 2,
+            "z": 0
+          },
+          "diameter": 0.3
+        }
+      ],
+      "cameraPlatforms": [
+        {
+          "id": "synthetic.feature",
+          "evidenceRef": "synthetic.evidence",
+          "outline": {
+            "closed": true,
+            "winding": "clockwise",
+            "evidenceRef": "synthetic.evidence",
+            "segments": [
+              {
+                "kind": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1,
+                  "y": 0
+                }
+              },
+              {
+                "kind": "line",
+                "start": {
+                  "x": 1,
+                  "y": 0
+                },
+                "end": {
+                  "x": 0,
+                  "y": 1
+                }
+              },
+              {
+                "kind": "line",
+                "start": {
+                  "x": 0,
+                  "y": 1
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          "height": 1,
+          "lenses": [
+            {
+              "id": "synthetic.lens",
+              "center": {
+                "x": 1,
+                "y": 2,
+                "z": 0
+              },
+              "evidenceRef": "synthetic.evidence"
+            }
+          ],
+          "flashes": [
+            {
+              "id": "synthetic.flash",
+              "center": {
+                "x": 1,
+                "y": 2,
+                "z": 0
+              },
+              "evidenceRef": "synthetic.evidence",
+              "opticalEnvelopeIds": ["synthetic.envelope"]
+            }
+          ]
+        }
+      ],
+      "opticalEnvelopes": [
+        {
+          "id": "synthetic.envelope",
+          "featureId": "synthetic.flash",
+          "datum": "rearGlass",
+          "evidenceRef": "synthetic.evidence",
+          "meridians": [
+            {
+              "azimuth": 0,
+              "baseOffset": 0,
+              "baseRadius": 0.2,
+              "stages": [
+                {
+                  "startDepth": 0,
+                  "fullAngle": 40
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "magSafe": {
+        "availability": "unknown",
+        "evidenceRef": "synthetic.evidence"
+      },
+      "keepouts": [
+        {
+          "id": "synthetic.keepout",
+          "evidenceRef": "synthetic.evidence",
+          "kind": "rf",
+          "projectedOutline": {
+            "closed": true,
+            "winding": "clockwise",
+            "evidenceRef": "synthetic.evidence",
+            "segments": [
+              {
+                "kind": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1,
+                  "y": 0
+                }
+              },
+              {
+                "kind": "line",
+                "start": {
+                  "x": 1,
+                  "y": 0
+                },
+                "end": {
+                  "x": 0,
+                  "y": 1
+                }
+              },
+              {
+                "kind": "line",
+                "start": {
+                  "x": 0,
+                  "y": 1
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          "materialRules": ["synthetic.dielectric"]
+        }
+      ]
+    },
+    "ParameterDefinition": {
+      "type": "ParameterDefinition",
+      "schemaVersion": "1.0.0",
+      "id": "synthetic.toggle",
+      "title": {
+        "ru": "Синтетический параметр",
+        "en": "Synthetic parameter"
+      },
+      "description": {
+        "ru": "Только для тестов"
+      },
+      "category": "caseBody",
+      "classification": "userEditable",
+      "dataType": "boolean",
+      "unit": "unitless",
+      "editPolicy": "editable",
+      "level": "basic",
+      "changeImpact": "fullBuild",
+      "dependsOn": [],
+      "source": {
+        "kind": "synthetic",
+        "confidence": "notApplicable"
+      },
+      "implementation": "implemented",
+      "verification": {
+        "offline": "unverified",
+        "native": "unverified",
+        "physical": "unverified",
+        "scope": "none"
+      },
+      "checkRefs": [],
+      "defaultValue": false
+    },
+    "ParameterCatalog": {
+      "type": "ParameterCatalog",
+      "schemaVersion": "1.0.0",
+      "id": "synthetic.catalog",
+      "revision": "1.0.0",
+      "synthetic": true,
+      "definitions": [
+        {
+          "type": "ParameterDefinition",
+          "schemaVersion": "1.0.0",
+          "id": "synthetic.toggle",
+          "title": {
+            "ru": "Синтетический параметр",
+            "en": "Synthetic parameter"
+          },
+          "description": {
+            "ru": "Только для тестов"
+          },
+          "category": "caseBody",
+          "classification": "userEditable",
+          "dataType": "boolean",
+          "unit": "unitless",
+          "editPolicy": "editable",
+          "level": "basic",
+          "changeImpact": "fullBuild",
+          "dependsOn": [],
+          "source": {
+            "kind": "synthetic",
+            "confidence": "notApplicable"
+          },
+          "implementation": "implemented",
+          "verification": {
+            "offline": "unverified",
+            "native": "unverified",
+            "physical": "unverified",
+            "scope": "none"
+          },
+          "checkRefs": [],
+          "defaultValue": false
+        },
+        {
+          "type": "ParameterDefinition",
+          "schemaVersion": "1.0.0",
+          "id": "synthetic.count",
+          "title": {
+            "ru": "Синтетический параметр",
+            "en": "Synthetic parameter"
+          },
+          "description": {
+            "ru": "Только для тестов"
+          },
+          "category": "caseBody",
+          "classification": "userEditable",
+          "dataType": "integer",
+          "unit": "count",
+          "editPolicy": "editable",
+          "level": "advanced",
+          "changeImpact": "fullBuild",
+          "dependsOn": [],
+          "source": {
+            "kind": "synthetic",
+            "confidence": "notApplicable"
+          },
+          "implementation": "implemented",
+          "verification": {
+            "offline": "unverified",
+            "native": "unverified",
+            "physical": "unverified",
+            "scope": "none"
+          },
+          "checkRefs": [],
+          "defaultValue": 2,
+          "range": {
+            "minimum": 1,
+            "maximum": 4,
+            "evidenceRef": "synthetic.evidence"
+          },
+          "step": 1,
+          "visibleWhen": {
+            "op": "all",
+            "conditions": [
+              {
+                "op": "eq",
+                "parameterId": "synthetic.toggle",
+                "value": true
+              },
+              {
+                "op": "not",
+                "condition": {
+                  "op": "lt",
+                  "parameterId": "synthetic.width",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          "availableWhen": {
+            "op": "eq",
+            "parameterId": "synthetic.toggle",
+            "value": true
+          },
+          "requires": {
+            "op": "gte",
+            "parameterId": "synthetic.width",
+            "value": 2
+          }
+        },
+        {
+          "type": "ParameterDefinition",
+          "schemaVersion": "1.0.0",
+          "id": "synthetic.width",
+          "title": {
+            "ru": "Синтетический параметр",
+            "en": "Synthetic parameter"
+          },
+          "description": {
+            "ru": "Только для тестов"
+          },
+          "category": "phoneProfile",
+          "classification": "phoneProfile",
+          "dataType": "number",
+          "unit": "mm",
+          "editPolicy": "readOnly",
+          "level": "basic",
+          "changeImpact": "fullBuild",
+          "dependsOn": [],
+          "source": {
+            "kind": "synthetic",
+            "confidence": "notApplicable"
+          },
+          "implementation": "implemented",
+          "verification": {
+            "offline": "unverified",
+            "native": "unverified",
+            "physical": "unverified",
+            "scope": "none"
+          },
+          "checkRefs": [],
+          "defaultValue": 3
+        },
+        {
+          "type": "ParameterDefinition",
+          "schemaVersion": "1.0.0",
+          "id": "synthetic.derived",
+          "title": {
+            "ru": "Синтетический параметр",
+            "en": "Synthetic parameter"
+          },
+          "description": {
+            "ru": "Только для тестов"
+          },
+          "category": "caseBody",
+          "classification": "derived",
+          "dataType": "number",
+          "unit": "mm",
+          "editPolicy": "readOnly",
+          "level": "expert",
+          "changeImpact": "fullBuild",
+          "dependsOn": ["synthetic.count"],
+          "source": {
+            "kind": "synthetic",
+            "confidence": "notApplicable"
+          },
+          "implementation": "implemented",
+          "verification": {
+            "offline": "unverified",
+            "native": "unverified",
+            "physical": "unverified",
+            "scope": "none"
+          },
+          "checkRefs": [],
+          "defaultValue": 2.5
+        },
+        {
+          "type": "ParameterDefinition",
+          "schemaVersion": "1.0.0",
+          "id": "synthetic.internal",
+          "title": {
+            "ru": "Синтетический параметр",
+            "en": "Synthetic parameter"
+          },
+          "description": {
+            "ru": "Только для тестов"
+          },
+          "category": "caseBody",
+          "classification": "internal",
+          "dataType": "number",
+          "unit": "mm",
+          "editPolicy": "readOnly",
+          "level": "basic",
+          "changeImpact": "fullBuild",
+          "dependsOn": [],
+          "source": {
+            "kind": "synthetic",
+            "confidence": "notApplicable"
+          },
+          "implementation": "partial",
+          "verification": {
+            "offline": "unverified",
+            "native": "unverified",
+            "physical": "unverified",
+            "scope": "none"
+          },
+          "checkRefs": [],
+          "defaultValue": 1
+        },
+        {
+          "type": "ParameterDefinition",
+          "schemaVersion": "1.0.0",
+          "id": "synthetic.unreleased",
+          "title": {
+            "ru": "Синтетический параметр",
+            "en": "Synthetic parameter"
+          },
+          "description": {
+            "ru": "Только для тестов"
+          },
+          "category": "caseBody",
+          "classification": "userEditable",
+          "dataType": "number",
+          "unit": "mm",
+          "editPolicy": "readOnly",
+          "level": "basic",
+          "changeImpact": "fullBuild",
+          "dependsOn": [],
+          "source": {
+            "kind": "synthetic",
+            "confidence": "notApplicable"
+          },
+          "implementation": "partial",
+          "verification": {
+            "offline": "unverified",
+            "native": "unverified",
+            "physical": "unverified",
+            "scope": "none"
+          },
+          "checkRefs": [],
+          "defaultValue": 1
+        },
+        {
+          "type": "ParameterDefinition",
+          "schemaVersion": "1.0.0",
+          "id": "synthetic.theme",
+          "title": {
+            "ru": "Синтетический параметр",
+            "en": "Synthetic parameter"
+          },
+          "description": {
+            "ru": "Только для тестов"
+          },
+          "category": "caseBody",
+          "classification": "userEditable",
+          "dataType": "enum",
+          "unit": "unitless",
+          "editPolicy": "presetOnly",
+          "level": "basic",
+          "changeImpact": "displayOnly",
+          "dependsOn": [],
+          "source": {
+            "kind": "synthetic",
+            "confidence": "notApplicable"
+          },
+          "implementation": "implemented",
+          "verification": {
+            "offline": "unverified",
+            "native": "unverified",
+            "physical": "unverified",
+            "scope": "none"
+          },
+          "checkRefs": [],
+          "defaultValue": "plain",
+          "allowedValues": ["plain", "dark"]
+        },
+        {
+          "type": "ParameterDefinition",
+          "schemaVersion": "1.0.0",
+          "id": "synthetic.settings",
+          "title": {
+            "ru": "Синтетический параметр",
+            "en": "Synthetic parameter"
+          },
+          "description": {
+            "ru": "Только для тестов"
+          },
+          "category": "caseBody",
+          "classification": "userEditable",
+          "dataType": "object",
+          "unit": "unitless",
+          "editPolicy": "editable",
+          "level": "basic",
+          "changeImpact": "displayOnly",
+          "dependsOn": [],
+          "source": {
+            "kind": "synthetic",
+            "confidence": "notApplicable"
+          },
+          "implementation": "implemented",
+          "verification": {
+            "offline": "unverified",
+            "native": "unverified",
+            "physical": "unverified",
+            "scope": "none"
+          },
+          "checkRefs": [],
+          "defaultValue": {
+            "array": [1]
+          }
+        }
+      ]
+    },
+    "CaseConfiguration": {
+      "type": "CaseConfiguration",
+      "schemaVersion": "1.0.0",
+      "profileRef": {
+        "id": "synthetic.phone",
+        "revision": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "templateRef": {
+        "id": "synthetic.template",
+        "revision": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "catalogRef": {
+        "id": "synthetic.catalog",
+        "revision": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "overrides": {
+        "caseBody": {
+          "synthetic.toggle": true,
+          "synthetic.count": 4
+        }
+      }
+    },
+    "CaseTemplate": {
+      "type": "CaseTemplate",
+      "schemaVersion": "1.0.0",
+      "id": "synthetic.template",
+      "revision": "1.0.0",
+      "title": {
+        "en": "Synthetic template"
+      },
+      "requiredCapabilities": [],
+      "strategies": {
+        "shell": "synthetic.strategy"
+      },
+      "partRoles": ["synthetic.shell"],
+      "catalogRef": {
+        "id": "synthetic.catalog",
+        "revision": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "validationPolicyRef": {
+        "id": "synthetic.policy",
+        "revision": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "supportedModes": ["prototype", "experimental"],
+      "exportTargets": [
+        {
+          "format": "step",
+          "targetRole": "synthetic.shell"
+        }
+      ]
+    },
+    "BuildRequest": {
+      "type": "BuildRequest",
+      "schemaVersion": "1.0.0",
+      "requestId": "synthetic.request",
+      "projectVersionId": "synthetic.version",
+      "engineVersion": "1.0.0",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "mode": "experimental",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "configuration": {
+        "type": "CaseConfiguration",
+        "schemaVersion": "1.0.0",
+        "profileRef": {
+          "id": "synthetic.phone",
+          "revision": "1.0.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "templateRef": {
+          "id": "synthetic.template",
+          "revision": "1.0.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "catalogRef": {
+          "id": "synthetic.catalog",
+          "revision": "1.0.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "overrides": {
+          "caseBody": {
+            "synthetic.toggle": true,
+            "synthetic.count": 4
+          }
+        }
+      },
+      "configurationSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workspaceId": "synthetic.workspace",
+      "requestedStages": ["schema", "mathematics", "nativeBRep", "export"],
+      "requestedChecks": ["synthetic.keepout"],
+      "exportTargets": [
+        {
+          "format": "step",
+          "targetRole": "synthetic.shell"
+        }
+      ],
+      "experimentalExceptions": [
+        {
+          "id": "synthetic.exception",
+          "checkId": "synthetic.keepout",
+          "reason": "Synthetic optics and RF fixture",
+          "evidenceRefs": ["synthetic.evidence"]
+        }
+      ]
+    },
+    "BuildResult": {
+      "type": "BuildResult",
+      "schemaVersion": "1.0.0",
+      "requestId": "synthetic.request",
+      "projectVersionId": "synthetic.version",
+      "engineVersion": "1.0.0",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "mode": "experimental",
+      "status": "success",
+      "startedAt": "2026-01-01T00:00:00Z",
+      "finishedAt": "2026-01-01T00:00:00Z",
+      "stages": [
+        {
+          "stage": "schema",
+          "status": "pass"
+        },
+        {
+          "stage": "mathematics",
+          "status": "pass"
+        },
+        {
+          "stage": "nativeBRep",
+          "status": "pass"
+        },
+        {
+          "stage": "export",
+          "status": "pass"
+        }
+      ],
+      "verification": {
+        "schema": "pass",
+        "mathematics": "pass",
+        "nativeBRep": "pass",
+        "physicalFit": "notRun"
+      },
+      "resolvedParameters": [
+        {
+          "id": "synthetic.toggle",
+          "value": true,
+          "unit": "unitless",
+          "origin": "user",
+          "derivedFrom": []
+        }
+      ],
+      "components": [
+        {
+          "role": "synthetic.shell",
+          "label": "Synthetic shell",
+          "bodyCount": 1
+        }
+      ],
+      "checks": [
+        {
+          "type": "ValidationResult",
+          "schemaVersion": "1.0.0",
+          "checkId": "synthetic.keepout",
+          "stage": "mathematics",
+          "category": "keepoutCompliance",
+          "status": "fail",
+          "severity": "warning",
+          "policyOutcome": "allowedExperimental",
+          "partRoles": ["synthetic.shell"],
+          "evidenceRefs": ["synthetic.evidence"],
+          "measured": 1.1,
+          "threshold": 2,
+          "unit": "mm",
+          "exception": {
+            "id": "synthetic.exception",
+            "checkId": "synthetic.keepout",
+            "reason": "Synthetic optics and RF fixture",
+            "evidenceRefs": ["synthetic.evidence"]
+          }
+        }
+      ],
+      "exports": [
+        {
+          "type": "ExportArtifact",
+          "schemaVersion": "1.0.0",
+          "format": "step",
+          "targetRole": "synthetic.shell",
+          "status": "completed",
+          "unit": "mm",
+          "relativePath": "synthetic/shell.step",
+          "byteSize": 22,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    "ValidationResult": {
+      "type": "ValidationResult",
+      "schemaVersion": "1.0.0",
+      "checkId": "synthetic.keepout",
+      "stage": "mathematics",
+      "category": "keepoutCompliance",
+      "status": "fail",
+      "severity": "warning",
+      "policyOutcome": "allowedExperimental",
+      "partRoles": ["synthetic.shell"],
+      "evidenceRefs": ["synthetic.evidence"],
+      "measured": 1.1,
+      "threshold": 2,
+      "unit": "mm",
+      "exception": {
+        "id": "synthetic.exception",
+        "checkId": "synthetic.keepout",
+        "reason": "Synthetic optics and RF fixture",
+        "evidenceRefs": ["synthetic.evidence"]
+      }
+    },
+    "ExportArtifact": {
+      "type": "ExportArtifact",
+      "schemaVersion": "1.0.0",
+      "format": "step",
+      "targetRole": "synthetic.shell",
+      "status": "completed",
+      "unit": "mm",
+      "relativePath": "synthetic/shell.step",
+      "byteSize": 22,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "ProjectVersion": {
+      "type": "ProjectVersion",
+      "schemaVersion": "1.0.0",
+      "projectVersionId": "synthetic.version",
+      "projectId": "synthetic.project",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "configurationSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "configuration": {
+        "type": "CaseConfiguration",
+        "schemaVersion": "1.0.0",
+        "profileRef": {
+          "id": "synthetic.phone",
+          "revision": "1.0.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "templateRef": {
+          "id": "synthetic.template",
+          "revision": "1.0.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "catalogRef": {
+          "id": "synthetic.catalog",
+          "revision": "1.0.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "overrides": {
+          "caseBody": {
+            "synthetic.toggle": true,
+            "synthetic.count": 4
+          }
+        }
+      }
+    },
+    "PlannedFeatureCatalog": {
+      "type": "PlannedFeatureCatalog",
+      "schemaVersion": "1.0.0",
+      "id": "synthetic.planned",
+      "revision": "1.0.0",
+      "features": [
+        {
+          "id": "synthetic.future",
+          "title": {
+            "en": "Synthetic future option"
+          },
+          "description": {
+            "en": "Fixture only"
+          },
+          "category": "additionalFeatures",
+          "implementation": "planned",
+          "prerequisites": []
+        }
+      ]
+    }
+  },
+  "invalid": [
+    {
+      "id": "unknown root field",
+      "contract": "CaseConfiguration",
+      "patch": {
+        "factoryGeometry": {}
+      },
+      "issue": {
+        "code": "schema.additionalProperties",
+        "path": ""
+      }
+    },
+    {
+      "id": "unknown group",
+      "contract": "CaseConfiguration",
+      "patch": {
+        "overrides": {
+          "phoneProfile": {}
+        }
+      },
+      "issue": {
+        "code": "schema.additionalProperties",
+        "path": "/overrides"
+      }
+    },
+    {
+      "id": "unknown nested field",
+      "contract": "CaseConfiguration",
+      "patch": {
+        "profileRef": {
+          "id": "synthetic.phone",
+          "revision": "1.0.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "value": 12
+        }
+      },
+      "issue": {
+        "code": "schema.additionalProperties",
+        "path": "/profileRef"
+      }
+    },
+    {
+      "id": "unsupported nested schema version",
+      "contract": "BuildRequest",
+      "patch": {
+        "configuration": {
+          "type": "CaseConfiguration",
+          "schemaVersion": "2.0.0",
+          "profileRef": {
+            "id": "synthetic.phone",
+            "revision": "1.0.0",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "templateRef": {
+            "id": "synthetic.template",
+            "revision": "1.0.0",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "catalogRef": {
+            "id": "synthetic.catalog",
+            "revision": "1.0.0",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "overrides": {
+            "caseBody": {
+              "synthetic.toggle": true,
+              "synthetic.count": 4
+            }
+          }
+        }
+      },
+      "issue": {
+        "code": "schema.const",
+        "path": "/configuration/schemaVersion"
+      }
+    },
+    {
+      "id": "unsupported schema version",
+      "contract": "CaseConfiguration",
+      "patch": {
+        "schemaVersion": "1.1.0"
+      },
+      "issue": {
+        "code": "schema.const",
+        "path": "/schemaVersion"
+      }
+    },
+    {
+      "id": "malformed version reference",
+      "contract": "CaseConfiguration",
+      "patch": {
+        "profileRef": {
+          "id": "synthetic.phone",
+          "revision": "1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "issue": {
+        "code": "schema.pattern",
+        "path": "/profileRef/revision"
+      }
+    },
+    {
+      "id": "malformed input hash",
+      "contract": "BuildRequest",
+      "patch": {
+        "inputSha256": "bad"
+      },
+      "issue": {
+        "code": "schema.pattern",
+        "path": "/inputSha256"
+      }
+    },
+    {
+      "id": "incorrect default type",
+      "contract": "ParameterDefinition",
+      "patch": {
+        "defaultValue": 12
+      },
+      "issue": {
+        "code": "schema.type",
+        "path": "/defaultValue"
+      }
+    },
+    {
+      "id": "boolean with units",
+      "contract": "ParameterDefinition",
+      "patch": {
+        "unit": "mm"
+      },
+      "issue": {
+        "code": "schema.const",
+        "path": "/unit"
+      }
+    },
+    {
+      "id": "centimeters in phone geometry",
+      "contract": "PhoneProfile",
+      "patch": {
+        "coordinateFrame": {
+          "originRef": "rearGlassAtPlanTopLeft",
+          "x": "rearViewRight",
+          "y": "rearViewDown",
+          "z": "towardFrontGlass",
+          "depthFromRearGlass": "negativeZ",
+          "lengthUnit": "cm",
+          "angleUnit": "deg"
+        }
+      },
+      "issue": {
+        "code": "schema.const",
+        "path": "/coordinateFrame/lengthUnit"
+      }
+    },
+    {
+      "id": "unsafe number",
+      "contract": "CaseConfiguration",
+      "patch": {
+        "overrides": {
+          "caseBody": {
+            "synthetic.count": 9007199254740992
+          }
+        }
+      },
+      "issue": {
+        "code": "schema.anyOf",
+        "path": "/overrides/caseBody/synthetic.count"
+      }
+    },
+    {
+      "id": "negative factory dimension",
+      "contract": "PhoneProfile",
+      "patch": {
+        "body": {
+          "dimensions": {
+            "width": -1,
+            "height": 24,
+            "thickness": 2,
+            "evidenceRef": "synthetic.evidence"
+          },
+          "outline": {
+            "closed": true,
+            "winding": "clockwise",
+            "evidenceRef": "synthetic.evidence",
+            "segments": [
+              {
+                "kind": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1,
+                  "y": 0
+                }
+              },
+              {
+                "kind": "line",
+                "start": {
+                  "x": 1,
+                  "y": 0
+                },
+                "end": {
+                  "x": 0,
+                  "y": 1
+                }
+              },
+              {
+                "kind": "line",
+                "start": {
+                  "x": 0,
+                  "y": 1
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          "sections": [
+            {
+              "id": "synthetic.section",
+              "plane": "xy",
+              "offset": 0,
+              "segments": [
+                {
+                  "kind": "line",
+                  "start": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "end": {
+                    "x": 1,
+                    "y": 0
+                  }
+                },
+                {
+                  "kind": "line",
+                  "start": {
+                    "x": 1,
+                    "y": 0
+                  },
+                  "end": {
+                    "x": 0,
+                    "y": 1
+                  }
+                },
+                {
+                  "kind": "line",
+                  "start": {
+                    "x": 0,
+                    "y": 1
+                  },
+                  "end": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ],
+              "evidenceRef": "synthetic.evidence"
+            }
+          ]
+        }
+      },
+      "issue": {
+        "code": "schema.exclusiveMinimum",
+        "path": "/body/dimensions/width"
+      }
+    },
+    {
+      "id": "unknown capability status",
+      "contract": "PhoneProfile",
+      "patch": {
+        "capabilities": {
+          "synthetic.capability": "guessed"
+        }
+      },
+      "issue": {
+        "code": "schema.enum",
+        "path": "/capabilities/synthetic.capability"
+      }
+    },
+    {
+      "id": "arbitrary condition operator",
+      "contract": "ParameterDefinition",
+      "patch": {
+        "visibleWhen": {
+          "op": "eval",
+          "expression": "true"
+        }
+      },
+      "issue": {
+        "code": "schema.oneOf",
+        "path": "/visibleWhen"
+      }
+    },
+    {
+      "id": "unknown implementation status",
+      "contract": "ParameterDefinition",
+      "patch": {
+        "implementation": "native"
+      },
+      "issue": {
+        "code": "schema.enum",
+        "path": "/implementation"
+      }
+    },
+    {
+      "id": "unknown verification status",
+      "contract": "ParameterDefinition",
+      "patch": {
+        "verification": {
+          "offline": "unverified",
+          "native": "tested",
+          "physical": "unverified",
+          "scope": "none"
+        }
+      },
+      "issue": {
+        "code": "schema.enum",
+        "path": "/verification/native"
+      }
+    },
+    {
+      "id": "validation measurement without units",
+      "contract": "ValidationResult",
+      "omit": ["unit"],
+      "issue": {
+        "code": "schema.dependentRequired",
+        "path": ""
+      }
+    },
+    {
+      "id": "exception forbidden for production request",
+      "contract": "BuildRequest",
+      "patch": {
+        "mode": "production"
+      },
+      "issue": {
+        "code": "schema.maxItems",
+        "path": "/experimentalExceptions"
+      }
+    },
+    {
+      "id": "exception forbidden for production result",
+      "contract": "BuildResult",
+      "patch": {
+        "mode": "production"
+      },
+      "issue": {
+        "code": "schema.not",
+        "path": "/checks"
+      }
+    },
+    {
+      "id": "optical interference cannot be waived",
+      "contract": "ValidationResult",
+      "patch": {
+        "category": "opticalClearance"
+      },
+      "issue": {
+        "code": "schema.const",
+        "path": "/category"
+      }
+    },
+    {
+      "id": "failed check cannot claim acceptance",
+      "contract": "ValidationResult",
+      "patch": {
+        "policyOutcome": "accepted"
+      },
+      "issue": {
+        "code": "schema.enum",
+        "path": "/policyOutcome"
+      }
+    },
+    {
+      "id": "need physical test for production success",
+      "contract": "BuildResult",
+      "patch": {
+        "mode": "production",
+        "checks": []
+      },
+      "issue": {
+        "code": "schema.const",
+        "path": "/verification/physicalFit"
+      }
+    },
+    {
+      "id": "cannot export after a blocking check",
+      "contract": "BuildResult",
+      "patch": {
+        "status": "partial",
+        "checks": [
+          {
+            "type": "ValidationResult",
+            "schemaVersion": "1.0.0",
+            "checkId": "synthetic.keepout",
+            "stage": "mathematics",
+            "category": "keepoutCompliance",
+            "status": "fail",
+            "severity": "warning",
+            "policyOutcome": "blocked",
+            "partRoles": ["synthetic.shell"],
+            "evidenceRefs": ["synthetic.evidence"],
+            "measured": 1.1,
+            "threshold": 2,
+            "unit": "mm"
+          }
+        ]
+      },
+      "issue": {
+        "code": "schema.not",
+        "path": "/checks"
+      }
+    },
+    {
+      "id": "cannot export before native validation",
+      "contract": "BuildResult",
+      "patch": {
+        "status": "partial",
+        "verification": {
+          "schema": "pass",
+          "mathematics": "pass",
+          "nativeBRep": "notRun",
+          "physicalFit": "notRun"
+        }
+      },
+      "issue": {
+        "code": "schema.const",
+        "path": "/verification/nativeBRep"
+      }
+    },
+    {
+      "id": "cannot claim success with failing physical stage",
+      "contract": "BuildResult",
+      "patch": {
+        "stages": [
+          {
+            "stage": "physicalFit",
+            "status": "fail"
+          }
+        ]
+      },
+      "issue": {
+        "code": "schema.not",
+        "path": "/stages"
+      }
+    },
+    {
+      "id": "export cannot traverse directories",
+      "contract": "ExportArtifact",
+      "patch": {
+        "relativePath": "synthetic/../shell.step"
+      },
+      "issue": {
+        "code": "schema.pattern",
+        "path": "/relativePath"
+      }
+    },
+    {
+      "id": "export cannot be absolute",
+      "contract": "ExportArtifact",
+      "patch": {
+        "relativePath": "/tmp/shell.step"
+      },
+      "issue": {
+        "code": "schema.pattern",
+        "path": "/relativePath"
+      }
+    },
+    {
+      "id": "unknown export format",
+      "contract": "ExportArtifact",
+      "patch": {
+        "format": "obj"
+      },
+      "issue": {
+        "code": "schema.enum",
+        "path": "/format"
+      }
+    }
+  ],
+  "policy": [
+    {
+      "id": "valid changes in any input order",
+      "overrides": {
+        "caseBody": {
+          "synthetic.count": 4,
+          "synthetic.toggle": true
+        }
+      }
+    },
+    {
+      "id": "empty overrides",
+      "overrides": {}
+    },
+    {
+      "id": "allowed preset",
+      "overrides": {
+        "caseBody": {
+          "synthetic.theme": "dark"
+        }
+      }
+    },
+    {
+      "id": "deny width override",
+      "overrides": {
+        "caseBody": {
+          "synthetic.width": 2
+        }
+      },
+      "issue": {
+        "code": "parameter.readOnly",
+        "path": "/overrides/caseBody/synthetic.width"
+      }
+    },
+    {
+      "id": "deny derived override",
+      "overrides": {
+        "caseBody": {
+          "synthetic.derived": 2
+        }
+      },
+      "issue": {
+        "code": "parameter.readOnly",
+        "path": "/overrides/caseBody/synthetic.derived"
+      }
+    },
+    {
+      "id": "deny internal override",
+      "overrides": {
+        "caseBody": {
+          "synthetic.internal": 2
+        }
+      },
+      "issue": {
+        "code": "parameter.readOnly",
+        "path": "/overrides/caseBody/synthetic.internal"
+      }
+    },
+    {
+      "id": "deny unreleased override",
+      "overrides": {
+        "caseBody": {
+          "synthetic.unreleased": 2
+        }
+      },
+      "issue": {
+        "code": "parameter.readOnly",
+        "path": "/overrides/caseBody/synthetic.unreleased"
+      }
+    },
+    {
+      "id": "deny unknown override",
+      "overrides": {
+        "caseBody": {
+          "synthetic.missing": 2
+        }
+      },
+      "issue": {
+        "code": "parameter.unknown",
+        "path": "/overrides/caseBody/synthetic.missing"
+      }
+    },
+    {
+      "id": "deny different category",
+      "overrides": {
+        "cameraOpenings": {
+          "synthetic.toggle": true
+        }
+      },
+      "issue": {
+        "code": "parameter.category",
+        "path": "/overrides/cameraOpenings/synthetic.toggle"
+      }
+    },
+    {
+      "id": "deny incorrect type",
+      "overrides": {
+        "caseBody": {
+          "synthetic.count": true
+        }
+      },
+      "issue": {
+        "code": "parameter.type",
+        "path": "/overrides/caseBody/synthetic.count"
+      }
+    },
+    {
+      "id": "deny fractional count",
+      "overrides": {
+        "caseBody": {
+          "synthetic.count": 2.5
+        }
+      },
+      "issue": {
+        "code": "parameter.type",
+        "path": "/overrides/caseBody/synthetic.count"
+      }
+    },
+    {
+      "id": "deny out of range count",
+      "overrides": {
+        "caseBody": {
+          "synthetic.count": 5,
+          "synthetic.toggle": true
+        }
+      },
+      "issue": {
+        "code": "parameter.range",
+        "path": "/overrides/caseBody/synthetic.count"
+      }
+    },
+    {
+      "id": "deny unknown preset",
+      "overrides": {
+        "caseBody": {
+          "synthetic.theme": "gold"
+        }
+      },
+      "issue": {
+        "code": "parameter.allowedValues",
+        "path": "/overrides/caseBody/synthetic.theme"
+      }
+    },
+    {
+      "id": "deny while toggle is off",
+      "overrides": {
+        "caseBody": {
+          "synthetic.count": 3
+        }
+      },
+      "issue": {
+        "code": "parameter.unavailable",
+        "path": "/overrides/caseBody/synthetic.count"
+      }
+    },
+    {
+      "id": "deny unmet independent rule",
+      "overrides": {
+        "caseBody": {
+          "synthetic.count": 3,
+          "synthetic.toggle": true
+        }
+      },
+      "trustedValues": {
+        "synthetic.width": 1
+      },
+      "issue": {
+        "code": "dependency.requirement",
+        "path": "/overrides/caseBody/synthetic.count"
+      }
+    },
+    {
+      "id": "deny stale catalog hash",
+      "overrides": {},
+      "catalogSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "issue": {
+        "code": "configuration.catalogRef",
+        "path": "/catalogRef"
+      }
+    }
+  ]
+}

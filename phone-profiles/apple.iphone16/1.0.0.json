@@ -1,0 +1,1504 @@
+{
+  "type": "PhoneProfile",
+  "schemaVersion": "1.0.0",
+  "identity": {
+    "id": "apple.iphone16",
+    "manufacturer": "Apple",
+    "modelName": "iPhone 16",
+    "displayName": {
+      "en": "iPhone 16",
+      "ru": "iPhone 16"
+    }
+  },
+  "profileRevision": "1.0.0",
+  "coordinateFrame": {
+    "originRef": "rearGlassAtPlanTopLeft",
+    "x": "rearViewRight",
+    "y": "rearViewDown",
+    "z": "towardFrontGlass",
+    "depthFromRearGlass": "negativeZ",
+    "lengthUnit": "mm",
+    "angleUnit": "deg",
+    "sourceTransforms": [
+      {
+        "sourceId": "apple.iphone16.drawing",
+        "view": "bottom",
+        "operation": "mirrorXAboutWidth"
+      },
+      {
+        "sourceId": "apple.iphone16.drawing",
+        "view": "front-datum",
+        "operation": "depthFromFrontGlass"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "apple.iphone16.drawing",
+      "kind": "manufacturerDrawing",
+      "revision": "2024-09-19 / PDF copyright 2026",
+      "sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-16.pdf"
+    },
+    {
+      "id": "apple.iphone16.drawing-derived",
+      "kind": "engineeringReport",
+      "revision": "legacy Detail A",
+      "sha256": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1",
+      "file": "FusionIPhone16Case/drawing_data.json"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "apple.iphone16.body",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, overall dimensions"
+    },
+    {
+      "id": "apple.iphone16.corner",
+      "confidence": "tracedApproximation",
+      "sourceId": "apple.iphone16.drawing-derived",
+      "locator": "/bezier_segments_mm, /anchors_mm, /pdf_trace_mm",
+      "notes": "C1-аппроксимация. Две выборочные ошибки в исходном JSON. Производственный допуск неизвестен."
+    },
+    {
+      "id": "apple.iphone16.edge",
+      "confidence": "derivedFromManufacturer",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, Detail B",
+      "notes": "X — отступ от максимального габарита. Z — 7,81/2 плюс ордината чертежа. Интерполяция и сопряжение с углами не подтверждены."
+    },
+    {
+      "id": "apple.iphone16.screen",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, cover glass and display active area",
+      "notes": "Размеры в плане. Аналитические контуры стекла и активной области не определены."
+    },
+    {
+      "id": "apple.iphone16.button",
+      "confidence": "derivedFromManufacturer",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, side and rear views",
+      "notes": "Стороны для заднего вида. Z измерено от заднего стекла. X задаёт опорную плоскость грани, protrusion — отдельный вынос."
+    },
+    {
+      "id": "apple.iphone16.control",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 3 / Apple sheet 2, Detail E, H-H/I-I and J-J/K-K",
+      "notes": "Обычный и тонкий варианты имеют разные условия применимости. Угол обычного варианта отсчитывается от поверхности кнопки."
+    },
+    {
+      "id": "apple.iphone16.ports",
+      "confidence": "derivedFromManufacturer",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, Detail B/C",
+      "notes": "Координаты нижнего вида зеркалируются. Физический проём USB-C и огибающая коннектора разделены."
+    },
+    {
+      "id": "apple.iphone16.bottom-acoustics",
+      "confidence": "derivedFromManufacturer",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, Detail B",
+      "notes": "Границы двух групп центров. Всего восемь отверстий Ø1,35 мм, промежуточные центры по отдельности не импортированы."
+    },
+    {
+      "id": "apple.iphone16.receiver",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, receiver and front microphone; PDF 4 / Apple sheet 3, Detail O",
+      "notes": "Общий проём приёмника и переднего микрофона. Положение контура в глубину требует дополнительных данных."
+    },
+    {
+      "id": "apple.iphone16.plateau",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, Detail D and side view",
+      "notes": "Габаритные точки наружного перехода. Сечения и точная 3D-поверхность не восстановлены."
+    },
+    {
+      "id": "apple.iphone16.rear-features",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 2 / Apple sheet 1, Detail D",
+      "notes": "Положение вспышки и микрофона в XY приведено на плоскости заднего стекла как datum. Это не оценка глубины их поверхностей."
+    },
+    {
+      "id": "apple.iphone16.rear-optics",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 4 / Apple sheet 3, L-L, M-M, N-N",
+      "notes": "baseOffset — исходное расстояние от переднего стекла кнаружи через корпус. startDepth отсчитывается наружу от этой базы. Меридианы и консервативный круговой охват различаются."
+    },
+    {
+      "id": "apple.iphone16.rf",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 5 / Apple sheet 4, RF Keepout 1 and 2",
+      "notes": "Контуры на заднем стекле и углы центральных сечений. Вне сечения применяется отдельная расчётная модель с явно указанной достоверностью."
+    },
+    {
+      "id": "apple.iphone16.magsafe",
+      "confidence": "manufacturerNominal",
+      "sourceId": "apple.iphone16.drawing",
+      "locator": "PDF 5 / Apple sheet 4, product center and special material regions",
+      "notes": "Размеры магнитной вставки относятся к чехлу. Чертёж указывает центр продукта, не геометрию магнитной катушки."
+    },
+    {
+      "id": "apple.iphone16.unknowns",
+      "confidence": "unknown",
+      "locator": "Phase 1 data gaps",
+      "notes": "Точные поверхности телефона, угловое 3D-сопряжение, положения всех акустических центров, RF и фактические допуски производителя остаются неизвестными."
+    }
+  ],
+  "body": {
+    "dimensions": {
+      "width": 71.63,
+      "height": 147.64,
+      "thickness": 7.81,
+      "evidenceRef": "apple.iphone16.body"
+    },
+    "outline": {
+      "closed": true,
+      "winding": "clockwise",
+      "segments": [
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 54.23,
+              "y": 0.0
+            },
+            {
+              "x": 55.6225719475554,
+              "y": 0.0
+            },
+            {
+              "x": 57.02605678657292,
+              "y": 0.0
+            },
+            {
+              "x": 58.419999999999995,
+              "y": 0.04
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 58.419999999999995,
+              "y": 0.04
+            },
+            {
+              "x": 59.8178740871231,
+              "y": 0.08011279867524483
+            },
+            {
+              "x": 61.21631045980714,
+              "y": 0.23824281987614243
+            },
+            {
+              "x": 62.56999999999999,
+              "y": 0.59
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 62.56999999999999,
+              "y": 0.59
+            },
+            {
+              "x": 63.92402666357467,
+              "y": 0.9418447818719857
+            },
+            {
+              "x": 65.24167143004827,
+              "y": 1.5019598349931318
+            },
+            {
+              "x": 66.39,
+              "y": 2.29
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 66.39,
+              "y": 2.29
+            },
+            {
+              "x": 67.53395613782513,
+              "y": 3.075039584663676
+            },
+            {
+              "x": 68.55496041533632,
+              "y": 4.096043862174865
+            },
+            {
+              "x": 69.33999999999999,
+              "y": 5.24
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 69.33999999999999,
+              "y": 5.24
+            },
+            {
+              "x": 70.12804016500687,
+              "y": 6.388328569951731
+            },
+            {
+              "x": 70.688155218128,
+              "y": 7.705973336425323
+            },
+            {
+              "x": 71.03999999999999,
+              "y": 9.06
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 71.03999999999999,
+              "y": 9.06
+            },
+            {
+              "x": 71.39175718012385,
+              "y": 10.413689540192856
+            },
+            {
+              "x": 71.54988720132475,
+              "y": 11.812125912876898
+            },
+            {
+              "x": 71.58999999999999,
+              "y": 13.21
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 71.58999999999999,
+              "y": 13.21
+            },
+            {
+              "x": 71.63,
+              "y": 14.603943213427076
+            },
+            {
+              "x": 71.63,
+              "y": 16.00742805244459
+            },
+            {
+              "x": 71.63,
+              "y": 17.4
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "start": {
+            "x": 71.63,
+            "y": 17.4
+          },
+          "end": {
+            "x": 71.63,
+            "y": 130.23999999999998
+          }
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 71.63,
+              "y": 130.23999999999998
+            },
+            {
+              "x": 71.63,
+              "y": 131.6325719475554
+            },
+            {
+              "x": 71.63,
+              "y": 133.0360567865729
+            },
+            {
+              "x": 71.58999999999999,
+              "y": 134.42999999999998
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 71.58999999999999,
+              "y": 134.42999999999998
+            },
+            {
+              "x": 71.54988720132475,
+              "y": 135.8278740871231
+            },
+            {
+              "x": 71.39175718012385,
+              "y": 137.22631045980714
+            },
+            {
+              "x": 71.03999999999999,
+              "y": 138.57999999999998
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 71.03999999999999,
+              "y": 138.57999999999998
+            },
+            {
+              "x": 70.688155218128,
+              "y": 139.93402666357466
+            },
+            {
+              "x": 70.12804016500687,
+              "y": 141.25167143004825
+            },
+            {
+              "x": 69.33999999999999,
+              "y": 142.39999999999998
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 69.33999999999999,
+              "y": 142.39999999999998
+            },
+            {
+              "x": 68.55496041533632,
+              "y": 143.54395613782512
+            },
+            {
+              "x": 67.53395613782513,
+              "y": 144.56496041533632
+            },
+            {
+              "x": 66.39,
+              "y": 145.35
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 66.39,
+              "y": 145.35
+            },
+            {
+              "x": 65.24167143004827,
+              "y": 146.13804016500686
+            },
+            {
+              "x": 63.92402666357467,
+              "y": 146.698155218128
+            },
+            {
+              "x": 62.56999999999999,
+              "y": 147.04999999999998
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 62.56999999999999,
+              "y": 147.04999999999998
+            },
+            {
+              "x": 61.21631045980714,
+              "y": 147.40175718012384
+            },
+            {
+              "x": 59.8178740871231,
+              "y": 147.55988720132473
+            },
+            {
+              "x": 58.419999999999995,
+              "y": 147.6
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 58.419999999999995,
+              "y": 147.6
+            },
+            {
+              "x": 57.02605678657292,
+              "y": 147.64
+            },
+            {
+              "x": 55.6225719475554,
+              "y": 147.64
+            },
+            {
+              "x": 54.23,
+              "y": 147.64
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "start": {
+            "x": 54.23,
+            "y": 147.64
+          },
+          "end": {
+            "x": 17.4,
+            "y": 147.64
+          }
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 17.4,
+              "y": 147.64
+            },
+            {
+              "x": 16.00742805244459,
+              "y": 147.64
+            },
+            {
+              "x": 14.603943213427076,
+              "y": 147.64
+            },
+            {
+              "x": 13.21,
+              "y": 147.6
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 13.21,
+              "y": 147.6
+            },
+            {
+              "x": 11.812125912876898,
+              "y": 147.55988720132473
+            },
+            {
+              "x": 10.413689540192856,
+              "y": 147.40175718012384
+            },
+            {
+              "x": 9.06,
+              "y": 147.04999999999998
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 9.06,
+              "y": 147.04999999999998
+            },
+            {
+              "x": 7.705973336425323,
+              "y": 146.698155218128
+            },
+            {
+              "x": 6.388328569951731,
+              "y": 146.13804016500686
+            },
+            {
+              "x": 5.24,
+              "y": 145.35
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 5.24,
+              "y": 145.35
+            },
+            {
+              "x": 4.096043862174865,
+              "y": 144.56496041533632
+            },
+            {
+              "x": 3.075039584663676,
+              "y": 143.54395613782512
+            },
+            {
+              "x": 2.29,
+              "y": 142.39999999999998
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 2.29,
+              "y": 142.39999999999998
+            },
+            {
+              "x": 1.5019598349931318,
+              "y": 141.25167143004825
+            },
+            {
+              "x": 0.9418447818719857,
+              "y": 139.93402666357466
+            },
+            {
+              "x": 0.59,
+              "y": 138.57999999999998
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 0.59,
+              "y": 138.57999999999998
+            },
+            {
+              "x": 0.23824281987614243,
+              "y": 137.22631045980714
+            },
+            {
+              "x": 0.08011279867524483,
+              "y": 135.8278740871231
+            },
+            {
+              "x": 0.04,
+              "y": 134.42999999999998
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 0.04,
+              "y": 134.42999999999998
+            },
+            {
+              "x": 0.0,
+              "y": 133.0360567865729
+            },
+            {
+              "x": 0.0,
+              "y": 131.6325719475554
+            },
+            {
+              "x": 0.0,
+              "y": 130.23999999999998
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "start": {
+            "x": 0.0,
+            "y": 130.23999999999998
+          },
+          "end": {
+            "x": 0.0,
+            "y": 17.4
+          }
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 0.0,
+              "y": 17.4
+            },
+            {
+              "x": 0.0,
+              "y": 16.00742805244459
+            },
+            {
+              "x": 0.0,
+              "y": 14.603943213427076
+            },
+            {
+              "x": 0.04,
+              "y": 13.21
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 0.04,
+              "y": 13.21
+            },
+            {
+              "x": 0.08011279867524483,
+              "y": 11.812125912876898
+            },
+            {
+              "x": 0.23824281987614243,
+              "y": 10.413689540192856
+            },
+            {
+              "x": 0.59,
+              "y": 9.06
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 0.59,
+              "y": 9.06
+            },
+            {
+              "x": 0.9418447818719857,
+              "y": 7.705973336425323
+            },
+            {
+              "x": 1.5019598349931318,
+              "y": 6.388328569951731
+            },
+            {
+              "x": 2.29,
+              "y": 5.24
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 2.29,
+              "y": 5.24
+            },
+            {
+              "x": 3.075039584663676,
+              "y": 4.096043862174865
+            },
+            {
+              "x": 4.096043862174865,
+              "y": 3.075039584663676
+            },
+            {
+              "x": 5.24,
+              "y": 2.29
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 5.24,
+              "y": 2.29
+            },
+            {
+              "x": 6.388328569951731,
+              "y": 1.5019598349931318
+            },
+            {
+              "x": 7.705973336425323,
+              "y": 0.9418447818719857
+            },
+            {
+              "x": 9.06,
+              "y": 0.59
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 9.06,
+              "y": 0.59
+            },
+            {
+              "x": 10.413689540192856,
+              "y": 0.23824281987614243
+            },
+            {
+              "x": 11.812125912876898,
+              "y": 0.08011279867524483
+            },
+            {
+              "x": 13.21,
+              "y": 0.04
+            }
+          ]
+        },
+        {
+          "kind": "cubicBezier",
+          "controlPoints": [
+            {
+              "x": 13.21,
+              "y": 0.04
+            },
+            {
+              "x": 14.603943213427076,
+              "y": 0.0
+            },
+            {
+              "x": 16.00742805244459,
+              "y": 0.0
+            },
+            {
+              "x": 17.4,
+              "y": 0.0
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "start": {
+            "x": 17.4,
+            "y": 0.0
+          },
+          "end": {
+            "x": 54.23,
+            "y": 0.0
+          }
+        }
+      ],
+      "evidenceRef": "apple.iphone16.corner"
+    },
+    "cornerProfiles": [
+      {
+        "id": "detail-a",
+        "segments": [
+          {
+            "kind": "cubicBezier",
+            "controlPoints": [
+              {
+                "x": 17.4,
+                "y": 0.0
+              },
+              {
+                "x": 16.00742805244459,
+                "y": 0.0
+              },
+              {
+                "x": 14.603943213427076,
+                "y": 0.0
+              },
+              {
+                "x": 13.21,
+                "y": 0.04
+              }
+            ]
+          },
+          {
+            "kind": "cubicBezier",
+            "controlPoints": [
+              {
+                "x": 13.21,
+                "y": 0.04
+              },
+              {
+                "x": 11.812125912876898,
+                "y": 0.08011279867524483
+              },
+              {
+                "x": 10.413689540192856,
+                "y": 0.23824281987614243
+              },
+              {
+                "x": 9.06,
+                "y": 0.59
+              }
+            ]
+          },
+          {
+            "kind": "cubicBezier",
+            "controlPoints": [
+              {
+                "x": 9.06,
+                "y": 0.59
+              },
+              {
+                "x": 7.705973336425323,
+                "y": 0.9418447818719857
+              },
+              {
+                "x": 6.388328569951731,
+                "y": 1.5019598349931318
+              },
+              {
+                "x": 5.24,
+                "y": 2.29
+              }
+            ]
+          },
+          {
+            "kind": "cubicBezier",
+            "controlPoints": [
+              {
+                "x": 5.24,
+                "y": 2.29
+              },
+              {
+                "x": 4.096043862174865,
+                "y": 3.075039584663676
+              },
+              {
+                "x": 3.075039584663676,
+                "y": 4.096043862174865
+              },
+              {
+                "x": 2.29,
+                "y": 5.24
+              }
+            ]
+          },
+          {
+            "kind": "cubicBezier",
+            "controlPoints": [
+              {
+                "x": 2.29,
+                "y": 5.24
+              },
+              {
+                "x": 1.5019598349931318,
+                "y": 6.388328569951731
+              },
+              {
+                "x": 0.9418447818719857,
+                "y": 7.705973336425323
+              },
+              {
+                "x": 0.59,
+                "y": 9.06
+              }
+            ]
+          },
+          {
+            "kind": "cubicBezier",
+            "controlPoints": [
+              {
+                "x": 0.59,
+                "y": 9.06
+              },
+              {
+                "x": 0.23824281987614243,
+                "y": 10.413689540192856
+              },
+              {
+                "x": 0.08011279867524483,
+                "y": 11.812125912876898
+              },
+              {
+                "x": 0.04,
+                "y": 13.21
+              }
+            ]
+          },
+          {
+            "kind": "cubicBezier",
+            "controlPoints": [
+              {
+                "x": 0.04,
+                "y": 13.21
+              },
+              {
+                "x": 0.0,
+                "y": 14.603943213427076
+              },
+              {
+                "x": 0.0,
+                "y": 16.00742805244459
+              },
+              {
+                "x": 0.0,
+                "y": 17.4
+              }
+            ]
+          }
+        ],
+        "evidenceRef": "apple.iphone16.corner",
+        "continuity": "C1",
+        "maximumSampledDeviation": 0.013668750141993952
+      }
+    ],
+    "sections": [
+      {
+        "id": "detail-b.reference",
+        "plane": "xz",
+        "offset": 0,
+        "segments": [
+          {
+            "kind": "line",
+            "start": {
+              "x": 0.81,
+              "y": 0.135
+            },
+            "end": {
+              "x": 0.4,
+              "y": 0.405
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0.4,
+              "y": 0.405
+            },
+            "end": {
+              "x": 0.13,
+              "y": 0.815
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0.13,
+              "y": 0.815
+            },
+            "end": {
+              "x": 0.02,
+              "y": 1.295
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0.02,
+              "y": 1.295
+            },
+            "end": {
+              "x": 0,
+              "y": 1.785
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0,
+              "y": 1.785
+            },
+            "end": {
+              "x": 0,
+              "y": 2.285
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0,
+              "y": 2.285
+            },
+            "end": {
+              "x": 0,
+              "y": 5.525
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0,
+              "y": 5.525
+            },
+            "end": {
+              "x": 0,
+              "y": 6.025
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0,
+              "y": 6.025
+            },
+            "end": {
+              "x": 0.02,
+              "y": 6.515
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0.02,
+              "y": 6.515
+            },
+            "end": {
+              "x": 0.13,
+              "y": 6.995
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0.13,
+              "y": 6.995
+            },
+            "end": {
+              "x": 0.4,
+              "y": 7.405
+            }
+          },
+          {
+            "kind": "line",
+            "start": {
+              "x": 0.4,
+              "y": 7.405
+            },
+            "end": {
+              "x": 0.81,
+              "y": 7.675
+            }
+          }
+        ],
+        "evidenceRef": "apple.iphone16.edge"
+      }
+    ]
+  },
+  "capabilities": {
+    "cameraPlatform": "present",
+    "rearLensLandmarks": "present",
+    "rearFlashMeridians": "present",
+    "rearMicrophoneLandmark": "present",
+    "rearRfKeepout": "present",
+    "cameraPlatformExact3d": "unknown",
+    "magsafeCoilGeometry": "unknown"
+  },
+  "screen": {
+    "evidenceRef": "apple.iphone16.screen",
+    "surfaceZ": 7.81,
+    "coverGlassSize": {
+      "width": 69.63,
+      "height": 145.64
+    },
+    "activeAreaSize": {
+      "width": 65.08,
+      "height": 141.09
+    }
+  },
+  "buttons": [
+    {
+      "id": "action",
+      "role": "action",
+      "side": "right",
+      "center": {
+        "x": 71.63,
+        "y": 34.08,
+        "z": 3.9
+      },
+      "length": 6.9,
+      "width": 2.66,
+      "protrusion": 0.45,
+      "evidenceRef": "apple.iphone16.button",
+      "keepoutIds": []
+    },
+    {
+      "id": "volume-up",
+      "role": "volume-up",
+      "side": "right",
+      "center": {
+        "x": 71.63,
+        "y": 48.23,
+        "z": 3.9
+      },
+      "length": 11.2,
+      "width": 2.66,
+      "protrusion": 0.45,
+      "evidenceRef": "apple.iphone16.button",
+      "keepoutIds": []
+    },
+    {
+      "id": "volume-down",
+      "role": "volume-down",
+      "side": "right",
+      "center": {
+        "x": 71.63,
+        "y": 62.43,
+        "z": 3.9
+      },
+      "length": 11.2,
+      "width": 2.66,
+      "protrusion": 0.45,
+      "evidenceRef": "apple.iphone16.button",
+      "keepoutIds": []
+    },
+    {
+      "id": "side",
+      "role": "side",
+      "side": "left",
+      "center": {
+        "x": 0,
+        "y": 55.33,
+        "z": 3.9
+      },
+      "length": 17.7,
+      "width": 2.66,
+      "protrusion": 0.45,
+      "evidenceRef": "apple.iphone16.button",
+      "keepoutIds": []
+    },
+    {
+      "id": "camera-control",
+      "role": "camera-control",
+      "side": "left",
+      "center": {
+        "x": 0,
+        "y": 96.23,
+        "z": 3.9
+      },
+      "length": 17.1,
+      "width": 3.03,
+      "protrusion": 0,
+      "evidenceRef": "apple.iphone16.button",
+      "keepoutIds": ["camera-control.standard", "camera-control.thin"]
+    }
+  ],
+  "ports": [
+    {
+      "id": "usb-c",
+      "connector": "usb-c",
+      "face": "bottom",
+      "center": {
+        "x": 35.82,
+        "y": 147.64,
+        "z": 3.9
+      },
+      "openingSize": {
+        "width": 9,
+        "height": 3.14
+      },
+      "evidenceRef": "apple.iphone16.ports",
+      "keepoutIds": ["usb-c.connector"]
+    }
+  ],
+  "microphones": [
+    {
+      "id": "rear-microphone",
+      "role": "microphone",
+      "face": "rear",
+      "center": {
+        "x": 20.54,
+        "y": 22.48,
+        "z": 0
+      },
+      "diameter": 1,
+      "evidenceRef": "apple.iphone16.rear-features"
+    }
+  ],
+  "speakers": [
+    {
+      "id": "receiver",
+      "role": "receiver",
+      "face": "front",
+      "length": 14.02,
+      "evidenceRef": "apple.iphone16.receiver"
+    }
+  ],
+  "cameraPlatforms": [
+    {
+      "id": "rear-platform",
+      "evidenceRef": "apple.iphone16.plateau",
+      "height": 1.85,
+      "outerTransitionBounds": {
+        "minX": 1.09,
+        "maxX": 26.16,
+        "minY": 1.25,
+        "maxY": 43.72
+      },
+      "lenses": [
+        {
+          "id": "rear-camera-1",
+          "center": {
+            "x": 13.62,
+            "y": 13.62,
+            "z": -3.48
+          },
+          "diameter": 16,
+          "glassProtrusion": 3.48,
+          "opticalEnvelopeIds": ["rear-camera-1.fov"],
+          "evidenceRef": "apple.iphone16.rear-features"
+        },
+        {
+          "id": "rear-camera-2",
+          "center": {
+            "x": 13.62,
+            "y": 31.34,
+            "z": -3.48
+          },
+          "diameter": 16,
+          "glassProtrusion": 3.48,
+          "opticalEnvelopeIds": ["rear-camera-2.fov"],
+          "evidenceRef": "apple.iphone16.rear-features"
+        }
+      ],
+      "flashes": [
+        {
+          "id": "rear-flash",
+          "center": {
+            "x": 30.01,
+            "y": 22.48,
+            "z": 0
+          },
+          "diameter": 6.28,
+          "opticalEnvelopeIds": ["rear-flash.cone"],
+          "evidenceRef": "apple.iphone16.rear-features"
+        }
+      ]
+    }
+  ],
+  "opticalEnvelopes": [
+    {
+      "id": "rear-camera-1.fov",
+      "featureId": "rear-camera-1",
+      "datum": "frontGlass",
+      "evidenceRef": "apple.iphone16.rear-optics",
+      "meridians": [
+        {
+          "azimuth": 0,
+          "baseOffset": 8.33,
+          "baseRadius": 0,
+          "stages": [
+            {
+              "startDepth": 0,
+              "fullAngle": 123
+            }
+          ]
+        }
+      ],
+      "interpolation": "conservativeCircularBound"
+    },
+    {
+      "id": "rear-camera-2.fov",
+      "featureId": "rear-camera-2",
+      "datum": "frontGlass",
+      "evidenceRef": "apple.iphone16.rear-optics",
+      "meridians": [
+        {
+          "azimuth": 0,
+          "baseOffset": 6.9,
+          "baseRadius": 0,
+          "stages": [
+            {
+              "startDepth": 0,
+              "fullAngle": 84
+            }
+          ]
+        }
+      ],
+      "interpolation": "conservativeCircularBound"
+    },
+    {
+      "id": "rear-flash.cone",
+      "featureId": "rear-flash",
+      "datum": "frontGlass",
+      "evidenceRef": "apple.iphone16.rear-optics",
+      "meridians": [
+        {
+          "azimuth": 0,
+          "baseOffset": 7.71,
+          "baseRadius": 2.75,
+          "stages": [
+            {
+              "startDepth": 0,
+              "fullAngle": 96
+            },
+            {
+              "startDepth": 1.85,
+              "fullAngle": 157
+            }
+          ]
+        },
+        {
+          "azimuth": 90,
+          "baseOffset": 7.71,
+          "baseRadius": 2.75,
+          "stages": [
+            {
+              "startDepth": 0,
+              "fullAngle": 112
+            },
+            {
+              "startDepth": 2.05,
+              "fullAngle": 157
+            }
+          ]
+        }
+      ],
+      "interpolation": "conservativeCircularBound"
+    }
+  ],
+  "magSafe": {
+    "availability": "present",
+    "evidenceRef": "apple.iphone16.magsafe",
+    "productCenter": {
+      "x": 35.81,
+      "y": 73.82
+    },
+    "keepoutIds": ["rf.product-center"]
+  },
+  "acousticGroups": [
+    {
+      "id": "bottom-acoustics-1",
+      "face": "bottom",
+      "diameter": 1.35,
+      "evidenceRef": "apple.iphone16.bottom-acoustics",
+      "projectedXInterval": {
+        "start": 15.24,
+        "end": 24.26
+      }
+    },
+    {
+      "id": "bottom-acoustics-2",
+      "face": "bottom",
+      "diameter": 1.35,
+      "evidenceRef": "apple.iphone16.bottom-acoustics",
+      "projectedXInterval": {
+        "start": 47.37,
+        "end": 51.88
+      }
+    }
+  ],
+  "keepouts": [
+    {
+      "id": "rf.keepout-1",
+      "kind": "rf",
+      "evidenceRef": "apple.iphone16.rf",
+      "datum": "rearGlass",
+      "footprintPlane": "xy",
+      "footprint": {
+        "center": {
+          "x": 52.36,
+          "y": 13.18
+        },
+        "width": 13.35,
+        "height": 8.15,
+        "cornerRadius": 1.36
+      },
+      "fullSectionAngle": 80,
+      "materialRules": ["noConductiveMaterial", "uniformDielectricThickness"]
+    },
+    {
+      "id": "rf.keepout-2",
+      "kind": "rf",
+      "evidenceRef": "apple.iphone16.rf",
+      "datum": "rearGlass",
+      "footprintPlane": "xy",
+      "footprint": {
+        "center": {
+          "x": 51.39,
+          "y": 19.92
+        },
+        "width": 25.86,
+        "height": 9.04,
+        "cornerRadius": 2.7
+      },
+      "fullSectionAngle": 120,
+      "materialRules": ["noConductiveMaterial", "uniformDielectricThickness"]
+    },
+    {
+      "id": "rf.product-center",
+      "kind": "magnetic",
+      "evidenceRef": "apple.iphone16.magsafe",
+      "datum": "rearGlass",
+      "footprintPlane": "xy",
+      "footprint": {
+        "center": {
+          "x": 35.81,
+          "y": 73.82
+        },
+        "width": 57.5,
+        "height": 57.5,
+        "cornerRadius": 28.75
+      },
+      "materialRules": ["noConductiveMaterial", "noMagneticMaterial"]
+    },
+    {
+      "id": "usb-c.connector",
+      "kind": "mechanical",
+      "evidenceRef": "apple.iphone16.ports",
+      "normalExtent": 14,
+      "footprintPlane": "xz",
+      "footprint": {
+        "center": {
+          "x": 35.82,
+          "y": 3.9
+        },
+        "width": 12.45,
+        "height": 6.6
+      }
+    },
+    {
+      "id": "camera-control.standard",
+      "kind": "mechanical",
+      "evidenceRef": "apple.iphone16.control",
+      "applicability": "standard",
+      "footprintPlane": "yz",
+      "flareAngleFromSurface": 55,
+      "footprint": {
+        "center": {
+          "x": 96.23,
+          "y": 3.9
+        },
+        "width": 25,
+        "height": 8.4,
+        "cornerRadius": 2.2
+      }
+    },
+    {
+      "id": "camera-control.thin",
+      "kind": "mechanical",
+      "evidenceRef": "apple.iphone16.control",
+      "applicability": "thin",
+      "footprintPlane": "yz",
+      "flareAngleFromSurface": 25,
+      "normalSections": [
+        {
+          "distance": 0.4,
+          "width": 29.7,
+          "height": 6.32
+        }
+      ],
+      "footprint": {
+        "center": {
+          "x": 96.23,
+          "y": 3.9
+        },
+        "width": 17.5,
+        "height": 3.4
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/camera-strategy-registry.schema.json",
+  "title": "CameraStrategyRegistry",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "CameraStrategyRegistry"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "revision": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "strategies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": ["auto", "asymmetric", "roundedRectangle", "capsule", "customContour"]
+          },
+          "title": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/LocalizedText"
+          },
+          "implementation": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ImplementationStatus"
+          },
+          "requiredCapabilities": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            "uniqueItems": true
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            "uniqueItems": true
+          },
+          "geometryInputs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            "uniqueItems": true
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "profileRef": {
+                  "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+                },
+                "geometryProfile": {
+                  "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PinnedFile"
+                },
+                "mode": {
+                  "const": "experimental"
+                }
+              },
+              "required": ["profileRef", "geometryProfile", "mode"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "implementation",
+          "requiredCapabilities",
+          "controls",
+          "geometryInputs",
+          "references"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["type", "schemaVersion", "id", "revision", "strategies"],
+  "additionalProperties": false
+}

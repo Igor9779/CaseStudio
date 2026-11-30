@@ -1,0 +1,61 @@
+{
+  "type": "CaseTemplate",
+  "schemaVersion": "1.0.0",
+  "id": "universal-leather-case",
+  "revision": "1.0.0",
+  "title": {
+    "ru": "Универсальный чехол с кожаной отделкой"
+  },
+  "requiredCapabilities": ["cameraPlatform"],
+  "strategies": {
+    "camera": "auto"
+  },
+  "partRoles": ["TPU_Case", "Camera_Frame"],
+  "catalogRef": {
+    "id": "legacy.phase1.parameters",
+    "revision": "1.0.0",
+    "sha256": "9e1920d58ea5f87e508eb3791aeec602b76451bf5780d5f0878f8efdedfc0689"
+  },
+  "validationPolicyRef": {
+    "id": "universal-leather-case.validation",
+    "revision": "1.0.0",
+    "sha256": "d5edbffb51d4a00a7a2b7a4cf6237b6d94aaf81fca4669c19b61473b979b4eb3"
+  },
+  "cameraStrategyRegistryRef": {
+    "id": "case-studio.camera-strategies",
+    "revision": "1.0.0",
+    "sha256": "33db1eb1b7321b958adf279dabd2f975a0d25d6ccd092052012aec5b04071e1d"
+  },
+  "cameraParameterCatalogRef": {
+    "id": "case-studio.camera-parameters-planned",
+    "revision": "1.0.0",
+    "sha256": "bcf7a89c1527f63c484f917838f71f6ab229032e450a93ef8efaacb32437697c"
+  },
+  "supportedModes": ["experimental"],
+  "exportTargets": [
+    {
+      "format": "f3d",
+      "targetRole": "assembly"
+    },
+    {
+      "format": "step",
+      "targetRole": "assembly"
+    },
+    {
+      "format": "stl",
+      "targetRole": "TPU_Case"
+    },
+    {
+      "format": "stl",
+      "targetRole": "Camera_Frame"
+    },
+    {
+      "format": "3mf",
+      "targetRole": "TPU_Case"
+    },
+    {
+      "format": "3mf",
+      "targetRole": "Camera_Frame"
+    }
+  ]
+}

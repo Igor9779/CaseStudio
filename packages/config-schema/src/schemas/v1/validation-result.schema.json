@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/validation-result.schema.json",
+  "title": "ValidationResult",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ValidationResult"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "checkId": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "stage": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Stage"
+    },
+    "category": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/EngineeringCategory"
+    },
+    "status": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+    },
+    "severity": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Severity"
+    },
+    "policyOutcome": {
+      "enum": ["accepted", "blocked", "allowedExperimental", "notEvaluated"]
+    },
+    "partRoles": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "uniqueItems": true
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "uniqueItems": true
+    },
+    "measured": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+    },
+    "threshold": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+    },
+    "unit": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Unit"
+    },
+    "diagnostic": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/BuildDiagnostic"
+    },
+    "exception": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ExperimentalException"
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "checkId",
+    "stage",
+    "category",
+    "status",
+    "severity",
+    "policyOutcome",
+    "partRoles",
+    "evidenceRefs"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "policyOutcome": {
+            "const": "accepted"
+          },
+          "severity": {
+            "enum": ["info", "warning"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "const": "fail"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "policyOutcome": {
+            "enum": ["blocked", "allowedExperimental"]
+          },
+          "severity": {
+            "enum": ["warning", "error"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "enum": ["notRun", "notApplicable"]
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "policyOutcome": {
+            "const": "notEvaluated"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["policyOutcome"],
+        "properties": {
+          "policyOutcome": {
+            "const": "allowedExperimental"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "const": "fail"
+          },
+          "category": {
+            "const": "keepoutCompliance"
+          },
+          "severity": {
+            "const": "warning"
+          },
+          "exception": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ExperimentalException"
+          }
+        },
+        "required": ["exception"]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["policyOutcome"],
+        "properties": {
+          "policyOutcome": {
+            "not": {
+              "const": "allowedExperimental"
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "type": "object",
+          "anyOf": [
+            {
+              "properties": {
+                "exception": true
+              },
+              "required": ["exception"]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dependentRequired": {
+    "measured": ["unit"],
+    "threshold": ["unit"]
+  }
+}

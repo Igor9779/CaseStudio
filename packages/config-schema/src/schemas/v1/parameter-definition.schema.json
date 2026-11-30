@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/parameter-definition.schema.json",
+  "title": "ParameterDefinition",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ParameterDefinition"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "title": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/LocalizedText",
+      "type": "object",
+      "minProperties": 1
+    },
+    "description": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/LocalizedText",
+      "type": "object",
+      "minProperties": 1
+    },
+    "category": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Category"
+    },
+    "classification": {
+      "enum": [
+        "userEditable",
+        "phoneProfile",
+        "derived",
+        "manufacturing",
+        "engineeringConstraint",
+        "internal"
+      ]
+    },
+    "dataType": {
+      "enum": ["number", "integer", "boolean", "enum", "string", "object", "array"]
+    },
+    "unit": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Unit"
+    },
+    "editPolicy": {
+      "enum": ["readOnly", "presetOnly", "editable"]
+    },
+    "level": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/EditLevel"
+    },
+    "changeImpact": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ChangeImpact"
+    },
+    "dependsOn": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "uniqueItems": true
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "phoneProfile",
+            "caseDesign",
+            "calculation",
+            "insertOrMaterial",
+            "rule",
+            "runtime",
+            "synthetic"
+          ]
+        },
+        "confidence": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Confidence"
+        },
+        "location": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/SourceLocation"
+        },
+        "dataLocation": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/RelativePath"
+            },
+            "jsonPointer": {
+              "type": "string",
+              "pattern": "^(/|$)"
+            }
+          },
+          "required": ["file", "jsonPointer"],
+          "additionalProperties": false
+        },
+        "legacyId": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "legacyExpression": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+        }
+      },
+      "required": ["kind", "confidence"],
+      "additionalProperties": false
+    },
+    "implementation": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ImplementationStatus"
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "offline": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VerificationStatus"
+        },
+        "native": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VerificationStatus"
+        },
+        "physical": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VerificationStatus"
+        },
+        "scope": {
+          "enum": ["none", "nominalValue", "implementedCheck", "physicalSample"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/SourceLocation"
+          }
+        }
+      },
+      "required": ["offline", "native", "physical", "scope"],
+      "additionalProperties": false
+    },
+    "checkRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "uniqueItems": true
+    },
+    "subcategory": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "defaultValue": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+    },
+    "allowedValues": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "range": {
+      "type": "object",
+      "properties": {
+        "evidenceRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "minimum": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "maximum": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        }
+      },
+      "required": ["evidenceRef"],
+      "additionalProperties": false,
+      "minProperties": 2
+    },
+    "step": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PositiveNumber"
+    },
+    "control": {
+      "enum": [
+        "numberInput",
+        "select",
+        "toggle",
+        "textInput",
+        "objectEditor",
+        "arrayEditor",
+        "readOnly"
+      ]
+    },
+    "visibleWhen": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Condition"
+    },
+    "availableWhen": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Condition"
+    },
+    "requires": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Condition"
+    },
+    "changeNotes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "id",
+    "title",
+    "description",
+    "category",
+    "classification",
+    "dataType",
+    "unit",
+    "editPolicy",
+    "level",
+    "changeImpact",
+    "dependsOn",
+    "source",
+    "implementation",
+    "verification",
+    "checkRefs"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": ["classification"],
+        "properties": {
+          "classification": {
+            "not": {
+              "const": "userEditable"
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "editPolicy": {
+            "const": "readOnly"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "not": {
+              "enum": ["number", "integer"]
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "type": "object",
+          "anyOf": [
+            {
+              "properties": {
+                "range": true
+              },
+              "required": ["range"]
+            },
+            {
+              "properties": {
+                "step": true
+              },
+              "required": ["step"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "enum": ["boolean", "string", "enum"]
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "const": "unitless"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "const": "enum"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": ["allowedValues"]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["editPolicy"],
+        "properties": {
+          "editPolicy": {
+            "const": "presetOnly"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": ["allowedValues"]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "const": "number"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "defaultValue": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+          },
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "const": "integer"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "defaultValue": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/SafeInteger"
+          },
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/SafeInteger"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "const": "boolean"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "defaultValue": {
+            "type": "boolean"
+          },
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "const": "enum"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "defaultValue": {
+            "type": "string"
+          },
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "const": "string"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "defaultValue": {
+            "type": "string"
+          },
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "const": "object"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "defaultValue": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonObject"
+          },
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonObject"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["dataType"],
+        "properties": {
+          "dataType": {
+            "const": "array"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "defaultValue": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonArray"
+          },
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonArray"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ]
+}

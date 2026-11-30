@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/parameter-catalog.schema.json",
+  "title": "ParameterCatalog",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ParameterCatalog"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "revision": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/parameter-definition.schema.json"
+      },
+      "minItems": 1
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/RelativePath"
+        },
+        "sha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        },
+        "revision": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+        }
+      },
+      "required": ["file", "sha256", "revision"],
+      "additionalProperties": false
+    },
+    "synthetic": {
+      "type": "boolean"
+    }
+  },
+  "required": ["type", "schemaVersion", "id", "revision", "definitions"],
+  "additionalProperties": false
+}

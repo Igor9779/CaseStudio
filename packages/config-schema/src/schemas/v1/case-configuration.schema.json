@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/case-configuration.schema.json",
+  "title": "CaseConfiguration",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "CaseConfiguration"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "profileRef": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+    },
+    "templateRef": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+    },
+    "catalogRef": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+    },
+    "overrides": {
+      "type": "object",
+      "properties": {
+        "fitAndClearances": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "caseBody": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "screenProtection": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "buttons": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "functionalCutouts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "cameraOpenings": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "cameraFrame": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "magSafe": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "leather": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "innerLining": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "manufacturing": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "additionalFeatures": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        },
+        "export": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "displayUnits": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "enum": ["mm", "in"]
+        },
+        "angle": {
+          "enum": ["deg", "rad"]
+        }
+      },
+      "required": ["length", "angle"],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "revision": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+        },
+        "mode": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Mode"
+        },
+        "requestedCameraStrategy": {
+          "enum": ["auto", "asymmetric", "roundedRectangle", "capsule", "customContour"]
+        },
+        "resolvedCameraStrategy": {
+          "enum": ["asymmetric", "roundedRectangle", "capsule", "customContour"]
+        },
+        "legacyModelId": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "geometryProfile": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PinnedFile"
+        },
+        "engineeringAudit": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/PinnedFile"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "verification": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+            },
+            "mathematics": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+            },
+            "nativeBRep": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+            },
+            "physicalFit": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+            }
+          },
+          "required": ["schema", "mathematics", "nativeBRep", "physicalFit"],
+          "additionalProperties": false
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/validation-result.schema.json"
+          }
+        },
+        "geometryProfileFormat": {
+          "const": "v64PeriodicCubicSweep3D"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "mode",
+        "requestedCameraStrategy",
+        "resolvedCameraStrategy",
+        "legacyModelId",
+        "geometryProfile",
+        "engineeringAudit",
+        "features",
+        "verification",
+        "checks",
+        "geometryProfileFormat"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "not": {
+                  "const": "experimental"
+                }
+              }
+            },
+            "required": ["mode"]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "checks": {
+                "type": "array",
+                "not": {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "policyOutcome": {
+                        "const": "allowedExperimental"
+                      }
+                    },
+                    "required": ["policyOutcome"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": ["type", "schemaVersion", "profileRef", "templateRef", "catalogRef", "overrides"],
+  "additionalProperties": false
+}

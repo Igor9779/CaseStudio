@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/case-template.schema.json",
+  "title": "CaseTemplate",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "CaseTemplate"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "revision": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "title": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/LocalizedText",
+      "type": "object",
+      "minProperties": 1
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "uniqueItems": true
+    },
+    "strategies": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "propertyNames": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      }
+    },
+    "partRoles": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "catalogRef": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+    },
+    "validationPolicyRef": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+    },
+    "supportedModes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Mode"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "exportTargets": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ExportTarget"
+      },
+      "uniqueItems": true
+    },
+    "cameraStrategyRegistryRef": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+    },
+    "cameraParameterCatalogRef": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "id",
+    "revision",
+    "title",
+    "requiredCapabilities",
+    "strategies",
+    "partRoles",
+    "catalogRef",
+    "validationPolicyRef",
+    "supportedModes",
+    "exportTargets"
+  ],
+  "additionalProperties": false
+}

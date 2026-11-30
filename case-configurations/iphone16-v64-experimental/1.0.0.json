@@ -1,0 +1,268 @@
+{
+  "type": "CaseConfiguration",
+  "schemaVersion": "1.0.0",
+  "profileRef": {
+    "id": "apple.iphone16",
+    "revision": "1.0.0",
+    "sha256": "3fc51585314f904500e8306407d76ae1b85211aefc32ae2c3191be3ffa9729bd"
+  },
+  "templateRef": {
+    "id": "universal-leather-case",
+    "revision": "1.0.0",
+    "sha256": "d6e8f17d07e35d1f409198cca1883a8b540aac5e49abe6c18d90b8b3f2ae35da"
+  },
+  "catalogRef": {
+    "id": "legacy.phase1.parameters",
+    "revision": "1.0.0",
+    "sha256": "9e1920d58ea5f87e508eb3791aeec602b76451bf5780d5f0878f8efdedfc0689"
+  },
+  "overrides": {},
+  "reference": {
+    "id": "iphone16-v64-experimental",
+    "revision": "1.0.0",
+    "mode": "experimental",
+    "requestedCameraStrategy": "auto",
+    "resolvedCameraStrategy": "asymmetric",
+    "legacyModelId": "iPhone_16_Leather_MagSafe_V6_4_Experimental",
+    "geometryProfile": {
+      "path": "FusionIPhone16CaseV64/frame_profile_v64.json",
+      "sha256": "8abde4f29041d86d29715f358929f7adb0e31b81a3e38ad450eb72b43f065ddc"
+    },
+    "geometryProfileFormat": "v64PeriodicCubicSweep3D",
+    "engineeringAudit": {
+      "path": "analysis/V6_4_experimental_geometry.json",
+      "sha256": "29db7beade2e9bb7e28c39d1386e429bac8b9e4e8b8e1bc58d3650ea12443de4"
+    },
+    "features": ["magsafe", "leather", "lining", "camera-frame"],
+    "verification": {
+      "schema": "pass",
+      "mathematics": "pass",
+      "nativeBRep": "notRun",
+      "physicalFit": "notRun"
+    },
+    "checks": [
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.phone",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.flash",
+        "category": "opticalClearance",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.fov",
+        "category": "opticalClearance",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.microphone",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.frame-wall",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.retention",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.simple",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.connectivity",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.sidewalls",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.magsafe",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.lens-protection",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "pass",
+        "severity": "info",
+        "policyOutcome": "accepted",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "keepout.dielectricThickness",
+        "category": "keepoutCompliance",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": ["v64.engineering-audit"],
+        "status": "fail",
+        "severity": "warning",
+        "policyOutcome": "allowedExperimental",
+        "stage": "mathematics",
+        "exception": {
+          "id": "iphone16-v64.keepout2.uniform-thickness",
+          "checkId": "keepout.dielectricThickness",
+          "reason": "V6.4 изменяет толщину диэлектрика в Keepout 2. Исключение относится к одному экспериментальному образцу.",
+          "evidenceRefs": ["v64.engineering-audit"]
+        }
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "keepout.materialCompliance",
+        "category": "keepoutCompliance",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": [],
+        "status": "notRun",
+        "severity": "info",
+        "policyOutcome": "notEvaluated",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.tpu-thickness",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": [],
+        "status": "notRun",
+        "severity": "info",
+        "policyOutcome": "notEvaluated",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.mating-fit",
+        "category": "geometry",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": [],
+        "status": "notRun",
+        "severity": "info",
+        "policyOutcome": "notEvaluated",
+        "stage": "mathematics"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.mechanical-installation",
+        "category": "physicalFit",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": [],
+        "status": "notRun",
+        "severity": "info",
+        "policyOutcome": "notEvaluated",
+        "stage": "physicalFit"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.printability",
+        "category": "manufacturing",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": [],
+        "status": "notRun",
+        "severity": "info",
+        "policyOutcome": "notEvaluated",
+        "stage": "physicalFit"
+      },
+      {
+        "type": "ValidationResult",
+        "schemaVersion": "1.0.0",
+        "checkId": "camera.sensor-access",
+        "category": "geometry",
+        "stage": "mathematics",
+        "status": "notRun",
+        "severity": "info",
+        "policyOutcome": "notEvaluated",
+        "partRoles": ["TPU_Case", "Camera_Frame"],
+        "evidenceRefs": []
+      }
+    ]
+  }
+}

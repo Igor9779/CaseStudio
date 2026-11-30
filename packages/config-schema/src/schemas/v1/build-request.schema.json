@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/build-request.schema.json",
+  "title": "BuildRequest",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "BuildRequest"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "projectVersionId": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "createdAt": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Timestamp"
+    },
+    "engineVersion": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "mode": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Mode"
+    },
+    "configuration": {
+      "$ref": "https://schemas.casestudio.local/v1/case-configuration.schema.json"
+    },
+    "inputSha256": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+    },
+    "configurationSha256": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+    },
+    "workspaceId": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "requestedStages": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Stage"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "requestedChecks": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "uniqueItems": true
+    },
+    "exportTargets": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ExportTarget"
+      },
+      "uniqueItems": true
+    },
+    "experimentalExceptions": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ExperimentalException"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "requestId",
+    "projectVersionId",
+    "createdAt",
+    "engineVersion",
+    "mode",
+    "configuration",
+    "inputSha256",
+    "configurationSha256",
+    "workspaceId",
+    "requestedStages",
+    "requestedChecks",
+    "exportTargets",
+    "experimentalExceptions"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": ["mode"],
+        "properties": {
+          "mode": {
+            "not": {
+              "const": "experimental"
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "experimentalExceptions": {
+            "type": "array",
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

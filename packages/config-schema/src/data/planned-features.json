@@ -1,0 +1,44 @@
+{
+  "type": "PlannedFeatureCatalog",
+  "schemaVersion": "1.0.0",
+  "id": "case-studio.planned-features",
+  "revision": "1.0.0",
+  "features": [
+    {
+      "id": "phoneProfile.additionalModels",
+      "title": {
+        "ru": "Профили других моделей"
+      },
+      "description": {
+        "ru": "Поддержка новой модели после подтверждения исходного чертежа и применимости стратегии."
+      },
+      "category": "phoneProfile",
+      "implementation": "planned",
+      "prerequisites": ["source.provenance", "geometry.strategy"]
+    },
+    {
+      "id": "cameraFrame.qualifiedPresets",
+      "title": {
+        "ru": "Подтверждённые пресеты рамки"
+      },
+      "description": {
+        "ru": "Настройки после проверки нативной посадки, физического образца и правил Keepout."
+      },
+      "category": "cameraFrame",
+      "implementation": "planned",
+      "prerequisites": ["validation.nativeBRep", "validation.physicalFit", "validation.keepout"]
+    },
+    {
+      "id": "additionalFeatures.lanyard",
+      "title": {
+        "ru": "Крепление для ремешка"
+      },
+      "description": {
+        "ru": "Отдельная стратегия построения и проверка прочности крепления."
+      },
+      "category": "additionalFeatures",
+      "implementation": "planned",
+      "prerequisites": ["geometry.strategy", "validation.manufacturing"]
+    }
+  ]
+}

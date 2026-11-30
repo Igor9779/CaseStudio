@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/build-result.schema.json",
+  "title": "BuildResult",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "BuildResult"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "projectVersionId": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "engineVersion": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "inputSha256": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+    },
+    "mode": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Mode"
+    },
+    "status": {
+      "enum": ["success", "partial", "failed", "cancelled", "interrupted"]
+    },
+    "startedAt": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Timestamp"
+    },
+    "finishedAt": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Timestamp"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Stage"
+          },
+          "status": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+          },
+          "at": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Timestamp"
+          }
+        },
+        "required": ["stage", "status"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+        },
+        "mathematics": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+        },
+        "nativeBRep": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+        },
+        "physicalFit": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ResultStatus"
+        }
+      },
+      "required": ["schema", "mathematics", "nativeBRep", "physicalFit"],
+      "additionalProperties": false
+    },
+    "resolvedParameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "value": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "unit": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Unit"
+          },
+          "origin": {
+            "enum": [
+              "user",
+              "factory",
+              "preset",
+              "derived",
+              "manufacturing",
+              "engineering",
+              "internal"
+            ]
+          },
+          "derivedFrom": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": ["id", "value", "unit", "origin", "derivedFrom"],
+        "additionalProperties": false
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "label": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+          },
+          "bodyCount": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Count"
+          }
+        },
+        "required": ["role", "label", "bodyCount"],
+        "additionalProperties": false
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/validation-result.schema.json"
+      }
+    },
+    "exports": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/export-artifact.schema.json"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/BuildDiagnostic"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/BuildDiagnostic"
+      }
+    },
+    "docRef": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonEmptyString"
+    },
+    "sweepOutcome": {
+      "enum": ["pass", "fail", "notRun", "notApplicable"]
+    },
+    "restoration": {
+      "enum": ["restored", "failed", "notRun", "notApplicable"]
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "requestId",
+    "projectVersionId",
+    "engineVersion",
+    "inputSha256",
+    "mode",
+    "status",
+    "startedAt",
+    "finishedAt",
+    "stages",
+    "verification",
+    "resolvedParameters",
+    "components",
+    "checks",
+    "exports",
+    "errors",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": ["mode"],
+        "properties": {
+          "mode": {
+            "not": {
+              "const": "experimental"
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "array",
+            "not": {
+              "contains": {
+                "type": "object",
+                "required": ["policyOutcome"],
+                "properties": {
+                  "policyOutcome": {
+                    "const": "allowedExperimental"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "verification": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "const": "pass"
+              },
+              "mathematics": {
+                "not": {
+                  "const": "fail"
+                }
+              },
+              "nativeBRep": {
+                "not": {
+                  "const": "fail"
+                }
+              },
+              "physicalFit": {
+                "not": {
+                  "const": "fail"
+                }
+              }
+            }
+          },
+          "errors": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "exports": {
+            "type": "array",
+            "not": {
+              "contains": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": {
+                    "const": "failed"
+                  }
+                }
+              }
+            }
+          },
+          "checks": {
+            "type": "array",
+            "not": {
+              "contains": {
+                "type": "object",
+                "required": ["policyOutcome"],
+                "properties": {
+                  "policyOutcome": {
+                    "const": "blocked"
+                  }
+                }
+              }
+            }
+          },
+          "restoration": {
+            "not": {
+              "const": "failed"
+            }
+          },
+          "stages": {
+            "type": "array",
+            "not": {
+              "type": "array",
+              "contains": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": {
+                    "const": "fail"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["mode", "status"],
+        "properties": {
+          "mode": {
+            "const": "production"
+          },
+          "status": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "verification": {
+            "type": "object",
+            "properties": {
+              "mathematics": {
+                "const": "pass"
+              },
+              "nativeBRep": {
+                "const": "pass"
+              },
+              "physicalFit": {
+                "const": "pass"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["exports"],
+        "properties": {
+          "exports": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {
+                "status": {
+                  "const": "completed"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "verification": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "const": "pass"
+              },
+              "mathematics": {
+                "const": "pass"
+              },
+              "nativeBRep": {
+                "const": "pass"
+              }
+            }
+          },
+          "checks": {
+            "type": "array",
+            "not": {
+              "type": "array",
+              "contains": {
+                "type": "object",
+                "required": ["policyOutcome"],
+                "properties": {
+                  "policyOutcome": {
+                    "const": "blocked"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
