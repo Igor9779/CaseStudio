@@ -4,13 +4,17 @@ Case Studio — локальный конфигуратор для параме�
 
 Phase 2C.2 рассчитывает корпус, функциональные вырезы, пазы MagSafe и стек материалов из версионируемых входов. [Параметрический корпус](docs/architecture/parametric-case-body.md), [паритет](docs/architecture/phase-2c2-parity-report.md).
 
+Phase 2C.3A рассчитывает асимметричный и скруглённый прямоугольный камерные проёмы, сопрягаемые контуры на плоскостях корпуса и предварительные геометрические зазоры. Точный эталон V6.4 Experimental сохраняет статус Keepout 2 `fail`. Новые варианты доступны через инженерный API для предварительных расчётов. [Камерные контуры](docs/architecture/parametric-camera-contours.md), [паритет](docs/architecture/phase-2c3a-parity-report.md).
+
+Phase 2C.3B рассчитывает отдельную пространственную рамку, H-образный паз, удерживающие выступы, гребень и внутренний скос. Вырез TPU, отверстия кожи и подкладки используют общий контур и фактический пакет слоёв. Инженерный режим также поддерживает сквозной вырез без рамки. [Камерная рамка](docs/architecture/parametric-camera-frame.md), [паритет V6.4](docs/architecture/phase-2c3b-parity-report.md).
+
 ## Что есть в проекте
 
 | Путь                                                 | Содержание                                                                                                                          |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | [`packages/config-schema/`](packages/config-schema/) | Канонические JSON Schema Draft 2020-12, TypeScript-типы, Ajv, каталог из 166 записей и отдельный перечень будущих опций.            |
 | [`packages/shared/`](packages/shared/)               | Правила переопределений, зависимости и чистые функции для будущего редактора.                                                       |
-| [`cad-engine/`](cad-engine/)                         | Офлайн-валидатор, математическое ядро и параметрический расчёт корпуса, зон доступа и MagSafe.                                      |
+| [`cad-engine/`](cad-engine/)                         | Офлайн-валидатор, математическое ядро и параметрический расчёт корпуса, зон доступа, MagSafe и камерных контуров.                   |
 | [`phone-profiles/`](phone-profiles/)                 | Версионируемый профиль iPhone 16 со ссылками на источники.                                                                          |
 | [`case-templates/`](case-templates/)                 | Универсальный шаблон и его политика инженерных проверок.                                                                            |
 | [`case-configurations/`](case-configurations/)       | Закреплённый по хешам снимок V6.4 Experimental.                                                                                     |
@@ -59,6 +63,27 @@ npm run test:case-body
 
 Проверка `body:check` рассчитывает эталон через доверенные контракты. Тесты корпуса и команда паритета также запускаются с `python -S`. Доступные инженерные вводы и границы указаны в документации. [Корпус](docs/architecture/parametric-case-body.md), [функциональные зоны](docs/architecture/functional-zone-engine.md), [MagSafe](docs/architecture/magsafe-geometry-engine.md), [пакет материалов](docs/architecture/material-stack.md).
 
+## Проверки камерных контуров Phase 2C.3A
+
+```sh
+npm run camera:check
+npm run camera:parity
+npm run test:camera
+```
+
+`camera:check` проверяет расчёт по доверенным данным библиотеки, `camera:parity` выводит независимые сравнения с числовыми результатами V6.4. Математические тесты и паритет выполняются с `python -S`. [Стратегии](docs/architecture/camera-geometry-strategies.md), [смещения](docs/architecture/camera-contour-offsets.md).
+
+## Проверки камерной рамки Phase 2C.3B
+
+```sh
+npm run frame:check
+npm run frame:parity
+npm run frame:scenarios
+npm run test:frame
+```
+
+`frame:check` строит математический план архивной V6.4, `frame:parity` сравнивает независимый пересчёт с исходными кольцами, `frame:scenarios` выводит результаты инженерных проб. Геометрические тесты и сравнения выполняются с `python -S`.
+
 ## Исходные офлайн-тесты
 
 Для 118 тестов исходных генераторов дополнительно установите NumPy и PyMuPDF из [файла зависимостей](analysis/requirements-analysis.txt).
@@ -83,7 +108,7 @@ npm run test:legacy
 | `apps/api/`     | Локальный API на Node.js и Express. Ajv для контрактов, SQLite для сохранения проектов и конфигураций.  |
 | `fusion-addin/` | Локальная интеграция с Fusion для получения проверенных заданий и публикации событий построения.        |
 
-Следующий этап Phase 2C.3 рассчитывает общий пространственный профиль камеры для отверстия TPU, рамки, паза и раскроя. Geometry Plan и нативная материализация следуют отдельными этапами. [Дорожная карта CAD Engine](docs/architecture/migration-roadmap.md).
+Phase 2C.3C охватывает полную пространственную оптику, механику и Keepout новых вариантов. Geometry Plan и нативное построение следуют отдельными этапами. [Дорожная карта CAD Engine](docs/architecture/migration-roadmap.md).
 
 ## Локальные файлы
 

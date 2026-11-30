@@ -13,6 +13,13 @@ const targets = {
   body: ["cad-engine/case_body_library.py"],
   caseGeometry: ["-S", "-m", "unittest", "discover", "-s", "tests/case_geometry_python", "-v"],
   bodyParity: ["-S", "tests/case_geometry_python/parity_cases.py"],
+  camera: ["cad-engine/camera_library.py"],
+  cameraGeometry: ["-S", "-m", "unittest", "discover", "-s", "tests/camera_geometry_python", "-v"],
+  cameraParity: ["-S", "tests/camera_geometry_python/parity_report.py"],
+  frame: ["cad-engine/camera_library.py", "--frame"],
+  frameGeometry: ["-S", "-m", "unittest", "discover", "-s", "tests/frame_geometry_python", "-v"],
+  frameParity: ["-S", "tests/frame_geometry_python/frame_parity.py"],
+  frameScenarios: ["-S", "tests/frame_geometry_python/frame_scenarios.py"],
 };
 const selected = process.argv[2];
 if (!Object.hasOwn(targets, selected))
