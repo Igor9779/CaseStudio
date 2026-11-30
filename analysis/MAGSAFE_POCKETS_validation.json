@@ -1,0 +1,756 @@
+{
+  "status": "offline_checks_passed_native_magsafe_not_executed",
+  "backup": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-magsafe-20261110-103118-001503",
+  "before_manifest": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-magsafe-20261110-103118-001503/before_sha256.json",
+  "changed_existing_files": [
+    "FusionIPhone16Case/FusionIPhone16Case.py",
+    "FusionIPhone16Case/specs.py",
+    "README_RU.md",
+    "tests/test_camera_guard.py",
+    "tests/test_cutout_scope.py",
+    "tests/test_parameter_sweep.py",
+    "tests/test_recompute_pipeline.py",
+    "tests/test_sketch_constraints.py"
+  ],
+  "new_files": [
+    "analysis/MAGSAFE_POCKETS_RU.md",
+    "analysis/MAGSAFE_POCKETS_SHA256SUMS.txt",
+    "analysis/MAGSAFE_POCKETS_validation.json",
+    "tests/fixtures/magsafe_scope.json",
+    "tests/test_magsafe.py"
+  ],
+  "sha256": {
+    "FusionIPhone16Case/FusionIPhone16Case.manifest": "a186ab106e367bc3f473d79d4643530c4b79ea78613db5492227af501d398519",
+    "FusionIPhone16Case/FusionIPhone16Case.py": "4e5323e95d3ede968ffef651d12b9e3a0d8f777623ce46a344601f96ad6a66e4",
+    "FusionIPhone16Case/drawing_data.json": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1",
+    "FusionIPhone16Case/sketch_coordinates.py": "680e6031c841141a5296ae7d6e5aa2a45afa72d5b693350169090170df7ba229",
+    "FusionIPhone16Case/specs.py": "3290e4cfa69056014476faffd7475f49a74c04d22adb6a0c39e96e27f3c14f50",
+    "README_RU.md": "ad632fc3b0707a4e975186407a2359222582084fce15b87e58b09534a7f6e941",
+    "analysis/MAGSAFE_POCKETS_RU.md": "9b5d9d28cf7e51f6e3e1352a564ee9b2c6573461a744d91e51f6cfcb60f00cc1",
+    "tests/fixtures/magsafe_scope.json": "ee1d5553fadbfe2a6fb949fb897769274f6ff0d5650a5c9f331c61fbbf68cff9",
+    "tests/test_camera_guard.py": "261b24e1ccf0d6a387bc6a158a07a91c57332db1821de88bead061c0ac02753f",
+    "tests/test_cutout_scope.py": "7e5ec673a69d7455a0f227134c51e0228bf10cf6e86e0a9d70629484f494bb5a",
+    "tests/test_magsafe.py": "d7777eed9346e838c55c00ecefa4222e915571be117314a8b48eef7453f81a69",
+    "tests/test_parameter_sweep.py": "bd47b62540855e6750dbb230d0f08b5676c05baae56521d92e6056a0f03da07c",
+    "tests/test_recompute_pipeline.py": "e4ee30794a376cddb972ba5bfe34e5af17e95a498fe5e5dd701bdcc1fd4845cd",
+    "tests/test_sketch_constraints.py": "2eb54e364185ad9791712ce4749b6d264d7f9f4cea98530fb8f76bf7a1744c06"
+  },
+  "protected_old_methods": {
+    "__init__": true,
+    "remember": true,
+    "fresh": true,
+    "refresh_state": true,
+    "recompute_for_validation": true,
+    "log": true,
+    "snapshot": true,
+    "operation": true,
+    "internal_unit": true,
+    "evaluate_live": true,
+    "value": true,
+    "mm": true,
+    "parameter_snapshot": true,
+    "expected_dimensions": true,
+    "sketch": true,
+    "seed_point": true,
+    "coordinate_datum": true,
+    "xy": true,
+    "rect": true,
+    "circle": true,
+    "datum_diagnostic": true,
+    "coordinate_failure": true,
+    "verify_coordinates": true,
+    "capsule": true,
+    "u_notch": true,
+    "button_notch": true,
+    "button_group_notch": true,
+    "usb_notch": true,
+    "notch_definitions": true,
+    "notch_sides": true,
+    "check_cutout_layout": true,
+    "check_original_access_envelopes": true,
+    "wall_box": true,
+    "check_solid_box": true,
+    "verify_open_cutouts": true,
+    "check_camera_void": true,
+    "check_camera_box_void": true,
+    "check_camera_empty": true,
+    "camera_opening_geometry": true,
+    "camera_profile": true,
+    "camera_temporary_rectangle": true,
+    "verify_camera_opening": true,
+    "rear_panel_plane": true,
+    "camera_guard_geometry": true,
+    "camera_guard_section": true,
+    "camera_guard_band": true,
+    "require_camera_guard_band": true,
+    "camera_guard_base_check": true,
+    "camera_guard_path": true,
+    "camera_guard_section_audit": true,
+    "camera_guard_added_material": true,
+    "add_camera_guard": true,
+    "verify_camera_guard": true,
+    "finish": true,
+    "plane": true,
+    "axis_plane": true,
+    "outline": true,
+    "extrude": true,
+    "fillet_at_z": true,
+    "yz": true,
+    "button": true,
+    "expressions_match": true,
+    "check_restored": true,
+    "save_sweep_results": true,
+    "set_parameter_expression": true,
+    "sweep": true
+  },
+  "old_parameter_definitions_unchanged": 83,
+  "added_parameter_count": 11,
+  "total_parameter_count": 94,
+  "build_and_verify_additive_AST_regression": true,
+  "prior_67_tests_retained": true,
+  "tests": {
+    "tests_run": 80,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 156.381,
+    "native_fusion_execution": false
+  },
+  "geometry": {
+    "baseline": {
+      "center_mm": [
+        35.815,
+        73.82
+      ],
+      "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+      "outer_radius_mm": 27.5,
+      "inner_radius_mm": 22.5,
+      "ring_width_mm": 5.0,
+      "alignment_center_mm": [
+        35.815,
+        117.15499999999999
+      ],
+      "alignment_radius_mm": 3.535,
+      "alignment_length_mm": 18.07,
+      "alignment_straight_mm": 11.0,
+      "edge_gap_mm": 6.799999999999999,
+      "center_offset_mm": 43.334999999999994,
+      "panel_z_mm": -1.9,
+      "pocket_floor_z_mm": -1.15,
+      "depth_mm": 0.75,
+      "remaining_back_mm": 0.75,
+      "insert_recess_without_glue_mm": 0.050000000000000044,
+      "bounds_mm": [
+        [
+          8.314999999999998,
+          46.31999999999999,
+          63.315,
+          101.32
+        ],
+        [
+          32.28,
+          108.11999999999999,
+          39.349999999999994,
+          126.18999999999998
+        ]
+      ],
+      "camera_guard_gap_mm": 2.2706150391312114
+    },
+    "trials": [
+      {
+        "parameter": "wallThickness",
+        "expression": "1.80 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.2706150391312114
+        }
+      },
+      {
+        "parameter": "fitClearance",
+        "expression": ".40 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.2706150391312114
+        }
+      },
+      {
+        "parameter": "phoneWidth",
+        "expression": "72 mm",
+        "layout": {
+          "center_mm": [
+            36.0,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            36.0,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.5,
+              46.31999999999999,
+              63.5,
+              101.32
+            ],
+            [
+              32.465,
+              108.11999999999999,
+              39.535,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.3237298108933366
+        }
+      },
+      {
+        "parameter": "phoneHeight",
+        "expression": "148 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            74.0
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.335
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.5,
+              63.315,
+              101.5
+            ],
+            [
+              32.28,
+              108.3,
+              39.349999999999994,
+              126.36999999999999
+            ]
+          ],
+          "camera_guard_gap_mm": 2.4431693347064645
+        }
+      },
+      {
+        "parameter": "phoneThickness",
+        "expression": "8 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.0592784754383153
+        }
+      },
+      {
+        "parameter": "backThickness",
+        "expression": "1.60 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -2.0,
+          "pocket_floor_z_mm": -1.25,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.8500000000000001,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.1804488660952366
+        }
+      },
+      {
+        "parameter": "buttonClearance",
+        "expression": ".40 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.2706150391312114
+        }
+      },
+      {
+        "parameter": "cameraClearance",
+        "expression": ".60 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.1706150391312136
+        }
+      },
+      {
+        "parameter": "cornerRadius",
+        "expression": "17.50 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.2706150391312114
+        }
+      },
+      {
+        "parameter": "retentionInset",
+        "expression": ".80 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.2706150391312114
+        }
+      },
+      {
+        "parameter": "cutoutRadius",
+        "expression": "1.20 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.2706150391312114
+        }
+      },
+      {
+        "parameter": "cutoutOverrun",
+        "expression": "1.20 mm",
+        "layout": {
+          "center_mm": [
+            35.815,
+            73.82
+          ],
+          "center_status": "PROVISIONAL_PRODUCT_CENTER_NOT_CONFIRMED_MAGSAFE",
+          "outer_radius_mm": 27.5,
+          "inner_radius_mm": 22.5,
+          "ring_width_mm": 5.0,
+          "alignment_center_mm": [
+            35.815,
+            117.15499999999999
+          ],
+          "alignment_radius_mm": 3.535,
+          "alignment_length_mm": 18.07,
+          "alignment_straight_mm": 11.0,
+          "edge_gap_mm": 6.799999999999999,
+          "center_offset_mm": 43.334999999999994,
+          "panel_z_mm": -1.9,
+          "pocket_floor_z_mm": -1.15,
+          "depth_mm": 0.75,
+          "remaining_back_mm": 0.75,
+          "insert_recess_without_glue_mm": 0.050000000000000044,
+          "bounds_mm": [
+            [
+              8.314999999999998,
+              46.31999999999999,
+              63.315,
+              101.32
+            ],
+            [
+              32.28,
+              108.11999999999999,
+              39.349999999999994,
+              126.18999999999998
+            ]
+          ],
+          "camera_guard_gap_mm": 2.2706150391312114
+        }
+      }
+    ],
+    "expected_removed_mm3": {
+      "ring": 589.0486225480862,
+      "alignment": 87.77103649320384,
+      "total": 676.81965904129
+    },
+    "center_source": "Apple drawing PDF p5 PRODUCT CENTER, no confirmed MagSafe center; allowed geometric fallback",
+    "source_file": "/Users/igorbondarenko/Desktop/iphone-16.pdf"
+  },
+  "python39_grammar_files": 12,
+  "python39_execution": false,
+  "offline_interpreter": "3.14.5",
+  "native_magsafe_run": false,
+  "native_exports_created": false,
+  "physical_insert_fitting": false,
+  "center_confirmed_by_Apple": false,
+  "source_center_evidence": {
+    "pdf_sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+    "page": 5,
+    "label": "PRODUCT CENTER",
+    "dimensions_mm": [
+      35.81,
+      73.82
+    ],
+    "confirmed_MagSafe_coordinate_present": false,
+    "used_expressions": [
+      "phoneWidth/2",
+      "phoneHeight/2"
+    ],
+    "status": "provisional geometric center permitted by user"
+  },
+  "native_checks": [
+    "actual outside plane/normal",
+    "exact annular profile selection",
+    "two blind Cut features",
+    "real outward floor faces at correct depth",
+    "full empty ring/capsule volumes",
+    "retained panel and central disk",
+    "unchanged surrounding land",
+    "one connected solid",
+    "exact removed-mask equivalence and no added material",
+    "repeat after guard and in each original sweep validation"
+  ],
+  "original_profile_math": {
+    "status": "offline_geometry_checks_passed",
+    "deviation_to_pdf_mm": 0.013669153644106837,
+    "includes_MagSafe": false
+  },
+  "historical_files_unchanged": 122,
+  "deleted_files": [],
+  "new_sketches": 2,
+  "new_cut_operations": 2,
+  "original_sweep_step_count": 12,
+  "run_parameter_sweep": true,
+  "export_formats_unchanged": [
+    "f3d",
+    "step",
+    "3mf",
+    "stl"
+  ],
+  "preexisting_native_failure": {
+    "run": "exports/20261109-205016-918816",
+    "error": "Camera guard has a sharp seam instead of a tangent transition",
+    "check_preserved": true,
+    "MagSafe_added_before_this_check": true
+  },
+  "known_phoneWidth_failure": {
+    "step": 3,
+    "expected_x_mm": 54.6,
+    "actual_x_mm": 54.23,
+    "deviation_mm": 0.37,
+    "unchanged": true
+  },
+  "limitations": [
+    "provisional center, not confirmed coil position",
+    "no native pocket validation in this session",
+    "no functional MagSafe/charging/adhesive/FDM certification",
+    "existing camera-guard check may stop run before complete validation/export",
+    "existing phoneWidth sweep failure not fixed"
+  ]
+}

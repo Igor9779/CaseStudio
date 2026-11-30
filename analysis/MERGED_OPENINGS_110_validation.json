@@ -1,0 +1,759 @@
+{
+  "completed_at": "2026-11-09T17:27:49",
+  "base": "OPEN_CUTOUTS 1.1.0",
+  "backup": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-merged-openings-110-20261109-171416-765926",
+  "status": "geometry_changes_verified_offline_only",
+  "changed_files": [
+    {
+      "path": "README_RU.md",
+      "before_sha256": "45efec49d36da2bd0eb978064ece256f4956e0e157e4009aabb8caa67ee6e1e7",
+      "after_sha256": "2ce145f26ebee5d957fa4dfaead5a9aaccbac275a5cef9121b72f02b7ae5e31f"
+    },
+    {
+      "path": "tests/test_recompute_pipeline.py",
+      "before_sha256": "30cb589e6376cc812ccb0d5aca3c93e8c9f6a8da0bd6122982393a9631d6b7ea",
+      "after_sha256": "ab2ff7974faf415245428ec56d5b8610f8c95cee7e93935812f8ca718633f126"
+    },
+    {
+      "path": "tests/test_sketch_constraints.py",
+      "before_sha256": "7518442266067b60d32be195be77580fc400cc555077f38d46257691c5b948b3",
+      "after_sha256": "32e1acb7737e10a8157aaea2fe10f12e5f1a092751913f94795afd95a024beee"
+    },
+    {
+      "path": "tests/test_open_cutouts.py",
+      "before_sha256": "4eb75eecb2f2ab02dbfe2ac239a7392492688a47112f2006796e3e2a883d2f8c",
+      "after_sha256": "9226390892c9f99538d9dcdd1f42b8d44940627ef54473e445cb68213e5ad340"
+    },
+    {
+      "path": "FusionIPhone16Case/specs.py",
+      "before_sha256": "66325d54f01593259ecf8695bd1ba6c4452ab49f7aa99e7001fbb205050214b7",
+      "after_sha256": "6a65585ebd7aa8b26cd5160f3365bb2f6be404bc33eae6ac3339b51fee9f3287"
+    },
+    {
+      "path": "FusionIPhone16Case/FusionIPhone16Case.py",
+      "before_sha256": "18fb6d1c11ab29a1c142c99cbc4cacc3b45125739957cd55efa240262a057f76",
+      "after_sha256": "d494727e023718c84b12b3afa84456e74ebb45f69792068c73187467250e50ce"
+    }
+  ],
+  "added_files": [
+    "tests/test_cutout_scope.py",
+    "tests/fixtures/open_cutouts110_invariants.json",
+    "analysis/MERGED_OPENINGS_110_RU.md",
+    "analysis/MERGED_OPENINGS_110_validation.json"
+  ],
+  "changed_builder_methods": [
+    "usb_notch",
+    "notch_definitions",
+    "check_cutout_layout",
+    "verify_open_cutouts",
+    "build"
+  ],
+  "unchanged_builder_method_sha256": {
+    "__init__": "dace509a982a17215dc5892ef1df3995ae8c9fe77f805b75fb2da7f5390ee2b1",
+    "remember": "0da6785f292582eccee4bfe56dfcf52887f4f1760ea5a0036c42a61505d895e9",
+    "fresh": "49920d42b204447f17df619a492800266eaabc299b02755b9b5c8212851bf691",
+    "refresh_state": "f7392516afd0c0923baee20f8b15e9356012263c2e24225fa838a2f0378eb305",
+    "recompute_for_validation": "96469a806fd8f4b26058ead2e7d28bda2668eae65a9089a81761670d9f30d3c0",
+    "log": "f603855df2c72c3bcb5959c38d0c09c7ad592a23a065c16532bd3a78bc470709",
+    "snapshot": "e093ab0ac164914dd1dc97ab3cda6c603dbcdfeab93c7fec2e648f9b69e0ec8c",
+    "operation": "189a70db0a8894659b6b55ab2f952975ebbcf340db25e5cf3d95a9a8bee1252a",
+    "internal_unit": "fbb403633936903c7e234fcfbfe0de0ff02ad5974d66890e2df157952ecdc08c",
+    "evaluate_live": "95f657843a8a36ca3c234d919651f96fa546ff5796f46e638b9eaeb1d03efb15",
+    "value": "d2f5ecbd6847c2228cf284a767062bce26250dc38abb4d408d7854b7a75c579c",
+    "mm": "29c874512b00c9b3b7b78b6a0cd6fda6cf9bc37d9751d198396c36b95fdb1018",
+    "parameter_snapshot": "910250b6e5c2625388c537cbca3f6c6ca6bca0cd992de1a25d34a5e3244a9bbb",
+    "expected_dimensions": "9fb98bb11b3fc0824d26438f85b945351867f646f0e995aebb52415d0a8ef8d6",
+    "sketch": "ca7f028a3753993ec4206cb836d2c4e3ddb1b66a8b45f0540445afad8e832b22",
+    "seed_point": "95e7e63fa2ef6316fee55b0ddfdb749583ec2527a8fdfd25ad790bad4a2e1720",
+    "coordinate_datum": "874bc9fdeab39461b3670baeedb4abf54474f35ec9a553b1bc8200364a0a571a",
+    "xy": "dfc5297733c866aa98901a7f91e402416a835d05ae6be8d6cbeb33f9ec4985f9",
+    "rect": "54081170aad88061ef0865f5d376146ec4266970c877fd9b47fd4fad3610135c",
+    "circle": "efcef258c8bd15246267a739c2c5f6a86d6a74439da73b68e3575189425994ca",
+    "datum_diagnostic": "e52b9011d5b551b177c971e189b0e609aeafabbe3ca577772b6e97c0a37e3a97",
+    "coordinate_failure": "322344e872e57c50bd6708186b7c32beae7ac173ea9ed507f2756fbea62433f3",
+    "verify_coordinates": "39fa70813bcda1689f55b57ed74d9dfdc9094f0726f7c0db5ea259019812bf44",
+    "capsule": "6f768603604920444c7de07e1c311e30a91568ed7a131b2b7b04906e9df12e1c",
+    "u_notch": "2c9f48beb6dad1a138ee41a091f5c708ecec199e5b40ab08bc7fb81bb03fbfff",
+    "button_notch": "040ed67a5f1e1ba9b448c9e8f2ffdb413d3620e7954753186aabf0b3a8c0ea3c",
+    "notch_sides": "f2a3828c4de9c7c92685855e2b34d1e2100b0697b1dcaf454d7ca98c802ca71b",
+    "wall_box": "1d7c510bc33518afa7ee3efda674b018298eed65e87958ed46fcf6af5db10976",
+    "check_solid_box": "723c448d5e27bf65bdf267f98a9f30f8f4c94e8aeaffa5c3314515294b386723",
+    "finish": "88e50d7ce16c79384acbaa09ec4ab8d38562e3f6ba626fb3e999c52aa06b8112",
+    "plane": "c0fea08a13c5a8fabc8256b9b99a12bfd6f9a8a177681dbe4775ed728e40baae",
+    "axis_plane": "4ded7edc312517df1c9891ee71d1855f9a0809915c84163c1d730a61ec80bf02",
+    "outline": "6d9a38dc6b696391035b0d0bcfc3b5895c978afc35d08728b2b44dcc862e8579",
+    "extrude": "935ee144192c8967dfd9a9b0bd5275d9866b927065d59ee5fe8c10d47e072b53",
+    "fillet_at_z": "c1fec9c10eb84cd3e23f3868aa9a9ea61c3dc555a4a742ce632c21833831d141",
+    "yz": "17ad3f9c1d93baa195b0c0d5233932e2aaae3b054f22caf8f67c8297dc83f228",
+    "button": "3ad355275cd2cb991314b32b7169746319041f7587259acf3c3305952243325d",
+    "verify": "4422fe23d3aa0b87e9e00b1926695b24fd25ad59c07d0d36ade3af122c3887eb",
+    "expressions_match": "67bf705681dd68d02df632600a76329f8bc36831b330f7b188a176a2484da575",
+    "check_restored": "d322f0c954491ae9c01f96b08ddef23e23956339692302a3eaca54c4ca68ea38",
+    "save_sweep_results": "b4070cada44a1cc1891353127d2b3531d19ae76614a4adeffad1090e7e439aee",
+    "set_parameter_expression": "e029283b357519dd05083c307ca7545226f41cae3b2e065354087d590d42eb26",
+    "sweep": "2ecd02cc66ba48b326e7c9831f9e14da75b015e55eb42197e19bce1b115edf7a"
+  },
+  "original_offline_test_count": 31,
+  "new_offline_test_count": 7,
+  "tests": {
+    "tests_run": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 98.63,
+    "native_fusion_execution": false
+  },
+  "python39_syntax_files": [
+    "FusionIPhone16Case/specs.py",
+    "FusionIPhone16Case/sketch_coordinates.py",
+    "FusionIPhone16Case/FusionIPhone16Case.py",
+    "tests/test_parameter_sweep.py",
+    "tests/verify_geometry.py",
+    "tests/test_recompute_pipeline.py",
+    "tests/test_sketch_constraints.py",
+    "tests/test_open_cutouts.py",
+    "tests/test_cutout_scope.py",
+    "tools/analyze_pdf.py",
+    "tools/create_preview.py"
+  ],
+  "original_parameter_definitions_preserved": 65,
+  "added_parameters": [
+    [
+      "buttonGroupLow",
+      "min(actionY-3.45 mm-buttonClearance;min(volumeUpY-5.60 mm-buttonClearance;volumeDownY-5.60 mm-buttonClearance))",
+      "mm",
+      "DERIVED: outermost original Action/Volume keepout, rear-view RIGHT"
+    ],
+    [
+      "buttonGroupHigh",
+      "max(actionY+3.45 mm+buttonClearance;max(volumeUpY+5.60 mm+buttonClearance;volumeDownY+5.60 mm+buttonClearance))",
+      "mm",
+      "DERIVED: outermost original Action/Volume keepout, rear-view RIGHT"
+    ],
+    [
+      "bottomOpeningLow",
+      "min(phoneWidth-56.39 mm-(0.675 mm+buttonClearance);usbCenterX-usbNotchHalfWidth)",
+      "mm",
+      "DERIVED: original left acoustic capsule edge or original USB rounded keepout"
+    ],
+    [
+      "bottomOpeningHigh",
+      "max(phoneWidth-19.75 mm+(0.675 mm+buttonClearance);usbCenterX+usbNotchHalfWidth)",
+      "mm",
+      "DERIVED: original right acoustic capsule edge or original USB rounded keepout"
+    ]
+  ],
+  "cutout_layout_analytic": {
+    "notches": [
+      {
+        "name": "Action and Volume",
+        "wall": "right",
+        "center": "(buttonGroupLow+buttonGroupHigh)/2",
+        "half_width": "(buttonGroupHigh-buttonGroupLow)/2",
+        "floor": "buttonCenterZ-buttonHalfZ-buttonClearance",
+        "low_mm": 30.33,
+        "high_mm": 68.33,
+        "floor_mm": 2.2699999999999987,
+        "radius_mm": 1.0,
+        "floor_ligament_mm": 2.6699999999999986
+      },
+      {
+        "name": "Side button",
+        "wall": "left",
+        "center": "sideButtonY",
+        "half_width": "(8.85 mm)+buttonClearance",
+        "floor": "buttonCenterZ-buttonHalfZ-buttonClearance",
+        "low_mm": 46.18000000000001,
+        "high_mm": 64.48,
+        "floor_mm": 2.2699999999999987,
+        "radius_mm": 1.0,
+        "floor_ligament_mm": 2.6699999999999986
+      },
+      {
+        "name": "USB-C and acoustics",
+        "wall": "bottom",
+        "center": "(bottomOpeningLow+bottomOpeningHigh)/2",
+        "half_width": "(bottomOpeningHigh-bottomOpeningLow)/2",
+        "floor": "usbNotchFloor",
+        "low_mm": 14.264999999999993,
+        "high_mm": 52.855,
+        "floor_mm": 0.29999999999999893,
+        "radius_mm": 1.0,
+        "floor_ligament_mm": 0.699999999999999
+      }
+    ],
+    "gaps": [
+      {
+        "wall": "left",
+        "between": [
+          "Side button",
+          "Camera Control"
+        ],
+        "low_mm": 64.48,
+        "high_mm": 82.16962643122255,
+        "width_mm": 17.68962643122255
+      }
+    ],
+    "minimum_web_mm": 0.6,
+    "radius_mm": 1.0
+  },
+  "validation_boxes_analytic": [
+    {
+      "label": "Action and Volume lower open channel",
+      "bounds_mm": [
+        [
+          70.72999999999999,
+          31.34,
+          2.2799999999999985
+        ],
+        [
+          73.92999999999999,
+          67.32,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "Action and Volume full mouth to front edge",
+      "bounds_mm": [
+        [
+          70.72999999999999,
+          30.34,
+          3.2799999999999985
+        ],
+        [
+          73.92999999999999,
+          68.32,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "Action and Volume lower wall ligament",
+      "bounds_mm": [
+        [
+          71.94,
+          30.34,
+          -0.19
+        ],
+        [
+          73.42,
+          68.32,
+          2.259999999999999
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "Action and Volume retained before end wall",
+      "bounds_mm": [
+        [
+          71.94,
+          29.74,
+          3.2799999999999985
+        ],
+        [
+          73.42,
+          30.319999999999997,
+          7.999999999999998
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "Action and Volume retained after end wall",
+      "bounds_mm": [
+        [
+          71.94,
+          68.34,
+          3.2799999999999985
+        ],
+        [
+          73.42,
+          68.91999999999999,
+          7.999999999999998
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "Side button lower open channel",
+      "bounds_mm": [
+        [
+          -2.3,
+          47.190000000000005,
+          2.2799999999999985
+        ],
+        [
+          0.8999999999999999,
+          63.470000000000006,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "Side button full mouth to front edge",
+      "bounds_mm": [
+        [
+          -2.3,
+          46.190000000000005,
+          3.2799999999999985
+        ],
+        [
+          0.8999999999999999,
+          64.47,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "Side button lower wall ligament",
+      "bounds_mm": [
+        [
+          -1.79,
+          46.190000000000005,
+          -0.19
+        ],
+        [
+          -0.31,
+          64.47,
+          2.259999999999999
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "Side button retained before end wall",
+      "bounds_mm": [
+        [
+          -1.79,
+          45.59,
+          3.2799999999999985
+        ],
+        [
+          -0.31,
+          46.17000000000001,
+          7.999999999999998
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "Side button retained after end wall",
+      "bounds_mm": [
+        [
+          -1.79,
+          64.49000000000001,
+          3.2799999999999985
+        ],
+        [
+          -0.31,
+          65.07,
+          7.999999999999998
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "USB-C and acoustics lower open channel",
+      "bounds_mm": [
+        [
+          15.274999999999993,
+          146.73999999999998,
+          0.30999999999999894
+        ],
+        [
+          51.845,
+          149.94,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "USB-C and acoustics full mouth to front edge",
+      "bounds_mm": [
+        [
+          14.274999999999993,
+          146.73999999999998,
+          1.309999999999999
+        ],
+        [
+          52.845,
+          149.94,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "USB-C and acoustics lower wall ligament",
+      "bounds_mm": [
+        [
+          17.41,
+          147.95,
+          -0.19
+        ],
+        [
+          52.845,
+          149.42999999999998,
+          0.2899999999999989
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "USB-C and acoustics retained before end wall",
+      "bounds_mm": [
+        [
+          13.674999999999994,
+          147.95,
+          1.309999999999999
+        ],
+        [
+          14.254999999999994,
+          148.54999999999998,
+          7.999999999999998
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "USB-C and acoustics retained after end wall",
+      "bounds_mm": [
+        [
+          52.864999999999995,
+          147.95,
+          1.309999999999999
+        ],
+        [
+          53.445,
+          148.54999999999998,
+          7.999999999999998
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "USB-C original cable envelope",
+      "bounds_mm": [
+        [
+          29.304999999999996,
+          146.73999999999998,
+          0.30999999999999894
+        ],
+        [
+          42.33499999999999,
+          149.94,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "3-port group original acoustic envelope",
+      "bounds_mm": [
+        [
+          46.40499999999999,
+          146.73999999999998,
+          2.9349999999999987
+        ],
+        [
+          52.845,
+          149.94,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "5-port group original acoustic envelope",
+      "bounds_mm": [
+        [
+          14.274999999999993,
+          146.73999999999998,
+          2.9349999999999987
+        ],
+        [
+          25.224999999999998,
+          149.94,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    },
+    {
+      "label": "USB-C rear panel preserved",
+      "bounds_mm": [
+        [
+          14.274999999999993,
+          146.64,
+          -1.49
+        ],
+        [
+          52.845,
+          149.03,
+          -0.41000000000000003
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "Side button / Camera Control solid bridge",
+      "bounds_mm": [
+        [
+          -1.79,
+          64.49000000000001,
+          3.8999999999999986
+        ],
+        [
+          -0.31,
+          82.15962643122255,
+          7.999999999999998
+        ]
+      ],
+      "expect_solid": true,
+      "native_check_executed": false
+    },
+    {
+      "label": "Camera Control full-height opening",
+      "bounds_mm": [
+        [
+          -2.3,
+          82.17962643122256,
+          -1.89
+        ],
+        [
+          0.49,
+          110.28037356877749,
+          9.109999999999998
+        ]
+      ],
+      "expect_solid": false,
+      "native_check_executed": false
+    }
+  ],
+  "sweep_trials": [
+    [
+      "wallThickness",
+      "1.80 mm"
+    ],
+    [
+      "fitClearance",
+      "0.40 mm"
+    ],
+    [
+      "phoneWidth",
+      "72.00 mm"
+    ],
+    [
+      "phoneHeight",
+      "148.00 mm"
+    ],
+    [
+      "phoneThickness",
+      "8.00 mm"
+    ],
+    [
+      "backThickness",
+      "1.60 mm"
+    ],
+    [
+      "buttonClearance",
+      "0.40 mm"
+    ],
+    [
+      "cameraClearance",
+      "0.60 mm"
+    ],
+    [
+      "cornerRadius",
+      "17.50 mm"
+    ],
+    [
+      "retentionInset",
+      "0.80 mm"
+    ],
+    [
+      "cutoutRadius",
+      "1.20 mm"
+    ],
+    [
+      "cutoutOverrun",
+      "1.20 mm"
+    ]
+  ],
+  "run_parameter_sweep": true,
+  "export_on_success": true,
+  "original_spline_offset_coordinate_sweep_export_implementation_unchanged": true,
+  "known_phone_width_failure": {
+    "step": 3,
+    "trial": "72.00 mm",
+    "expected_x_mm": 54.6,
+    "actual_x_mm": 54.23,
+    "deviation_mm": 0.37,
+    "fix_attempted": false,
+    "native_retested": false
+  },
+  "fusion_spline_experiment_files_unchanged": true,
+  "existing_reports_and_diagnostics_preserved": true,
+  "native_fusion_run": "NOT_EXECUTED for merged openings on the 1.1.0 architecture",
+  "native_body_offset_openings_boolean_and_exports": "NOT_CONFIRMED",
+  "source_math": {
+    "status": "offline_geometry_checks_passed",
+    "native_fusion_run": "NOT EXECUTED — no embedded Fusion execution channel in this session",
+    "physical_fit": "NOT TESTED",
+    "sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+    "deviation_spline_to_pdf_mm": 0.013669153644106837,
+    "deviation_pdf_to_spline_mm": 0.013669134599677293,
+    "expected_dimensions_mm": {
+      "width": 75.22999999999999,
+      "height": 151.23999999999998,
+      "depth": 10.51,
+      "rear_standoff": 1.9,
+      "cavity_width": 72.22999999999999,
+      "cavity_height": 148.23999999999998,
+      "rim_opening_width": 70.83,
+      "rim_opening_height": 146.83999999999997,
+      "flash_opening_radius": 6.215121937025479,
+      "control_flare": 1.2603735687774777
+    },
+    "plateau_check": {
+      "source_page": 2,
+      "source_detail": "D",
+      "sampled_boundary_points": 690,
+      "maximum_distance_to_camera_center_segment_mm": 12.541894443845683,
+      "chosen_envelope_radius_mm": 12.55,
+      "mechanical_clearance_mm": 0.5,
+      "minimum_trace_margin_mm": 0.5081055561543177,
+      "note": "A conservative mechanically verified envelope, not the exact plateau shape."
+    },
+    "flash_minimum_radial_margin_mm": 0.4999999999999991,
+    "flash_to_uniform_dielectric_region_x_margin_mm": 2.23487806297452,
+    "independent_parameter_sweep": [
+      {
+        "parameter": "wallThickness",
+        "value": 1.8,
+        "expected": {
+          "width": 75.83,
+          "height": 151.83999999999997,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.4704358302403908
+        }
+      },
+      {
+        "parameter": "fitClearance",
+        "value": 0.4,
+        "expected": {
+          "width": 75.42999999999999,
+          "height": 151.44,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.42999999999999,
+          "cavity_height": 148.44,
+          "rim_opening_width": 71.03,
+          "rim_opening_height": 147.04,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.3303943225984487
+        }
+      },
+      {
+        "parameter": "phoneWidth",
+        "value": 72,
+        "expected": {
+          "width": 75.6,
+          "height": 151.23999999999998,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.6,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 71.2,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "phoneHeight",
+        "value": 148,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.6,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.6,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 147.2,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "phoneThickness",
+        "value": 8,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.23999999999998,
+          "depth": 10.7,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.977371969801089,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "backThickness",
+        "value": 1.6,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.23999999999998,
+          "depth": 10.61,
+          "rear_standoff": 2.0,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.535007837004672,
+          "control_flare": 1.2603735687774777
+        }
+      }
+    ],
+    "limits": [
+      "Sampled PDF distance; not a certified Hausdorff tolerance",
+      "No native BRep, mesh manifold, global thickness or physical fit verification yet"
+    ]
+  }
+}

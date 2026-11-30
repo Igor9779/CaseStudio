@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "iPhone 16 Case experiment",
+  "description": {"": "Isolated native cubic constraint experiments from the recorded 1.2.2 failure. Creates NEW documents. Does not run or modify the case generator."},
+  "supportedOS": "mac|windows",
+  "version": "0.1.0",
+  "runOnStartup": false,
+  "editEnabled": true
+}

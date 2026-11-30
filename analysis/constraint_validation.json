@@ -1,0 +1,34 @@
+{
+  "version": "1.0.1",
+  "python_syntax": "passed (3.9+ grammar)",
+  "regression_tests": "5 passed",
+  "sketch_routes_tested_with_linear_graph_adapter": 16,
+  "native_fusion_vcs_brep_test": "NOT EXECUTED; unavailable embedded execution channel",
+  "native_api_signature_source": "/Users/igorbondarenko/Library/Application Support/Autodesk/webdeploy/production/b43a07003c01dd54425db484d23b1c5e6248a21d/Autodesk Fusion.app/Contents/Api/Python/packages/adsk/fusion.py",
+  "checked_signatures": [
+    "GeometricConstraints.addHorizontalPoints",
+    "GeometricConstraints.addVerticalPoints",
+    "GeometricConstraints.createOffsetInput",
+    "GeometricConstraints.addOffset2",
+    "SketchPoints.add",
+    "SketchDimensions.addDistanceDimension",
+    "SketchDimensions.addRadialDimension",
+    "SketchControlPointSplines.add",
+    "SketchLines.addByTwoPoints",
+    "SketchCircles.addByCenterRadius"
+  ],
+  "specs_and_bezier_data": "byte-for-byte unchanged from previous archive",
+  "drawing_data_sha256": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1",
+  "specs_sha256": "4399bad71dc7aac7a5d822b85595fffde8a9a4fabbe9e141d46ff88b3d7ec8c8",
+  "script_sha256": "a8591d27f19121a0b6f12f1e2a1550cf74925359690932bedc2ae2159340d7bb",
+  "checks": [
+    "zero ordinates",
+    "symbolic alias reuse",
+    "equal-valued independent parameters",
+    "all 28 cubics in each of 3 outlines after parameter edits",
+    "reversed and swapped sketch axes",
+    "failure log includes exact operation, point and expressions",
+    "original PDF deviation remains 0.01367 mm"
+  ],
+  "root_cause_limit": "Original traceback identifies redundant Y dimension, but not the pre-existing VCS relation."
+}

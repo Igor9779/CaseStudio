@@ -1,0 +1,134 @@
+{
+  "status": "offline_geometry_checks_passed",
+  "native_fusion_run": "NOT EXECUTED \u2014 no embedded Fusion execution channel in this session",
+  "physical_fit": "NOT TESTED",
+  "sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+  "deviation_spline_to_pdf_mm": 0.013669153644106837,
+  "deviation_pdf_to_spline_mm": 0.013669134599677293,
+  "expected_dimensions_mm": {
+    "width": 75.22999999999999,
+    "height": 151.23999999999998,
+    "depth": 10.51,
+    "rear_standoff": 1.9,
+    "cavity_width": 72.22999999999999,
+    "cavity_height": 148.23999999999998,
+    "rim_opening_width": 70.83,
+    "rim_opening_height": 146.83999999999997,
+    "flash_opening_radius": 6.215121937025479,
+    "control_flare": 1.2603735687774777
+  },
+  "plateau_check": {
+    "source_page": 2,
+    "source_detail": "D",
+    "sampled_boundary_points": 690,
+    "maximum_distance_to_camera_center_segment_mm": 12.541894443845683,
+    "chosen_envelope_radius_mm": 12.55,
+    "mechanical_clearance_mm": 0.5,
+    "minimum_trace_margin_mm": 0.5081055561543177,
+    "note": "A conservative mechanically verified envelope, not the exact plateau shape."
+  },
+  "flash_minimum_radial_margin_mm": 0.4999999999999991,
+  "flash_to_uniform_dielectric_region_x_margin_mm": 2.23487806297452,
+  "independent_parameter_sweep": [
+    {
+      "parameter": "wallThickness",
+      "value": 1.8,
+      "expected": {
+        "width": 75.83,
+        "height": 151.83999999999997,
+        "depth": 10.51,
+        "rear_standoff": 1.9,
+        "cavity_width": 72.22999999999999,
+        "cavity_height": 148.23999999999998,
+        "rim_opening_width": 70.83,
+        "rim_opening_height": 146.83999999999997,
+        "flash_opening_radius": 6.215121937025479,
+        "control_flare": 1.4704358302403908
+      }
+    },
+    {
+      "parameter": "fitClearance",
+      "value": 0.4,
+      "expected": {
+        "width": 75.42999999999999,
+        "height": 151.44,
+        "depth": 10.51,
+        "rear_standoff": 1.9,
+        "cavity_width": 72.42999999999999,
+        "cavity_height": 148.44,
+        "rim_opening_width": 71.03,
+        "rim_opening_height": 147.04,
+        "flash_opening_radius": 6.215121937025479,
+        "control_flare": 1.3303943225984487
+      }
+    },
+    {
+      "parameter": "phoneWidth",
+      "value": 72,
+      "expected": {
+        "width": 75.6,
+        "height": 151.23999999999998,
+        "depth": 10.51,
+        "rear_standoff": 1.9,
+        "cavity_width": 72.6,
+        "cavity_height": 148.23999999999998,
+        "rim_opening_width": 71.2,
+        "rim_opening_height": 146.83999999999997,
+        "flash_opening_radius": 6.215121937025479,
+        "control_flare": 1.2603735687774777
+      }
+    },
+    {
+      "parameter": "phoneHeight",
+      "value": 148,
+      "expected": {
+        "width": 75.22999999999999,
+        "height": 151.6,
+        "depth": 10.51,
+        "rear_standoff": 1.9,
+        "cavity_width": 72.22999999999999,
+        "cavity_height": 148.6,
+        "rim_opening_width": 70.83,
+        "rim_opening_height": 147.2,
+        "flash_opening_radius": 6.215121937025479,
+        "control_flare": 1.2603735687774777
+      }
+    },
+    {
+      "parameter": "phoneThickness",
+      "value": 8,
+      "expected": {
+        "width": 75.22999999999999,
+        "height": 151.23999999999998,
+        "depth": 10.7,
+        "rear_standoff": 1.9,
+        "cavity_width": 72.22999999999999,
+        "cavity_height": 148.23999999999998,
+        "rim_opening_width": 70.83,
+        "rim_opening_height": 146.83999999999997,
+        "flash_opening_radius": 6.977371969801089,
+        "control_flare": 1.2603735687774777
+      }
+    },
+    {
+      "parameter": "backThickness",
+      "value": 1.6,
+      "expected": {
+        "width": 75.22999999999999,
+        "height": 151.23999999999998,
+        "depth": 10.61,
+        "rear_standoff": 2.0,
+        "cavity_width": 72.22999999999999,
+        "cavity_height": 148.23999999999998,
+        "rim_opening_width": 70.83,
+        "rim_opening_height": 146.83999999999997,
+        "flash_opening_radius": 6.535007837004672,
+        "control_flare": 1.2603735687774777
+      }
+    }
+  ],
+  "limits": [
+    "Sampled PDF distance; not a certified Hausdorff tolerance",
+    "No native BRep, mesh manifold, global thickness or physical fit verification yet"
+  ]
+}

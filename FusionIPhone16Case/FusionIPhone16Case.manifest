@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "iPhone 16 Case prototype",
+  "description": {"": "V5.1 TPU fitting prototype with a profiled camera opening, conical flash opening and internal MagSafe pockets. Creates a NEW document. See README_RU.md."},
+  "supportedOS": "mac|windows",
+  "version": "5.1.0",
+  "runOnStartup": false,
+  "editEnabled": true
+}

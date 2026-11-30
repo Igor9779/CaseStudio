@@ -1,0 +1,196 @@
+{
+  "recorded_at": "2026-11-09T16:37:36",
+  "status": "experiment_prepared_native_run_pending",
+  "generator_version": "1.2.2",
+  "production_sources_unchanged": true,
+  "production_source_sha256": {
+    "FusionIPhone16Case.py": "79984c5e33b665db048c4dade5ca85b906944a1e2d8430f34e9cf98add71cdfd",
+    "specs.py": "0d1a1b9c4842aa57ee788ce223400132a7f9ffa34e606aadda8d0ba809d20c6c",
+    "sketch_coordinates.py": "050c797d70cbd972a738bc3bc79cdf2437905f9ad56763e66a5a88e83bd3923b",
+    "drawing_data.json": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1"
+  },
+  "recorded_native_failure": {
+    "run": "20261109-161203-367289",
+    "fusion_version": "2706.1.17",
+    "dimensions_created": 62,
+    "dimension_attempts": 63,
+    "span": 10,
+    "control": 4,
+    "axis": "x",
+    "stage": "create",
+    "label": "corner 2, Bezier 3, control 4",
+    "error": "Sketch '01 Outer housing profile', native control X driving dimension, {'label': 'corner 2, Bezier 3, control 4', 'coordinate_expression': 'phoneWidth-((2.29/17.4)*cornerRadius)', 'target_expression': '(phoneWidth-((2.29/17.4)*cornerRadius)) + 200 mm'}: 3 : VCS_SKETCH_OVER_CONSTRAINTS - Sketch geometry is over constrained"
+  },
+  "new_native_experiment": "NOT_EXECUTED: no connected embedded Fusion execution channel",
+  "selected_architecture": null,
+  "production_integration_performed": false,
+  "case_names": [
+    "isolated_xy",
+    "inherited_xy",
+    "inherited_yx",
+    "inherited_axes_first",
+    "inherited_end_first",
+    "inherited_omit_end_x",
+    "inherited_omit_end_y",
+    "recorded_prefix",
+    "direct_target_xy",
+    "support_before_spline"
+  ],
+  "offline_tests": {
+    "tests_run": 65,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 42.463,
+    "native_fusion_execution": false
+  },
+  "followup_after_diagnostic_only_edits": {
+    "tests_run": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "factory_math": {
+    "status": "offline_geometry_checks_passed",
+    "native_fusion_run": "NOT EXECUTED — no embedded Fusion execution channel in this session",
+    "physical_fit": "NOT TESTED",
+    "sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+    "deviation_spline_to_pdf_mm": 0.013669153644106837,
+    "deviation_pdf_to_spline_mm": 0.013669134599677293,
+    "expected_dimensions_mm": {
+      "width": 75.22999999999999,
+      "height": 151.23999999999998,
+      "depth": 10.51,
+      "rear_standoff": 1.9,
+      "cavity_width": 72.22999999999999,
+      "cavity_height": 148.23999999999998,
+      "rim_opening_width": 70.83,
+      "rim_opening_height": 146.83999999999997,
+      "flash_opening_radius": 6.215121937025479,
+      "control_flare": 1.2603735687774777
+    },
+    "plateau_check": {
+      "source_page": 2,
+      "source_detail": "D",
+      "sampled_boundary_points": 690,
+      "maximum_distance_to_camera_center_segment_mm": 12.541894443845683,
+      "chosen_envelope_radius_mm": 12.55,
+      "mechanical_clearance_mm": 0.5,
+      "minimum_trace_margin_mm": 0.5081055561543177,
+      "note": "A conservative mechanically verified envelope, not the exact plateau shape."
+    },
+    "flash_minimum_radial_margin_mm": 0.4999999999999991,
+    "flash_to_uniform_dielectric_region_x_margin_mm": 2.23487806297452,
+    "independent_parameter_sweep": [
+      {
+        "parameter": "wallThickness",
+        "value": 1.8,
+        "expected": {
+          "width": 75.83,
+          "height": 151.83999999999997,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.4704358302403908
+        }
+      },
+      {
+        "parameter": "fitClearance",
+        "value": 0.4,
+        "expected": {
+          "width": 75.42999999999999,
+          "height": 151.44,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.42999999999999,
+          "cavity_height": 148.44,
+          "rim_opening_width": 71.03,
+          "rim_opening_height": 147.04,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.3303943225984487
+        }
+      },
+      {
+        "parameter": "phoneWidth",
+        "value": 72,
+        "expected": {
+          "width": 75.6,
+          "height": 151.23999999999998,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.6,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 71.2,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "phoneHeight",
+        "value": 148,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.6,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.6,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 147.2,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "phoneThickness",
+        "value": 8,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.23999999999998,
+          "depth": 10.7,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.977371969801089,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "backThickness",
+        "value": 1.6,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.23999999999998,
+          "depth": 10.61,
+          "rear_standoff": 2.0,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.535007837004672,
+          "control_flare": 1.2603735687774777
+        }
+      }
+    ],
+    "limits": [
+      "Sampled PDF distance; not a certified Hausdorff tolerance",
+      "No native BRep, mesh manifold, global thickness or physical fit verification yet"
+    ]
+  },
+  "python39_syntax_files": [
+    "FusionSplineExperiment/experiment_plan.py",
+    "FusionSplineExperiment/FusionSplineExperiment.py",
+    "tools/prepare_spline_fixture.py",
+    "tests/test_spline_experiment.py"
+  ],
+  "native_full_contour_topology_offset": "NOT_EXECUTED for a new architecture",
+  "native_13_step_sweep_restore_body_cutouts_exports": "NOT_EXECUTED for a new architecture",
+  "next_gate": "Run the isolated FusionSplineExperiment in Autodesk Fusion and inspect the actual results before changing the generator"
+}

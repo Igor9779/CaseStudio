@@ -1,0 +1,735 @@
+{
+  "native_version": "1.2.0",
+  "fusion_version": "2706.1.17",
+  "source_run": "exports/20261109-141219-854045",
+  "coordinate_records": 88,
+  "wrong_coordinate_records": 43,
+  "mirrored_axes": {
+    "x": 15,
+    "y": 37
+  },
+  "dimension_creations_on_negative_branch": 52,
+  "first_wrong": {
+    "label": "corner 1, Bezier 1, control 2",
+    "actual_mm": [
+      -455.6225719476,
+      -400.0,
+      0.0
+    ],
+    "expected_mm": [
+      55.622571947599994,
+      0.0,
+      0
+    ],
+    "mirrored_axes": [
+      "x",
+      "y"
+    ]
+  },
+  "wrong_controls": [
+    {
+      "label": "corner 1, Bezier 1, control 2",
+      "actual_mm": [
+        -455.6225719476,
+        -400.0,
+        0.0
+      ],
+      "expected_mm": [
+        55.622571947599994,
+        0.0,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "label": "corner 1, Bezier 7, control 3",
+      "actual_mm": [
+        71.62999999999998,
+        -416.0074280524,
+        0.0
+      ],
+      "expected_mm": [
+        71.63,
+        16.0074280524,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 1, control 2",
+      "actual_mm": [
+        -471.63,
+        -531.6325719475998,
+        0.0
+      ],
+      "expected_mm": [
+        71.63,
+        131.63257194759998,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 1, control 3",
+      "actual_mm": [
+        -471.63,
+        133.03605678660006,
+        0.0
+      ],
+      "expected_mm": [
+        71.63,
+        133.0360567866,
+        0
+      ],
+      "mirrored_axes": [
+        "x"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 1, control 4",
+      "actual_mm": [
+        -471.59,
+        134.42999999999998,
+        0.0
+      ],
+      "expected_mm": [
+        71.58999999999999,
+        134.42999999999998,
+        0
+      ],
+      "mirrored_axes": [
+        "x"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 2, control 2",
+      "actual_mm": [
+        71.54988720132478,
+        -535.8278740871,
+        0.0
+      ],
+      "expected_mm": [
+        71.5498872013248,
+        135.82787408709999,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 2, control 3",
+      "actual_mm": [
+        71.39175718012402,
+        -537.2263104598001,
+        0.0
+      ],
+      "expected_mm": [
+        71.39175718012399,
+        137.22631045979998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 2, control 4",
+      "actual_mm": [
+        71.04,
+        -538.5799999999999,
+        0.0
+      ],
+      "expected_mm": [
+        71.03999999999999,
+        138.57999999999998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 3, control 2",
+      "actual_mm": [
+        70.68815521812802,
+        -539.93402666357,
+        0.0
+      ],
+      "expected_mm": [
+        70.68815521812799,
+        139.93402666357,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 3, control 3",
+      "actual_mm": [
+        70.12804016501002,
+        -541.25167143005,
+        0.0
+      ],
+      "expected_mm": [
+        70.12804016500999,
+        141.25167143004998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 3, control 4",
+      "actual_mm": [
+        69.34,
+        -542.4,
+        0.0
+      ],
+      "expected_mm": [
+        69.33999999999999,
+        142.39999999999998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 4, control 2",
+      "actual_mm": [
+        68.55496041533998,
+        -543.54395613783,
+        0.0
+      ],
+      "expected_mm": [
+        68.55496041533999,
+        143.54395613782998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 4, control 3",
+      "actual_mm": [
+        67.53395613782999,
+        -544.56496041534,
+        0.0
+      ],
+      "expected_mm": [
+        67.53395613782999,
+        144.56496041533998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 4, control 4",
+      "actual_mm": [
+        66.38999999999999,
+        -545.3499999999999,
+        0.0
+      ],
+      "expected_mm": [
+        66.39,
+        145.35,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 5, control 2",
+      "actual_mm": [
+        65.24167143005,
+        -546.13804016501,
+        0.0
+      ],
+      "expected_mm": [
+        65.24167143004999,
+        146.13804016500998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 5, control 3",
+      "actual_mm": [
+        -463.92402666357,
+        146.69815521812805,
+        0.0
+      ],
+      "expected_mm": [
+        63.92402666357,
+        146.698155218128,
+        0
+      ],
+      "mirrored_axes": [
+        "x"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 5, control 4",
+      "actual_mm": [
+        -462.57000000000005,
+        147.04999999999998,
+        0.0
+      ],
+      "expected_mm": [
+        62.56999999999999,
+        147.04999999999998,
+        0
+      ],
+      "mirrored_axes": [
+        "x"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 6, control 2",
+      "actual_mm": [
+        61.21631045979999,
+        -547.4017571801239,
+        0.0
+      ],
+      "expected_mm": [
+        61.2163104598,
+        147.40175718012398,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 6, control 3",
+      "actual_mm": [
+        -459.8178740871,
+        -547.5598872013247,
+        0.0
+      ],
+      "expected_mm": [
+        59.817874087099995,
+        147.55988720132478,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "label": "corner 2, Bezier 6, control 4",
+      "actual_mm": [
+        -458.41999999999996,
+        -547.6,
+        0.0
+      ],
+      "expected_mm": [
+        58.419999999999995,
+        147.6,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 1, control 1",
+      "actual_mm": [
+        17.399999999999984,
+        -547.64,
+        0.0
+      ],
+      "expected_mm": [
+        17.4,
+        147.64,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 1, control 2",
+      "actual_mm": [
+        16.007428052399987,
+        -547.64,
+        0.0
+      ],
+      "expected_mm": [
+        16.0074280524,
+        147.64,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 1, control 3",
+      "actual_mm": [
+        14.60394321339999,
+        -547.64,
+        0.0
+      ],
+      "expected_mm": [
+        14.6039432134,
+        147.64,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 1, control 4",
+      "actual_mm": [
+        13.209999999999999,
+        -547.6,
+        0.0
+      ],
+      "expected_mm": [
+        13.21,
+        147.6,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 2, control 2",
+      "actual_mm": [
+        11.812125912899987,
+        -547.5598872013247,
+        0.0
+      ],
+      "expected_mm": [
+        11.812125912900001,
+        147.55988720132478,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 2, control 3",
+      "actual_mm": [
+        10.41368954020001,
+        -547.4017571801239,
+        0.0
+      ],
+      "expected_mm": [
+        10.4136895402,
+        147.40175718012398,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 2, control 4",
+      "actual_mm": [
+        9.059999999999988,
+        -547.05,
+        0.0
+      ],
+      "expected_mm": [
+        9.06,
+        147.04999999999998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 3, control 2",
+      "actual_mm": [
+        7.7059733364300165,
+        -546.698155218128,
+        0.0
+      ],
+      "expected_mm": [
+        7.70597333643,
+        146.698155218128,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 3, control 3",
+      "actual_mm": [
+        6.388328569949994,
+        -546.13804016501,
+        0.0
+      ],
+      "expected_mm": [
+        6.38832856995,
+        146.13804016500998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 3, control 4",
+      "actual_mm": [
+        5.240000000000009,
+        -545.3499999999999,
+        0.0
+      ],
+      "expected_mm": [
+        5.239999999999999,
+        145.35,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 4, control 2",
+      "actual_mm": [
+        4.096043862169996,
+        -544.56496041534,
+        0.0
+      ],
+      "expected_mm": [
+        4.09604386217,
+        144.56496041533998,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 3, Bezier 4, control 3",
+      "actual_mm": [
+        -403.07503958466,
+        -543.54395613783,
+        0.0
+      ],
+      "expected_mm": [
+        3.07503958466,
+        143.54395613782998,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 1, control 2",
+      "actual_mm": [
+        1.7763568394002505e-14,
+        -416.00742805240003,
+        0.0
+      ],
+      "expected_mm": [
+        0.0,
+        16.0074280524,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 1, control 3",
+      "actual_mm": [
+        -400.0,
+        14.603943213400044,
+        0.0
+      ],
+      "expected_mm": [
+        0.0,
+        14.6039432134,
+        0
+      ],
+      "mirrored_axes": [
+        "x"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 1, control 4",
+      "actual_mm": [
+        -400.0400000000001,
+        13.210000000000015,
+        0.0
+      ],
+      "expected_mm": [
+        0.04,
+        13.21,
+        0
+      ],
+      "mirrored_axes": [
+        "x"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 2, control 2",
+      "actual_mm": [
+        0.0801127986751915,
+        -411.8121259129,
+        0.0
+      ],
+      "expected_mm": [
+        0.08011279867519999,
+        11.812125912900001,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 2, control 3",
+      "actual_mm": [
+        0.2382428198760067,
+        -410.41368954020004,
+        0.0
+      ],
+      "expected_mm": [
+        0.238242819876,
+        10.4136895402,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 2, control 4",
+      "actual_mm": [
+        0.5899999999999928,
+        -409.06,
+        0.0
+      ],
+      "expected_mm": [
+        0.59,
+        9.06,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 3, control 2",
+      "actual_mm": [
+        0.9418447818719855,
+        -407.70597333642996,
+        0.0
+      ],
+      "expected_mm": [
+        0.941844781872,
+        7.70597333643,
+        0
+      ],
+      "mirrored_axes": [
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 3, control 3",
+      "actual_mm": [
+        -401.50195983499003,
+        -406.38832856995,
+        0.0
+      ],
+      "expected_mm": [
+        1.5019598349899999,
+        6.38832856995,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 3, control 4",
+      "actual_mm": [
+        -402.28999999999996,
+        -405.24,
+        0.0
+      ],
+      "expected_mm": [
+        2.29,
+        5.239999999999999,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 4, control 3",
+      "actual_mm": [
+        -404.09604386216995,
+        -403.07503958466015,
+        0.0
+      ],
+      "expected_mm": [
+        4.09604386217,
+        3.07503958466,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "label": "corner 4, Bezier 4, control 4",
+      "actual_mm": [
+        -405.24,
+        -402.28999999999996,
+        0.0
+      ],
+      "expected_mm": [
+        5.239999999999999,
+        2.29,
+        0
+      ],
+      "mirrored_axes": [
+        "x",
+        "y"
+      ]
+    }
+  ],
+  "limitation": "Positions were logged at native_control_bound, not as a full final pre-offset snapshot",
+  "source_hashes": {
+    "FusionIPhone16Case.py": "05388f8a4caa805256fa1cc7095192758cb31b8d817cc69b0de239915d5fd4dd",
+    "specs.py": "0d1a1b9c4842aa57ee788ce223400132a7f9ffa34e606aadda8d0ba809d20c6c",
+    "sketch_coordinates.py": "680e6031c841141a5296ae7d6e5aa2a45afa72d5b693350169090170df7ba229",
+    "drawing_data.json": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1"
+  }
+}

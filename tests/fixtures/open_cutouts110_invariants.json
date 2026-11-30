@@ -1,0 +1,544 @@
+{
+  "source_sha256": "18fb6d1c11ab29a1c142c99cbc4cacc3b45125739957cd55efa240262a057f76",
+  "builder_methods": {
+    "__init__": "dace509a982a17215dc5892ef1df3995ae8c9fe77f805b75fb2da7f5390ee2b1",
+    "remember": "0da6785f292582eccee4bfe56dfcf52887f4f1760ea5a0036c42a61505d895e9",
+    "fresh": "49920d42b204447f17df619a492800266eaabc299b02755b9b5c8212851bf691",
+    "refresh_state": "f7392516afd0c0923baee20f8b15e9356012263c2e24225fa838a2f0378eb305",
+    "recompute_for_validation": "96469a806fd8f4b26058ead2e7d28bda2668eae65a9089a81761670d9f30d3c0",
+    "log": "f603855df2c72c3bcb5959c38d0c09c7ad592a23a065c16532bd3a78bc470709",
+    "snapshot": "e093ab0ac164914dd1dc97ab3cda6c603dbcdfeab93c7fec2e648f9b69e0ec8c",
+    "operation": "189a70db0a8894659b6b55ab2f952975ebbcf340db25e5cf3d95a9a8bee1252a",
+    "internal_unit": "fbb403633936903c7e234fcfbfe0de0ff02ad5974d66890e2df157952ecdc08c",
+    "evaluate_live": "95f657843a8a36ca3c234d919651f96fa546ff5796f46e638b9eaeb1d03efb15",
+    "value": "d2f5ecbd6847c2228cf284a767062bce26250dc38abb4d408d7854b7a75c579c",
+    "mm": "29c874512b00c9b3b7b78b6a0cd6fda6cf9bc37d9751d198396c36b95fdb1018",
+    "parameter_snapshot": "910250b6e5c2625388c537cbca3f6c6ca6bca0cd992de1a25d34a5e3244a9bbb",
+    "expected_dimensions": "9fb98bb11b3fc0824d26438f85b945351867f646f0e995aebb52415d0a8ef8d6",
+    "sketch": "ca7f028a3753993ec4206cb836d2c4e3ddb1b66a8b45f0540445afad8e832b22",
+    "seed_point": "95e7e63fa2ef6316fee55b0ddfdb749583ec2527a8fdfd25ad790bad4a2e1720",
+    "coordinate_datum": "874bc9fdeab39461b3670baeedb4abf54474f35ec9a553b1bc8200364a0a571a",
+    "xy": "dfc5297733c866aa98901a7f91e402416a835d05ae6be8d6cbeb33f9ec4985f9",
+    "rect": "54081170aad88061ef0865f5d376146ec4266970c877fd9b47fd4fad3610135c",
+    "circle": "efcef258c8bd15246267a739c2c5f6a86d6a74439da73b68e3575189425994ca",
+    "datum_diagnostic": "e52b9011d5b551b177c971e189b0e609aeafabbe3ca577772b6e97c0a37e3a97",
+    "coordinate_failure": "322344e872e57c50bd6708186b7c32beae7ac173ea9ed507f2756fbea62433f3",
+    "verify_coordinates": "39fa70813bcda1689f55b57ed74d9dfdc9094f0726f7c0db5ea259019812bf44",
+    "capsule": "6f768603604920444c7de07e1c311e30a91568ed7a131b2b7b04906e9df12e1c",
+    "u_notch": "2c9f48beb6dad1a138ee41a091f5c708ecec199e5b40ab08bc7fb81bb03fbfff",
+    "button_notch": "040ed67a5f1e1ba9b448c9e8f2ffdb413d3620e7954753186aabf0b3a8c0ea3c",
+    "notch_sides": "f2a3828c4de9c7c92685855e2b34d1e2100b0697b1dcaf454d7ca98c802ca71b",
+    "wall_box": "1d7c510bc33518afa7ee3efda674b018298eed65e87958ed46fcf6af5db10976",
+    "check_solid_box": "723c448d5e27bf65bdf267f98a9f30f8f4c94e8aeaffa5c3314515294b386723",
+    "finish": "88e50d7ce16c79384acbaa09ec4ab8d38562e3f6ba626fb3e999c52aa06b8112",
+    "plane": "c0fea08a13c5a8fabc8256b9b99a12bfd6f9a8a177681dbe4775ed728e40baae",
+    "axis_plane": "4ded7edc312517df1c9891ee71d1855f9a0809915c84163c1d730a61ec80bf02",
+    "outline": "6d9a38dc6b696391035b0d0bcfc3b5895c978afc35d08728b2b44dcc862e8579",
+    "extrude": "935ee144192c8967dfd9a9b0bd5275d9866b927065d59ee5fe8c10d47e072b53",
+    "fillet_at_z": "c1fec9c10eb84cd3e23f3868aa9a9ea61c3dc555a4a742ce632c21833831d141",
+    "yz": "17ad3f9c1d93baa195b0c0d5233932e2aaae3b054f22caf8f67c8297dc83f228",
+    "button": "3ad355275cd2cb991314b32b7169746319041f7587259acf3c3305952243325d",
+    "verify": "4422fe23d3aa0b87e9e00b1926695b24fd25ad59c07d0d36ade3af122c3887eb",
+    "expressions_match": "67bf705681dd68d02df632600a76329f8bc36831b330f7b188a176a2484da575",
+    "check_restored": "d322f0c954491ae9c01f96b08ddef23e23956339692302a3eaca54c4ca68ea38",
+    "save_sweep_results": "b4070cada44a1cc1891353127d2b3531d19ae76614a4adeffad1090e7e439aee",
+    "set_parameter_expression": "e029283b357519dd05083c307ca7545226f41cae3b2e065354087d590d42eb26",
+    "sweep": "2ecd02cc66ba48b326e7c9831f9e14da75b015e55eb42197e19bce1b115edf7a"
+  },
+  "top_level": {
+    "vi": "4f9e5a4163d1346136cc2e5fe889769b28c02c55343a51bd17d21dfd7ddf6377",
+    "point": "577ea5b6c604f123c80b0816f6262109acb03ec311033e99d681c8497fbb6312",
+    "objects": "377e742dc7446caf5abfd0ba2e3b64828dc90f96e40a5af17f97cbd40487498b",
+    "DiagnosticLog": "e3f0499a2e98a33277b74a0aa76dddbbe30b3550e9384b409e8fc864896dec31",
+    "SketchState": "33f9fa8425a86ffc4da9caa20e460c8f8b51082cfd279a62b3f1caff5a66c976",
+    "run": "520c3fa2345ad2c5811692ae236e651b9140f1403ee8a640f8c6d8b977f179f5"
+  },
+  "build_blocks": {
+    "prefix": [
+      "c4ad6407dcda455e2f53c392e9f3a21447fb649e52cd6cf782b2a5c8cbfb6aaa",
+      "bc74b88fc21cdc49350875e8e76942eddca771f8f1a1b9ac50120dba44dcb1c3",
+      "6dc1ad862f91fa210ab4c79ef1d8e5602657d5873a814618a338bd69d7c188e9",
+      "922409848fff7ccaf91334d4ec427ba795302c4baca7b78786508276ac3e1b31",
+      "beb9476a8738ecda4b5750da755f008236f0e3db97c85346991036c386393558",
+      "6e1f7b0d8e3830b249bd9e185d58095d5da5d0e8734616945c3e953b38b55f87",
+      "6d99e13017a4d7ba53c35e2c394ba68643df762f2fc7a32d449a1c4a28e321fb",
+      "86e6547137356a923a787f5a9524caf7534252616000f7704a2b394629e23c8f",
+      "558fabcbdf10443ca8499e8757a88da2cc6e70507f08de183c326a8d6733e2a6",
+      "b857eced7d3c1ad1e07e4c1fddd5c210854e88c2c7189b34cb179d53443915e3",
+      "c1c0add1671fc7a741a716df9c51a2931e52571cf698a5685ecde17d44e32db0",
+      "3a2d59b85c3d834cc523c491d5931fae34ba9c5af0fbac6f725318d559554fdf",
+      "c067f1c1333e6dc7abef694d7edd5421edfb56850f8d81c73b4a2f88dc30555f",
+      "f761466a024791089fa014e50585853caa70b0c7c632100a89157e73a7575a6f",
+      "e2cf7db72885293d25bd33c7a21aa2c893df26ac907e4cd6e1b7671a85632ab3",
+      "d24e2f8553735dbcda35b8f131166f5327ec1932a51395e79bdb0e8a17ca4276",
+      "ce39af01864ceda7577bdcd4a407b47b32cf88baebf839667827e4fcaac20a13"
+    ],
+    "camera_control": [
+      "23057b9e589e967eb82a4b3cd1230527bed82913edfc09a1da445077404b72bc",
+      "05344d6f19fe35919d8eff5d5454f737e49a349a9472c7b9747870b48a60d48f",
+      "a54a8f9c6e2dfff8541ee5a8f3be2ddc457a4a63ff42f90119165b7183d0010a"
+    ],
+    "reference": [
+      "1b86a8fa598445bca513541da5ad2ce429d22d6fa19573c8a6a58ce76b768fc4",
+      "2df232c4c7e4f5de47311fcac3bfe23c1b95e56bf0468f1b37fb6b0e1b37f40b",
+      "c2841b09bb78ffd975e8ff2404f47b32344bc1ffd1935d3999d80cd79ad27e28",
+      "f5293092cf040d9a70e5d6f1b93f739a7b05cd9bb59c1a3accf0f372cbbfc56a",
+      "a25f83b695f60cb712c969383cab7be4ef9fb7c6cde8215b92de0f046e7a4677",
+      "af40063789bb6163ce1ef0853120249c4990f02ba86a420d816794dcf5ff4bf6"
+    ]
+  },
+  "original_parameters": [
+    [
+      "phoneWidth",
+      "71.63 mm",
+      "mm",
+      "APPLE p2: body width; excludes buttons"
+    ],
+    [
+      "phoneHeight",
+      "147.64 mm",
+      "mm",
+      "APPLE p2: body length"
+    ],
+    [
+      "phoneThickness",
+      "7.81 mm",
+      "mm",
+      "APPLE p2: excludes camera protrusion"
+    ],
+    [
+      "fitClearance",
+      "0.30 mm",
+      "mm",
+      "DESIGN: radial/per-side clearance; TPU trial required"
+    ],
+    [
+      "wallThickness",
+      "1.50 mm",
+      "mm",
+      "DESIGN: nominal normal wall offset"
+    ],
+    [
+      "backThickness",
+      "1.50 mm",
+      "mm",
+      "DESIGN: solid back panel thickness"
+    ],
+    [
+      "cornerRadius",
+      "17.40 mm",
+      "mm",
+      "PROFILE SCALE / corner reach, NOT a circular fillet radius; APPLE p2 detail A"
+    ],
+    [
+      "cameraClearance",
+      "0.50 mm",
+      "mm",
+      "DESIGN: mechanical allowance"
+    ],
+    [
+      "buttonClearance",
+      "0.30 mm",
+      "mm",
+      "DESIGN: allowance around exposed controls"
+    ],
+    [
+      "buttonHalfZ",
+      "1.33 mm",
+      "mm",
+      "APPLE p2: button capsule half-height; original ordinate retained"
+    ],
+    [
+      "cutoutRadius",
+      "1.00 mm",
+      "mm",
+      "DESIGN: lower U-notch corner radius for TPU; <= buttonHalfZ+buttonClearance"
+    ],
+    [
+      "cutoutOverrun",
+      "1.00 mm",
+      "mm",
+      "DESIGN: cut past outer wall, inner retaining rim and front edge"
+    ],
+    [
+      "minCutoutWeb",
+      "0.60 mm",
+      "mm",
+      "DESIGN: minimum local wall/spacing and floor-to-notch ligament; not a global thickness certificate"
+    ],
+    [
+      "rearAirGap",
+      "0.40 mm",
+      "mm",
+      "DESIGN: nominal rear glass to inner floor; verify housing support"
+    ],
+    [
+      "frontGlassGap",
+      "0.20 mm",
+      "mm",
+      "DESIGN: rim underside above nominal front glass"
+    ],
+    [
+      "lipHeight",
+      "0.60 mm",
+      "mm",
+      "DESIGN: TPU retaining rim height"
+    ],
+    [
+      "retentionInset",
+      "0.70 mm",
+      "mm",
+      "DESIGN: inward offset from cavity to rim opening"
+    ],
+    [
+      "outerFillet",
+      "0.40 mm",
+      "mm",
+      "DESIGN: outside rear edge rounding"
+    ],
+    [
+      "innerFillet",
+      "0.20 mm",
+      "mm",
+      "DESIGN: inner floor transition; below nominal phone"
+    ],
+    [
+      "lipFillet",
+      "0.15 mm",
+      "mm",
+      "DESIGN: top rim edge rounding"
+    ],
+    [
+      "supportInset",
+      "0.65 mm",
+      "mm",
+      "DESIGN: support pads stop before straight glass inset 1.00"
+    ],
+    [
+      "supportTop",
+      "0.10 mm",
+      "mm",
+      "DESIGN: housing support top above rear-glass datum; verify physically"
+    ],
+    [
+      "supportY1",
+      "50 mm",
+      "mm",
+      "DESIGN: straight-side housing support start from top"
+    ],
+    [
+      "supportY2",
+      "80 mm",
+      "mm",
+      "DESIGN: straight-side housing support end from top"
+    ],
+    [
+      "cameraX",
+      "13.62 mm",
+      "mm",
+      "APPLE p2 rear view, from rear-view left"
+    ],
+    [
+      "camera1Y",
+      "13.62 mm",
+      "mm",
+      "APPLE p2 from top"
+    ],
+    [
+      "camera2Y",
+      "31.34 mm",
+      "mm",
+      "APPLE p2 from top"
+    ],
+    [
+      "plateauEnvelopeR",
+      "12.55 mm",
+      "mm",
+      "DERIVED conservative bound: max(13.62-1.09,26.16-13.62), rounded up for PDF tracing precision"
+    ],
+    [
+      "flashX",
+      "30.01 mm",
+      "mm",
+      "APPLE p2 rear view"
+    ],
+    [
+      "flashY",
+      "22.48 mm",
+      "mm",
+      "APPLE p2 rear view"
+    ],
+    [
+      "flashR",
+      "3.14 mm",
+      "mm",
+      "DERIVED: APPLE diameter 6.28 / 2"
+    ],
+    [
+      "flashConeAngle",
+      "157 deg",
+      "deg",
+      "APPLE p4 outer flash H/V FOV; piecewise cone transitions retained"
+    ],
+    [
+      "flashInnerH",
+      "96 deg",
+      "deg",
+      "APPLE p4 inner flash H-FOV"
+    ],
+    [
+      "flashInnerV",
+      "112 deg",
+      "deg",
+      "APPLE p4 inner flash V-FOV"
+    ],
+    [
+      "flashBaseToFront",
+      "7.71 mm",
+      "mm",
+      "APPLE p4 keepout base to FRONT cover glass"
+    ],
+    [
+      "flashTransitionHToFront",
+      "9.56 mm",
+      "mm",
+      "APPLE p4 N-N transition to front cover glass"
+    ],
+    [
+      "flashTransitionVToFront",
+      "9.76 mm",
+      "mm",
+      "APPLE p4 M-M transition to front cover glass"
+    ],
+    [
+      "actionY",
+      "34.08 mm",
+      "mm",
+      "APPLE p2; rear-view RIGHT wall"
+    ],
+    [
+      "volumeUpY",
+      "48.23 mm",
+      "mm",
+      "APPLE p2; rear-view RIGHT wall"
+    ],
+    [
+      "volumeDownY",
+      "62.43 mm",
+      "mm",
+      "APPLE p2; rear-view RIGHT wall"
+    ],
+    [
+      "sideButtonY",
+      "55.33 mm",
+      "mm",
+      "APPLE p2; rear-view LEFT wall"
+    ],
+    [
+      "controlY",
+      "96.23 mm",
+      "mm",
+      "APPLE p2; rear-view LEFT wall"
+    ],
+    [
+      "buttonCenterZ",
+      "phoneThickness - 3.91 mm",
+      "mm",
+      "APPLE p2 ordinate measured from front face; rear-to-front Z conversion"
+    ],
+    [
+      "controlHalfZ",
+      "4.20 mm",
+      "mm",
+      "APPLE p3 typical surface keepout half width"
+    ],
+    [
+      "controlHalfY",
+      "12.50 mm",
+      "mm",
+      "DERIVED: APPLE p3 typical 25.00 / 2"
+    ],
+    [
+      "controlAngle",
+      "55 deg",
+      "deg",
+      "APPLE p3 angle from housing surface; flare per outward distance = cot(angle)"
+    ],
+    [
+      "usbCenterX",
+      "phoneWidth - 35.81 mm",
+      "mm",
+      "APPLE p2 bottom view is mirrored into rear-view X"
+    ],
+    [
+      "usbWidth",
+      "12.45 mm + 2*buttonClearance",
+      "mm",
+      "APPLE p2 connector keepout + DESIGN margin"
+    ],
+    [
+      "usbHeight",
+      "6.60 mm + 2*buttonClearance",
+      "mm",
+      "APPLE p2 connector keepout + DESIGN margin"
+    ],
+    [
+      "rearStandOff",
+      "backThickness + rearAirGap",
+      "mm",
+      "DERIVED: whole rear envelope; must be <= 2.10 mm"
+    ],
+    [
+      "bodyTop",
+      "phoneThickness + frontGlassGap",
+      "mm",
+      "DERIVED: main wall / rim underside"
+    ],
+    [
+      "caseTop",
+      "bodyTop + lipHeight",
+      "mm",
+      "DERIVED"
+    ],
+    [
+      "caseWidth",
+      "phoneWidth + 2*(fitClearance + wallThickness)",
+      "mm",
+      "DERIVED: excludes no features beyond this envelope"
+    ],
+    [
+      "caseHeight",
+      "phoneHeight + 2*(fitClearance + wallThickness)",
+      "mm",
+      "DERIVED"
+    ],
+    [
+      "caseDepth",
+      "caseTop + rearStandOff",
+      "mm",
+      "DERIVED: overall back-to-rim height"
+    ],
+    [
+      "usbNotchFloor",
+      "buttonCenterZ-usbHeight/2",
+      "mm",
+      "DERIVED: original USB keepout lower Z; rear panel must remain intact"
+    ],
+    [
+      "usbNotchHalfWidth",
+      "usbWidth/2+cutoutRadius",
+      "mm",
+      "DERIVED: round corners OUTSIDE the full rectangular cable keepout"
+    ],
+    [
+      "cutoutDepth",
+      "wallThickness+retentionInset+2*cutoutOverrun",
+      "mm",
+      "DERIVED: through wall AND inward retaining rim"
+    ],
+    [
+      "flashDepth",
+      "phoneThickness+rearStandOff-flashBaseToFront",
+      "mm",
+      "DERIVED: outer case face distance from flash keepout base"
+    ],
+    [
+      "flashTransitionH",
+      "flashTransitionHToFront-flashBaseToFront",
+      "mm",
+      "DERIVED: 1.85 mm, H"
+    ],
+    [
+      "flashTransitionV",
+      "flashTransitionVToFront-flashBaseToFront",
+      "mm",
+      "DERIVED: 2.05 mm, V"
+    ],
+    [
+      "flashKeepoutH",
+      "2.75 mm+min(flashDepth;flashTransitionH)*tan(flashInnerH/2)+max(0 mm;flashDepth-flashTransitionH)*tan(flashConeAngle/2)",
+      "mm",
+      "DERIVED p4 piecewise flash cone, horizontal semiextent"
+    ],
+    [
+      "flashKeepoutV",
+      "2.75 mm+min(flashDepth;flashTransitionV)*tan(flashInnerV/2)+max(0 mm;flashDepth-flashTransitionV)*tan(flashConeAngle/2)",
+      "mm",
+      "DERIVED p4 piecewise flash cone, vertical semiextent"
+    ],
+    [
+      "flashOpeningR",
+      "max(flashR;max(flashKeepoutH;flashKeepoutV))+cameraClearance",
+      "mm",
+      "DESIGN conservative circumscribing aperture; no raised guard"
+    ],
+    [
+      "controlFlare",
+      "(fitClearance + wallThickness)/tan(controlAngle)",
+      "mm",
+      "DERIVED: maximum at outside wall"
+    ]
+  ],
+  "original_test_methods": {
+    "test_parameter_sweep.py": [
+      "test_stale_alias_does_not_freeze_trial_expectations",
+      "test_double_clearance_is_still_rejected",
+      "test_all_steps_use_current_values_and_restore_original_formulas",
+      "test_trial_exception_restores_model_and_preserves_original_error",
+      "test_restored_geometry_is_revalidated",
+      "test_trial_and_restoration_errors_are_both_retained",
+      "test_assignment_failure_still_restores_and_reports_it",
+      "test_report_write_failure_does_not_mask_trial_error"
+    ],
+    "test_recompute_pipeline.py": [
+      "test_token_result_must_preserve_original_api_type",
+      "test_valid_but_stale_wrapper_is_reacquired_by_token",
+      "test_real_frozen_geometry_fails_at_original_tolerance",
+      "test_recompute_barrier_finishes_before_coordinate_reads",
+      "test_coordinate_failure_during_sweep_restores_all_dependencies",
+      "test_missing_token_is_not_replaced_by_cached_geometry",
+      "test_native_parameter_transaction_rejection_restores_baseline"
+    ],
+    "test_sketch_constraints.py": [
+      "test_symbolic_keys_and_equal_value_independence",
+      "test_zero_ordinates_aliases_and_parameter_change",
+      "test_every_sketch_route_and_bezier_coordinates_survive_sweeps",
+      "test_failure_log_identifies_exact_constraint_and_point",
+      "test_reversed_and_swapped_sketch_axes"
+    ],
+    "test_open_cutouts.py": [
+      "test_factory_ordinates_and_nominal_ligaments_are_preserved",
+      "test_rounding_never_obstructs_original_button_or_usb_keepouts",
+      "test_actual_build_uses_open_cuts_through_wall_and_rim",
+      "test_closed_roof_is_rejected_even_when_button_center_is_empty",
+      "test_remaining_inner_retaining_lip_is_rejected",
+      "test_empty_open_channel_and_intact_back_box_use_correct_units",
+      "test_erased_usb_back_or_local_bridge_fails",
+      "test_boolean_failure_is_not_accepted_as_an_empty_cut",
+      "test_layout_rejects_collision_thin_floor_and_excessive_radius",
+      "test_isolated_body_or_lump_is_rejected",
+      "test_sweep_restores_parameters_after_new_opening_validation_failure"
+    ]
+  },
+  "fitting_protected_build_steps": [
+    "bc74b88fc21cdc49350875e8e76942eddca771f8f1a1b9ac50120dba44dcb1c3",
+    "6dc1ad862f91fa210ab4c79ef1d8e5602657d5873a814618a338bd69d7c188e9",
+    "922409848fff7ccaf91334d4ec427ba795302c4baca7b78786508276ac3e1b31",
+    "beb9476a8738ecda4b5750da755f008236f0e3db97c85346991036c386393558",
+    "6e1f7b0d8e3830b249bd9e185d58095d5da5d0e8734616945c3e953b38b55f87",
+    "6d99e13017a4d7ba53c35e2c394ba68643df762f2fc7a32d449a1c4a28e321fb",
+    "86e6547137356a923a787f5a9524caf7534252616000f7704a2b394629e23c8f",
+    "558fabcbdf10443ca8499e8757a88da2cc6e70507f08de183c326a8d6733e2a6",
+    "b857eced7d3c1ad1e07e4c1fddd5c210854e88c2c7189b34cb179d53443915e3",
+    "c1c0add1671fc7a741a716df9c51a2931e52571cf698a5685ecde17d44e32db0",
+    "3932883404163ccdabe393818ae3fd43b70de85cbcf2e431cbe8a8cb757a96fa",
+    "e94ae726970805de9317f338f8d555284b12b5fe3645ec072c37bce21a0f88bd",
+    "9667c9a49d0b5bf7f07debefdc13793de69a50fa12180246f7ac42aaa39a1b25",
+    "1b86a8fa598445bca513541da5ad2ce429d22d6fa19573c8a6a58ce76b768fc4",
+    "2df232c4c7e4f5de47311fcac3bfe23c1b95e56bf0468f1b37fb6b0e1b37f40b",
+    "c2841b09bb78ffd975e8ff2404f47b32344bc1ffd1935d3999d80cd79ad27e28",
+    "f5293092cf040d9a70e5d6f1b93f739a7b05cd9bb59c1a3accf0f372cbbfc56a",
+    "a25f83b695f60cb712c969383cab7be4ef9fb7c6cde8215b92de0f046e7a4677",
+    "af40063789bb6163ce1ef0853120249c4990f02ba86a420d816794dcf5ff4bf6"
+  ]
+}

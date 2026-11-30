@@ -1,0 +1,1031 @@
+{
+  "schema": 1,
+  "source_run": "20261109-161203-367289",
+  "generator_version": "1.2.2",
+  "fusion_version": "2706.1.17",
+  "source_sha256": {
+    "FusionIPhone16Case.py": "79984c5e33b665db048c4dade5ca85b906944a1e2d8430f34e9cf98add71cdfd",
+    "specs.py": "0d1a1b9c4842aa57ee788ce223400132a7f9ffa34e606aadda8d0ba809d20c6c",
+    "sketch_coordinates.py": "050c797d70cbd972a738bc3bc79cdf2437905f9ad56763e66a5a88e83bd3923b",
+    "drawing_data.json": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1"
+  },
+  "evidence_sha256": {
+    "diagnostics.jsonl": "e9c84f54ca704e2482e095edeca463423cab614a3a1de20ced23d862d976b361",
+    "control_dimension_failures.json": "443dbda0a651ecf752e6b22ed831d2e406d6ae4c0fa77b3112f32143bce32de4"
+  },
+  "anchor_mm": [
+    -200.0,
+    -200.0,
+    0.0
+  ],
+  "failure": {
+    "span": 10,
+    "control": 4,
+    "axis": "x",
+    "stage": "create",
+    "label": "corner 2, Bezier 3, control 4",
+    "error": "Sketch '01 Outer housing profile', native control X driving dimension, {'label': 'corner 2, Bezier 3, control 4', 'coordinate_expression': 'phoneWidth-((2.29/17.4)*cornerRadius)', 'target_expression': '(phoneWidth-((2.29/17.4)*cornerRadius)) + 200 mm'}: 3 : VCS_SKETCH_OVER_CONSTRAINTS - Sketch geometry is over constrained"
+  },
+  "native_dimensions_created": 62,
+  "native_dimension_attempts": 63,
+  "frames": [
+    {
+      "span": 1,
+      "controls_mm": [
+        [
+          -149.63,
+          -153.70807000000002,
+          0.0
+        ],
+        [
+          -149.26,
+          -152.83614,
+          0.0
+        ],
+        [
+          -148.89,
+          -151.38421,
+          0.0
+        ],
+        [
+          -148.52,
+          -149.35228,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((17.4/17.4)*cornerRadius)",
+          "y": "0 mm",
+          "label": "corner 1, Bezier 1, control 1"
+        },
+        {
+          "x": "phoneWidth-((16.0074280524/17.4)*cornerRadius)",
+          "y": "0 mm",
+          "label": "corner 1, Bezier 1, control 2"
+        },
+        {
+          "x": "phoneWidth-((14.6039432134/17.4)*cornerRadius)",
+          "y": "0 mm",
+          "label": "corner 1, Bezier 1, control 3"
+        },
+        {
+          "x": "phoneWidth-((13.21/17.4)*cornerRadius)",
+          "y": "(0.04/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 1, control 4"
+        }
+      ]
+    },
+    {
+      "span": 2,
+      "controls_mm": [
+        [
+          -148.52,
+          -149.35228,
+          0.0
+        ],
+        [
+          -148.15,
+          -146.74035,
+          0.0
+        ],
+        [
+          -147.78,
+          -143.54842,
+          0.0
+        ],
+        [
+          -147.41,
+          -150.50648999999999,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((13.21/17.4)*cornerRadius)",
+          "y": "(0.04/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 2, control 1"
+        },
+        {
+          "x": "phoneWidth-((11.8121259129/17.4)*cornerRadius)",
+          "y": "(0.0801127986752/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 2, control 2"
+        },
+        {
+          "x": "phoneWidth-((10.4136895402/17.4)*cornerRadius)",
+          "y": "(0.238242819876/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 2, control 3"
+        },
+        {
+          "x": "phoneWidth-((9.06/17.4)*cornerRadius)",
+          "y": "(0.59/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 2, control 4"
+        }
+      ]
+    },
+    {
+      "span": 3,
+      "controls_mm": [
+        [
+          -147.41,
+          -150.50648999999999,
+          0.0
+        ],
+        [
+          -147.04000000000002,
+          -146.15456,
+          0.0
+        ],
+        [
+          -146.67,
+          -151.95263,
+          0.0
+        ],
+        [
+          -146.3,
+          -146.44070000000002,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((9.06/17.4)*cornerRadius)",
+          "y": "(0.59/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 3, control 1"
+        },
+        {
+          "x": "phoneWidth-((7.70597333643/17.4)*cornerRadius)",
+          "y": "(0.941844781872/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 3, control 2"
+        },
+        {
+          "x": "phoneWidth-((6.38832856995/17.4)*cornerRadius)",
+          "y": "(1.50195983499/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 3, control 3"
+        },
+        {
+          "x": "phoneWidth-((5.24/17.4)*cornerRadius)",
+          "y": "(2.29/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 3, control 4"
+        }
+      ]
+    },
+    {
+      "span": 4,
+      "controls_mm": [
+        [
+          -146.3,
+          -146.44070000000002,
+          0.0
+        ],
+        [
+          -145.93,
+          -151.07877,
+          0.0
+        ],
+        [
+          -145.56,
+          -144.40684,
+          0.0
+        ],
+        [
+          -145.19,
+          -147.88491,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((5.24/17.4)*cornerRadius)",
+          "y": "(2.29/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 4, control 1"
+        },
+        {
+          "x": "phoneWidth-((4.09604386217/17.4)*cornerRadius)",
+          "y": "(3.07503958466/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 4, control 2"
+        },
+        {
+          "x": "phoneWidth-((3.07503958466/17.4)*cornerRadius)",
+          "y": "(4.09604386217/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 4, control 3"
+        },
+        {
+          "x": "phoneWidth-((2.29/17.4)*cornerRadius)",
+          "y": "(5.24/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 4, control 4"
+        }
+      ]
+    },
+    {
+      "span": 5,
+      "controls_mm": [
+        [
+          -145.19,
+          -147.88491,
+          0.0
+        ],
+        [
+          -144.82,
+          -150.78298,
+          0.0
+        ],
+        [
+          -144.45,
+          -153.10105,
+          0.0
+        ],
+        [
+          -144.07999999999998,
+          -144.10912,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((2.29/17.4)*cornerRadius)",
+          "y": "(5.24/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 5, control 1"
+        },
+        {
+          "x": "phoneWidth-((1.50195983499/17.4)*cornerRadius)",
+          "y": "(6.38832856995/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 5, control 2"
+        },
+        {
+          "x": "phoneWidth-((0.941844781872/17.4)*cornerRadius)",
+          "y": "(7.70597333643/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 5, control 3"
+        },
+        {
+          "x": "phoneWidth-((0.59/17.4)*cornerRadius)",
+          "y": "(9.06/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 5, control 4"
+        }
+      ]
+    },
+    {
+      "span": 6,
+      "controls_mm": [
+        [
+          -144.07999999999998,
+          -144.10912,
+          0.0
+        ],
+        [
+          -143.71,
+          -145.26719000000003,
+          0.0
+        ],
+        [
+          -143.34,
+          -145.84526,
+          0.0
+        ],
+        [
+          -142.97,
+          -145.84333,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((0.59/17.4)*cornerRadius)",
+          "y": "(9.06/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 6, control 1"
+        },
+        {
+          "x": "phoneWidth-((0.238242819876/17.4)*cornerRadius)",
+          "y": "(10.4136895402/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 6, control 2"
+        },
+        {
+          "x": "phoneWidth-((0.0801127986752/17.4)*cornerRadius)",
+          "y": "(11.8121259129/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 6, control 3"
+        },
+        {
+          "x": "phoneWidth-((0.04/17.4)*cornerRadius)",
+          "y": "(13.21/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 6, control 4"
+        }
+      ]
+    },
+    {
+      "span": 7,
+      "controls_mm": [
+        [
+          -142.97,
+          -145.84333,
+          0.0
+        ],
+        [
+          -142.6,
+          -145.2614,
+          0.0
+        ],
+        [
+          -142.23000000000002,
+          -144.09947,
+          0.0
+        ],
+        [
+          -141.86,
+          -153.08754,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((0.04/17.4)*cornerRadius)",
+          "y": "(13.21/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 7, control 1"
+        },
+        {
+          "x": "phoneWidth-(0 mm)",
+          "y": "(14.6039432134/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 7, control 2"
+        },
+        {
+          "x": "phoneWidth-(0 mm)",
+          "y": "(16.0074280524/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 7, control 3"
+        },
+        {
+          "x": "phoneWidth-(0 mm)",
+          "y": "(17.4/17.4)*cornerRadius",
+          "label": "corner 1, Bezier 7, control 4"
+        }
+      ]
+    },
+    {
+      "span": 8,
+      "controls_mm": [
+        [
+          -141.49,
+          -150.76561,
+          0.0
+        ],
+        [
+          -141.12,
+          -147.86368,
+          0.0
+        ],
+        [
+          -140.75,
+          -144.38174999999998,
+          0.0
+        ],
+        [
+          -140.38,
+          -151.04982,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-(0 mm)",
+          "y": "phoneHeight-((17.4/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 1, control 1"
+        },
+        {
+          "x": "phoneWidth-(0 mm)",
+          "y": "phoneHeight-((16.0074280524/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 1, control 2"
+        },
+        {
+          "x": "phoneWidth-(0 mm)",
+          "y": "phoneHeight-((14.6039432134/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 1, control 3"
+        },
+        {
+          "x": "phoneWidth-((0.04/17.4)*cornerRadius)",
+          "y": "phoneHeight-((13.21/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 1, control 4"
+        }
+      ]
+    },
+    {
+      "span": 9,
+      "controls_mm": [
+        [
+          -140.38,
+          -151.04982,
+          0.0
+        ],
+        [
+          -140.01,
+          -146.40789,
+          0.0
+        ],
+        [
+          -139.64000000000001,
+          -151.91596,
+          0.0
+        ],
+        [
+          -139.26999999999998,
+          -146.11403,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((0.04/17.4)*cornerRadius)",
+          "y": "phoneHeight-((13.21/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 2, control 1"
+        },
+        {
+          "x": "phoneWidth-((0.0801127986752/17.4)*cornerRadius)",
+          "y": "phoneHeight-((11.8121259129/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 2, control 2"
+        },
+        {
+          "x": "phoneWidth-((0.238242819876/17.4)*cornerRadius)",
+          "y": "phoneHeight-((10.4136895402/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 2, control 3"
+        },
+        {
+          "x": "phoneWidth-((0.59/17.4)*cornerRadius)",
+          "y": "phoneHeight-((9.06/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 2, control 4"
+        }
+      ]
+    },
+    {
+      "span": 10,
+      "controls_mm": [
+        [
+          -139.26999999999998,
+          -146.11403,
+          0.0
+        ],
+        [
+          -138.9,
+          -150.4621,
+          0.0
+        ],
+        [
+          -150.0,
+          -143.50017,
+          0.0
+        ],
+        [
+          -149.63,
+          -146.68824,
+          0.0
+        ]
+      ],
+      "expressions": [
+        {
+          "x": "phoneWidth-((0.59/17.4)*cornerRadius)",
+          "y": "phoneHeight-((9.06/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 3, control 1"
+        },
+        {
+          "x": "phoneWidth-((0.941844781872/17.4)*cornerRadius)",
+          "y": "phoneHeight-((7.70597333643/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 3, control 2"
+        },
+        {
+          "x": "phoneWidth-((1.50195983499/17.4)*cornerRadius)",
+          "y": "phoneHeight-((6.38832856995/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 3, control 3"
+        },
+        {
+          "x": "phoneWidth-((2.29/17.4)*cornerRadius)",
+          "y": "phoneHeight-((5.24/17.4)*cornerRadius)",
+          "label": "corner 2, Bezier 3, control 4"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "operation": "spline",
+      "span": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 1,
+      "control": 1,
+      "axis": "x",
+      "expression": "phoneWidth-((17.4/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 1,
+      "control": 1,
+      "axis": "y",
+      "expression": "0 mm"
+    },
+    {
+      "operation": "dimension",
+      "span": 1,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-((16.0074280524/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 1,
+      "control": 2,
+      "axis": "y",
+      "expression": "0 mm"
+    },
+    {
+      "operation": "dimension",
+      "span": 1,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-((14.6039432134/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 1,
+      "control": 3,
+      "axis": "y",
+      "expression": "0 mm"
+    },
+    {
+      "operation": "dimension",
+      "span": 1,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((13.21/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 1,
+      "control": 4,
+      "axis": "y",
+      "expression": "(0.04/17.4)*cornerRadius"
+    },
+    {
+      "operation": "spline",
+      "span": 2
+    },
+    {
+      "operation": "reuse",
+      "span": 2,
+      "control": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 2,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-((11.8121259129/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 2,
+      "control": 2,
+      "axis": "y",
+      "expression": "(0.0801127986752/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 2,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-((10.4136895402/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 2,
+      "control": 3,
+      "axis": "y",
+      "expression": "(0.238242819876/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 2,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((9.06/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 2,
+      "control": 4,
+      "axis": "y",
+      "expression": "(0.59/17.4)*cornerRadius"
+    },
+    {
+      "operation": "spline",
+      "span": 3
+    },
+    {
+      "operation": "reuse",
+      "span": 3,
+      "control": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 3,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-((7.70597333643/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 3,
+      "control": 2,
+      "axis": "y",
+      "expression": "(0.941844781872/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 3,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-((6.38832856995/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 3,
+      "control": 3,
+      "axis": "y",
+      "expression": "(1.50195983499/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 3,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((5.24/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 3,
+      "control": 4,
+      "axis": "y",
+      "expression": "(2.29/17.4)*cornerRadius"
+    },
+    {
+      "operation": "spline",
+      "span": 4
+    },
+    {
+      "operation": "reuse",
+      "span": 4,
+      "control": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 4,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-((4.09604386217/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 4,
+      "control": 2,
+      "axis": "y",
+      "expression": "(3.07503958466/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 4,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-((3.07503958466/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 4,
+      "control": 3,
+      "axis": "y",
+      "expression": "(4.09604386217/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 4,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((2.29/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 4,
+      "control": 4,
+      "axis": "y",
+      "expression": "(5.24/17.4)*cornerRadius"
+    },
+    {
+      "operation": "spline",
+      "span": 5
+    },
+    {
+      "operation": "reuse",
+      "span": 5,
+      "control": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 5,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-((1.50195983499/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 5,
+      "control": 2,
+      "axis": "y",
+      "expression": "(6.38832856995/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 5,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-((0.941844781872/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 5,
+      "control": 3,
+      "axis": "y",
+      "expression": "(7.70597333643/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 5,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((0.59/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 5,
+      "control": 4,
+      "axis": "y",
+      "expression": "(9.06/17.4)*cornerRadius"
+    },
+    {
+      "operation": "spline",
+      "span": 6
+    },
+    {
+      "operation": "reuse",
+      "span": 6,
+      "control": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 6,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-((0.238242819876/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 6,
+      "control": 2,
+      "axis": "y",
+      "expression": "(10.4136895402/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 6,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-((0.0801127986752/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 6,
+      "control": 3,
+      "axis": "y",
+      "expression": "(11.8121259129/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 6,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((0.04/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 6,
+      "control": 4,
+      "axis": "y",
+      "expression": "(13.21/17.4)*cornerRadius"
+    },
+    {
+      "operation": "spline",
+      "span": 7
+    },
+    {
+      "operation": "reuse",
+      "span": 7,
+      "control": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 7,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-(0 mm)"
+    },
+    {
+      "operation": "dimension",
+      "span": 7,
+      "control": 2,
+      "axis": "y",
+      "expression": "(14.6039432134/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 7,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-(0 mm)"
+    },
+    {
+      "operation": "dimension",
+      "span": 7,
+      "control": 3,
+      "axis": "y",
+      "expression": "(16.0074280524/17.4)*cornerRadius"
+    },
+    {
+      "operation": "dimension",
+      "span": 7,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-(0 mm)"
+    },
+    {
+      "operation": "dimension",
+      "span": 7,
+      "control": 4,
+      "axis": "y",
+      "expression": "(17.4/17.4)*cornerRadius"
+    },
+    {
+      "operation": "spline",
+      "span": 8
+    },
+    {
+      "operation": "dimension",
+      "span": 8,
+      "control": 1,
+      "axis": "x",
+      "expression": "phoneWidth-(0 mm)"
+    },
+    {
+      "operation": "dimension",
+      "span": 8,
+      "control": 1,
+      "axis": "y",
+      "expression": "phoneHeight-((17.4/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 8,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-(0 mm)"
+    },
+    {
+      "operation": "dimension",
+      "span": 8,
+      "control": 2,
+      "axis": "y",
+      "expression": "phoneHeight-((16.0074280524/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 8,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-(0 mm)"
+    },
+    {
+      "operation": "dimension",
+      "span": 8,
+      "control": 3,
+      "axis": "y",
+      "expression": "phoneHeight-((14.6039432134/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 8,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((0.04/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 8,
+      "control": 4,
+      "axis": "y",
+      "expression": "phoneHeight-((13.21/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "line",
+      "from_span": 7,
+      "to_span": 8
+    },
+    {
+      "operation": "spline",
+      "span": 9
+    },
+    {
+      "operation": "reuse",
+      "span": 9,
+      "control": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 9,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-((0.0801127986752/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 9,
+      "control": 2,
+      "axis": "y",
+      "expression": "phoneHeight-((11.8121259129/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 9,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-((0.238242819876/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 9,
+      "control": 3,
+      "axis": "y",
+      "expression": "phoneHeight-((10.4136895402/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 9,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((0.59/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 9,
+      "control": 4,
+      "axis": "y",
+      "expression": "phoneHeight-((9.06/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "spline",
+      "span": 10
+    },
+    {
+      "operation": "reuse",
+      "span": 10,
+      "control": 1
+    },
+    {
+      "operation": "dimension",
+      "span": 10,
+      "control": 2,
+      "axis": "x",
+      "expression": "phoneWidth-((0.941844781872/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 10,
+      "control": 2,
+      "axis": "y",
+      "expression": "phoneHeight-((7.70597333643/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 10,
+      "control": 3,
+      "axis": "x",
+      "expression": "phoneWidth-((1.50195983499/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 10,
+      "control": 3,
+      "axis": "y",
+      "expression": "phoneHeight-((6.38832856995/17.4)*cornerRadius)"
+    },
+    {
+      "operation": "dimension",
+      "span": 10,
+      "control": 4,
+      "axis": "x",
+      "expression": "phoneWidth-((2.29/17.4)*cornerRadius)"
+    }
+  ]
+}

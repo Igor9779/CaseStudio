@@ -1,0 +1,43 @@
+{
+  "version": "1.0.2",
+  "source_run": "exports/20261103-203411-607915",
+  "source_diagnostics_sha256": "9aee7e56c176fddc8f7cd0c1f43d846b61d27ab39097f9eb5524061044dfe699",
+  "source_events": 5018,
+  "source_trial": {
+    "time": "2026-11-03T20:36:27.940",
+    "event": "parameter_trial",
+    "parameter": "wallThickness",
+    "expression": "1.80 mm",
+    "original": "1.50 mm"
+  },
+  "cause": "Trial wallThickness 1.80 mm correctly produced +0.60 mm in both planar dimensions; expected named evaluation stayed at baseline.",
+  "internal_cache_mechanism": "Not determined by original log; no native parameter values were recorded there.",
+  "baseline_expected_mm": [
+    75.23,
+    151.24,
+    10.51
+  ],
+  "first_trial_expected_mm": [
+    75.83,
+    151.84,
+    10.51
+  ],
+  "bbox_tolerance_mm": 0.03,
+  "fitClearance_mm": 0.3,
+  "offline_tests": "13 passed: 8 sweep/validation and 5 coordinate-graph tests",
+  "mathematical_geometry_check": "passed; sampled PDF deviation remains 0.01367 mm",
+  "native_fusion_1_0_2_run": "NOT EXECUTED; no embedded execution channel",
+  "installed_api_parameter_getters": "verified against local Autodesk API wrapper",
+  "script_sha256": "8814fba650a53d1fd79a92e3a94c865c2174d7a4989b62292ffdb872fafe11a3",
+  "specs_sha256": "4399bad71dc7aac7a5d822b85595fffde8a9a4fabbe9e141d46ff88b3d7ec8c8",
+  "drawing_data_sha256": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1",
+  "source_specs_and_curves": "unchanged from version 1.0.1 archive",
+  "restoration_tests": [
+    "all ten trials restore expressions and geometry",
+    "trial error",
+    "assignment error",
+    "restored geometry error",
+    "both trial and restore errors",
+    "report write error preserves trial error"
+  ]
+}

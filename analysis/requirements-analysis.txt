@@ -1,0 +1,4 @@
+# Versions installed for this analysis, Python 3.14 on macOS arm64.
+# No third-party packages are required by the Fusion script itself.
+pymupdf==2.1
+numpy==2.5.4

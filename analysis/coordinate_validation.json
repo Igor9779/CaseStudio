@@ -1,0 +1,98 @@
+{
+  "version": "1.0.3",
+  "source_run": "exports/20261103-210456-306317",
+  "source_files_sha256": {
+    "diagnostics.jsonl": "97f31567617d8cfdb54c41d463695a9e94b21993b377fbfc09b1ab2c05dcf50f",
+    "baseline_validation.json": "d6d2037ed8bfe2fc2f53566227d57a7b10521e1c0ad293f0212e4afe28e6cc31",
+    "sweep_results.json": "f0faee6279b41e8aa39ce03612fe6490836c3d34ec4ac7408ae14e80d084958e",
+    "FAILED.txt": "6c7db2855eed14a8ba0ff96862aba33ef76354b8c12f5674c0602ec0bfff7592"
+  },
+  "source_coordinate_mismatch_line": 5035,
+  "source_sweep_step": 3,
+  "source_sweep_parameter": "phoneWidth",
+  "source_trial_expression": "72.00 mm",
+  "sketch": "01 Outer housing profile",
+  "point_label": "corner 1, Bezier 1, control 1",
+  "coordinate_expressions": {
+    "x": "phoneWidth-((17.4/17.4)*cornerRadius)",
+    "y": "0 mm"
+  },
+  "source_parameters": {
+    "phoneWidth": {
+      "expression": "72.00 mm",
+      "unit": "mm",
+      "native_value_internal": 7.2,
+      "resolved_value_internal": 7.2,
+      "value_mm": 72.0
+    },
+    "cornerRadius": {
+      "expression": "17.40 mm",
+      "unit": "mm",
+      "native_value_internal": 1.74,
+      "resolved_value_internal": 1.74,
+      "value_mm": 17.4
+    }
+  },
+  "actual_mm": [
+    54.23000000000002,
+    0.0,
+    0.0
+  ],
+  "expected_mm": [
+    54.6,
+    0.0,
+    0.0
+  ],
+  "delta_actual_minus_expected_mm": [
+    -0.36999999999998323,
+    0.0,
+    0.0
+  ],
+  "deviation_mm": 0.36999999999998323,
+  "confirmed_observation": "The retained point reference returned the baseline X although native and independently resolved phoneWidth were 72.00 mm. Expected X=54.60 mm is correct.",
+  "native_internal_cause": "NOT DETERMINED by source run: the failure preceded trial-3 BRep measurement; current datum dimensions, token-resolved points and spline witnesses were not logged.",
+  "source_trial_3_bbox_mm": null,
+  "source_restore_success": true,
+  "source_restored_bbox_mm": [
+    75.22999999999995,
+    151.23999999999995,
+    10.510000000000002
+  ],
+  "coordinate_tolerance_mm": 1e-05,
+  "bbox_tolerance_mm": 0.03,
+  "implementation_changes": [
+    "Dimensioned construction lines for shared coordinate datums; native point links retained",
+    "Design.modifyParameters for parameter edits and original-expression restoration",
+    "Timeline-end and nondeferred-sketch barrier followed by Design.computeAll",
+    "Token-resolved current typed entities before coordinate and feature checks",
+    "BRep measurement before coordinate comparison; detailed coordinate failure and dependency witnesses"
+  ],
+  "offline_validation": {
+    "unittest_count": 20,
+    "unittest_result": "passed",
+    "unittest_duration_seconds": 16.691,
+    "syntax_and_python_3_9_grammar_files": 9,
+    "installed_api_contracts_checked": 20,
+    "mathematical_geometry_check": "offline_geometry_checks_passed",
+    "deviation_spline_to_pdf_mm": 0.013669153644106837,
+    "deviation_pdf_to_spline_mm": 0.013669134599677293
+  },
+  "native_fusion_1_0_3_run": "NOT EXECUTED; no embedded Fusion execution channel in this session",
+  "required_native_checks": [
+    "Step 3 phoneWidth=72.00 mm: original first control X=54.60 mm, bbox=75.60 x 151.24 x 10.51 mm",
+    "Restore phoneWidth=71.63 mm: X=54.23 mm and baseline bbox",
+    "Step 9 cornerRadius=17.50 mm and full ten-step sweep with all existing checks"
+  ],
+  "source_files_unchanged_from_1_0_2_archive": {
+    "FusionIPhone16Case/specs.py": true,
+    "FusionIPhone16Case/drawing_data.json": true,
+    "FusionIPhone16Case/sketch_coordinates.py": true
+  },
+  "current_file_hashes": {
+    "FusionIPhone16Case/FusionIPhone16Case.py": "80e8cc9513364a7afd38073cd8e8e88e22d1cceb9d858b508e5610b894b28075",
+    "FusionIPhone16Case/specs.py": "4399bad71dc7aac7a5d822b85595fffde8a9a4fabbe9e141d46ff88b3d7ec8c8",
+    "FusionIPhone16Case/drawing_data.json": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1",
+    "FusionIPhone16Case/sketch_coordinates.py": "680e6031c841141a5296ae7d6e5aa2a45afa72d5b693350169090170df7ba229"
+  },
+  "physical_fit": "NOT TESTED"
+}

@@ -1,0 +1,607 @@
+{
+  "status": "offline_checks_passed_native_guard_not_executed",
+  "backup": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-camera-guard-20261109-200303-670275",
+  "before_sha256_manifest": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-camera-guard-20261109-200303-670275/before_sha256.json",
+  "existing_files_changed": [
+    "FusionIPhone16Case/FusionIPhone16Case.py",
+    "FusionIPhone16Case/specs.py",
+    "README_RU.md",
+    "tests/test_cutout_scope.py",
+    "tests/test_parameter_sweep.py",
+    "tests/test_recompute_pipeline.py",
+    "tests/test_sketch_constraints.py"
+  ],
+  "files_added": [
+    "analysis/CAMERA_GUARD_RU.md",
+    "analysis/CAMERA_GUARD_SHA256SUMS.txt",
+    "analysis/CAMERA_GUARD_validation.json",
+    "tests/fixtures/camera_guard_scope.json",
+    "tests/test_camera_guard.py"
+  ],
+  "sha256": {
+    "FusionIPhone16Case/FusionIPhone16Case.manifest": "a186ab106e367bc3f473d79d4643530c4b79ea78613db5492227af501d398519",
+    "FusionIPhone16Case/FusionIPhone16Case.py": "2e8c4f916ff751187023a1fb315f674c500ec34ef1ebcdb223b0c8bb2cf49e7d",
+    "FusionIPhone16Case/drawing_data.json": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1",
+    "FusionIPhone16Case/sketch_coordinates.py": "680e6031c841141a5296ae7d6e5aa2a45afa72d5b693350169090170df7ba229",
+    "FusionIPhone16Case/specs.py": "95f423fef02e24626e8e57534a25f1df9aec0d18414a504746ac11b1a896a7b1",
+    "README_RU.md": "54c0e2e41d884f5adf9cd44e794de739d14a7b04fd8a308149598cc8a168eefb",
+    "analysis/CAMERA_GUARD_RU.md": "e25b02ce31b39f72a98f6f40f81ba389637a95027035c2a610dc0770f4192a3f",
+    "tests/fixtures/camera_guard_scope.json": "c9a096c2b2da90088619ef5486508ca67d7c43b114a404ebea6e4703bdd506d1",
+    "tests/test_camera_guard.py": "438838ca660ae85d24e2afc20f1a12210bc1eb6517f2a2639009166a1cde3390",
+    "tests/test_cutout_scope.py": "ec7cc760e35044238c26569273df87248ecff127006ec119d4597644e9d323b2",
+    "tests/test_parameter_sweep.py": "8a54d511db214a1e6b4e384b8d8b57bd9b8f5aaa9b3f629a7a8d9cd44ca796e3",
+    "tests/test_recompute_pipeline.py": "57f4cada0a5de280a779c030df84d0aa5fa3a3a24dc9ea3a6b59b0535e1ddd1f",
+    "tests/test_sketch_constraints.py": "87ce91c6741cb0f66c0bc526250f2936a584c3df6cbc0b5fcc429c47f0770c13"
+  },
+  "protected_methods_identical": {
+    "outline": true,
+    "xy": true,
+    "coordinate_datum": true,
+    "verify_coordinates": true,
+    "sweep": true,
+    "set_parameter_expression": true,
+    "check_restored": true,
+    "check_cutout_layout": true,
+    "check_original_access_envelopes": true,
+    "verify_open_cutouts": true,
+    "button": true,
+    "wall_box": true,
+    "button_notch": true,
+    "usb_notch": true
+  },
+  "old_parameter_definitions_unchanged": 73,
+  "new_guard_parameter_count": 10,
+  "original_31_test_names_retained": true,
+  "prior_48_test_names_retained": true,
+  "tests": {
+    "tests_run": 60,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 148.803,
+    "native_fusion_execution": false
+  },
+  "python39_grammar_files": [
+    "FusionIPhone16Case/FusionIPhone16Case.py",
+    "FusionIPhone16Case/sketch_coordinates.py",
+    "FusionIPhone16Case/specs.py",
+    "tests/test_camera_guard.py",
+    "tests/test_cutout_scope.py",
+    "tests/test_open_cutouts.py",
+    "tests/test_parameter_sweep.py",
+    "tests/test_recompute_pipeline.py",
+    "tests/test_side_camera.py",
+    "tests/test_sketch_constraints.py",
+    "tests/verify_geometry.py"
+  ],
+  "offline_interpreter": "3.14.5",
+  "python39_execution": false,
+  "native_fusion_execution": false,
+  "native_connection": "No connected document sessions",
+  "native_exports_created": false,
+  "physical_fitting": false,
+  "source_factory_geometry_unchanged": true,
+  "unchanged_historical_files": 112,
+  "deleted_existing_files": [],
+  "geometry": {
+    "baseline": {
+      "height_mm": 2.5,
+      "width_mm": 1.5,
+      "top_radius_mm": 0.375,
+      "base_radius_mm": 0.25,
+      "embed_mm": 0.2,
+      "slope_rad": 1.3202502955005504,
+      "shoulder_mm": [
+        0.7382914451147098,
+        2.217974867068826
+      ],
+      "toe_mm": [
+        1.2578057032568601,
+        0.18801675528744946
+      ],
+      "aperture": {
+        "bounds_mm": [
+          0.5699999999999985,
+          0.5699999999999985,
+          36.225121937025484,
+          44.39
+        ],
+        "radius_mm": 13.05,
+        "width_mm": 35.655121937025484,
+        "height_mm": 43.82
+      },
+      "panel_z_mm": -1.9,
+      "crest_z_mm": -4.4
+    },
+    "matrix": [
+      {
+        "parameter": "baseline",
+        "expression": null,
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.436162046755161
+      },
+      {
+        "parameter": "wallThickness",
+        "expression": "1.80 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.7361620166953404
+      },
+      {
+        "parameter": "fitClearance",
+        "expression": ".40 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.5361620367351954
+      },
+      {
+        "parameter": "phoneWidth",
+        "expression": "72 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.436162046755161
+      },
+      {
+        "parameter": "phoneHeight",
+        "expression": "148 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.436162046755161
+      },
+      {
+        "parameter": "phoneThickness",
+        "expression": "8 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.987371969801096,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 36.417371969801096,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.436162046755161
+      },
+      {
+        "parameter": "backThickness",
+        "expression": "1.60 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.545007837004675,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.975007837004675,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -2.0,
+          "crest_z_mm": -4.5
+        },
+        "conservative_outer_gap_mm": 0.4361620467551628
+      },
+      {
+        "parameter": "buttonClearance",
+        "expression": ".40 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.436162046755161
+      },
+      {
+        "parameter": "cameraClearance",
+        "expression": ".60 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.46999999999999853,
+              0.46999999999999853,
+              36.325121937025486,
+              44.489999999999995
+            ],
+            "radius_mm": 13.149999999999999,
+            "width_mm": 35.85512193702549,
+            "height_mm": 44.019999999999996
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.3361620467551596
+      },
+      {
+        "parameter": "cornerRadius",
+        "expression": "17.50 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.4336102126597172
+      },
+      {
+        "parameter": "retentionInset",
+        "expression": ".80 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.436162046755161
+      },
+      {
+        "parameter": "cutoutRadius",
+        "expression": "1.20 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.436162046755161
+      },
+      {
+        "parameter": "cutoutOverrun",
+        "expression": "1.20 mm",
+        "guard": {
+          "height_mm": 2.5,
+          "width_mm": 1.5,
+          "top_radius_mm": 0.375,
+          "base_radius_mm": 0.25,
+          "embed_mm": 0.2,
+          "slope_rad": 1.3202502955005504,
+          "shoulder_mm": [
+            0.7382914451147098,
+            2.217974867068826
+          ],
+          "toe_mm": [
+            1.2578057032568601,
+            0.18801675528744946
+          ],
+          "aperture": {
+            "bounds_mm": [
+              0.5699999999999985,
+              0.5699999999999985,
+              36.225121937025484,
+              44.39
+            ],
+            "radius_mm": 13.05,
+            "width_mm": 35.655121937025484,
+            "height_mm": 43.82
+          },
+          "panel_z_mm": -1.9,
+          "crest_z_mm": -4.4
+        },
+        "conservative_outer_gap_mm": 0.436162046755161
+      }
+    ],
+    "minimum_outer_gap_mm": 0.3361620467551596,
+    "guard_outer_bounds_mm": [
+      -0.9300000000000015,
+      -0.9300000000000015,
+      37.725121937025484,
+      45.89
+    ],
+    "flash": {
+      "inner_vertical_lip_height_mm": 2.125,
+      "required_horizontal_radius_mm": 16.48661539812098,
+      "unchanged_right_aperture_reach_mm": 6.215121937025479,
+      "maximum_fov_intersection": true
+    }
+  },
+  "expected_finished_bbox_mm": [
+    75.23,
+    151.24,
+    13.01
+  ],
+  "unchanged_caseDepth_mm": 10.51,
+  "guard_operation": "closed perpendicular solid Sweep Join",
+  "native_validation_band_count": 4,
+  "native_section_profile_curves": 6,
+  "native_path_profile_curves": 8,
+  "outward_normal": [
+    0,
+    0,
+    -1
+  ],
+  "native_height_tolerance_mm": 1e-05,
+  "existing_bbox_tolerance_mm": 0.03,
+  "run_and_exports_identical": true,
+  "verify_and_build_only_additive_AST_regression": true,
+  "known_phoneWidth_failure_unchanged": true,
+  "known_failure": {
+    "step": 3,
+    "trial_mm": 72,
+    "expected_x_mm": 54.6,
+    "actual_x_mm": 54.23,
+    "deviation_mm": 0.37
+  },
+  "limitations": [
+    "Native solver/Sweep/Join/BRep/sweep/exports unconfirmed",
+    "Original maximum flash FOV intersects raised guard at unchanged aperture",
+    "Full rear protrusion 4.40 mm exceeds former 2.10-mm rear-plane criterion; former panel check preserved",
+    "Printing orientation/supports and physical TPU protection untested"
+  ]
+}

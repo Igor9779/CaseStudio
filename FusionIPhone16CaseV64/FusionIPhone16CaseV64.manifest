@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "iPhone 16 Case prototype",
+  "description": {"": "V6.4 experimental two-component fitting prototype. Keepout 2 violations are documented. Creates a new document."},
+  "supportedOS": "mac|windows",
+  "version": "6.4.0",
+  "runOnStartup": false,
+  "editEnabled": true
+}

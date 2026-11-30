@@ -1,0 +1,452 @@
+{
+  "completed_at": "2026-11-09T16:57:32",
+  "target_version": "1.1.0 OPEN_CUTOUTS",
+  "status": "exact_historical_sources_restored_offline_checks_passed",
+  "git_available": false,
+  "backup": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-OPEN_CUTOUTS-restore-20261109-165012-710872",
+  "provenance_file": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-OPEN_CUTOUTS-restore-20261109-165012-710872/target_provenance.json",
+  "files": [
+    {
+      "path": "FusionIPhone16Case/FusionIPhone16Case.py",
+      "changed": true,
+      "original_sha256": "79984c5e33b665db048c4dade5ca85b906944a1e2d8430f34e9cf98add71cdfd",
+      "restored_sha256": "18fb6d1c11ab29a1c142c99cbc4cacc3b45125739957cd55efa240262a057f76",
+      "matches_original": true
+    },
+    {
+      "path": "FusionIPhone16Case/specs.py",
+      "changed": true,
+      "original_sha256": "0d1a1b9c4842aa57ee788ce223400132a7f9ffa34e606aadda8d0ba809d20c6c",
+      "restored_sha256": "66325d54f01593259ecf8695bd1ba6c4452ab49f7aa99e7001fbb205050214b7",
+      "matches_original": true
+    },
+    {
+      "path": "tests/test_open_cutouts.py",
+      "changed": true,
+      "original_sha256": "be5d6f7768175eb3360b408890378fdbe202b9e030fb304f7ad4070362f7ab73",
+      "restored_sha256": "4eb75eecb2f2ab02dbfe2ac239a7392492688a47112f2006796e3e2a883d2f8c",
+      "matches_original": true
+    },
+    {
+      "path": "README_RU.md",
+      "changed": true,
+      "original_sha256": "051565c28a96d8b626e405c4c68cfd122d1cd8c60237c0b755447390c4e55cda",
+      "restored_sha256": "45efec49d36da2bd0eb978064ece256f4956e0e157e4009aabb8caa67ee6e1e7",
+      "matches_original": true
+    },
+    {
+      "path": "FusionIPhone16Case/sketch_coordinates.py",
+      "changed": true,
+      "original_sha256": "050c797d70cbd972a738bc3bc79cdf2437905f9ad56763e66a5a88e83bd3923b",
+      "restored_sha256": "680e6031c841141a5296ae7d6e5aa2a45afa72d5b693350169090170df7ba229",
+      "matches_original": true
+    },
+    {
+      "path": "tests/test_sketch_constraints.py",
+      "changed": true,
+      "original_sha256": "db55e25f8e15ce7798dd5f4c384e3403265b3f88572cfe02f4d7a25ab2075332",
+      "restored_sha256": "7518442266067b60d32be195be77580fc400cc555077f38d46257691c5b948b3",
+      "matches_original": true
+    },
+    {
+      "path": "tests/verify_geometry.py",
+      "changed": false,
+      "original_sha256": "c4066cbc2f7c5aa88c12b6f7206a30e23fc0028200dc4418e5b739f3585ecf94",
+      "restored_sha256": "c4066cbc2f7c5aa88c12b6f7206a30e23fc0028200dc4418e5b739f3585ecf94",
+      "matches_original": true
+    },
+    {
+      "path": "FusionIPhone16Case/drawing_data.json",
+      "changed": false,
+      "original_sha256": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1",
+      "restored_sha256": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1",
+      "matches_original": true
+    },
+    {
+      "path": "tests/test_parameter_sweep.py",
+      "changed": true,
+      "original_sha256": "005690fc13000d25396240b69c8ca95302c13279dfc99f02c473d8cb54cce5fa",
+      "restored_sha256": "f67dbe4f50a33e77f04eeb43488797f18493812ee4df9359ba94aee5c842de90",
+      "matches_original": true
+    },
+    {
+      "path": "tests/test_recompute_pipeline.py",
+      "changed": true,
+      "original_sha256": "cc3a3195f66d16ac81e2082ab6c957c4de1c3bda435c2cc3c4b178e89dbefb9a",
+      "restored_sha256": "30cb589e6376cc812ccb0d5aca3c93e8c9f6a8da0bd6122982393a9631d6b7ea",
+      "matches_original": true
+    },
+    {
+      "path": "FusionIPhone16Case/FusionIPhone16Case.manifest",
+      "changed": true,
+      "original_sha256": "3ef9527e910acd1545ad6e959735cdf94aa5c567e83dbc9249ed189b96dbd8b5",
+      "restored_sha256": "a186ab106e367bc3f473d79d4643530c4b79ea78613db5492227af501d398519",
+      "matches_original": true
+    },
+    {
+      "path": "analysis/OPEN_CUTOUTS_RU.md",
+      "changed": true,
+      "original_sha256": "a98e8dad56722a4c877d6d010ce2588f3fe87bc61ca01ea134b3c8324b600cd0",
+      "restored_sha256": "9e29faf3c931a4737bb86d8409cadbb588438e7b2f6a54a16fb2fd6172bc7324",
+      "matches_original": true
+    }
+  ],
+  "moved_later_tests": [
+    {
+      "from_path": "tests/test_outline_topology.py",
+      "to_path": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-OPEN_CUTOUTS-restore-20261109-165012-710872/later_tests/test_outline_topology.py",
+      "sha256": "b07e68d0d8094ef2de38d7e3ae583a92c60dafd99966d8d9307b60206253b322"
+    },
+    {
+      "from_path": "tests/test_control_constraint_ownership.py",
+      "to_path": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-OPEN_CUTOUTS-restore-20261109-165012-710872/later_tests/test_control_constraint_ownership.py",
+      "sha256": "53c56da01b4ccc93f571e067d53a56eac3101b971d7401d91c00f1bcac6ec0f3"
+    },
+    {
+      "from_path": "tests/test_spline_experiment.py",
+      "to_path": "/Users/igorbondarenko/Desktop/fuison-iphone-case/backups/before-OPEN_CUTOUTS-restore-20261109-165012-710872/later_tests/test_spline_experiment.py",
+      "sha256": "3e7f3f6a98420962be2c3c6a1b81e01d2aabb4faf6fcb3db5b19153dc9b382e6"
+    }
+  ],
+  "tests": {
+    "tests_run": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 23.757,
+    "native_fusion_execution": false
+  },
+  "python39_syntax_files": [
+    "FusionIPhone16Case/specs.py",
+    "FusionIPhone16Case/sketch_coordinates.py",
+    "FusionIPhone16Case/FusionIPhone16Case.py",
+    "tests/test_parameter_sweep.py",
+    "tests/verify_geometry.py",
+    "tests/test_recompute_pipeline.py",
+    "tests/test_sketch_constraints.py",
+    "tests/test_open_cutouts.py",
+    "tools/analyze_pdf.py",
+    "tools/create_preview.py"
+  ],
+  "sweep_trials": [
+    [
+      "wallThickness",
+      "1.80 mm"
+    ],
+    [
+      "fitClearance",
+      "0.40 mm"
+    ],
+    [
+      "phoneWidth",
+      "72.00 mm"
+    ],
+    [
+      "phoneHeight",
+      "148.00 mm"
+    ],
+    [
+      "phoneThickness",
+      "8.00 mm"
+    ],
+    [
+      "backThickness",
+      "1.60 mm"
+    ],
+    [
+      "buttonClearance",
+      "0.40 mm"
+    ],
+    [
+      "cameraClearance",
+      "0.60 mm"
+    ],
+    [
+      "cornerRadius",
+      "17.50 mm"
+    ],
+    [
+      "retentionInset",
+      "0.80 mm"
+    ],
+    [
+      "cutoutRadius",
+      "1.20 mm"
+    ],
+    [
+      "cutoutOverrun",
+      "1.20 mm"
+    ]
+  ],
+  "flags": {
+    "EXPORT_ON_SUCCESS": true,
+    "RUN_PARAMETER_SWEEP": true,
+    "COORDINATE_TOLERANCE_CM": 1e-06,
+    "BBOX_TOLERANCE_MM": 0.03
+  },
+  "export_api_methods": [
+    "createC3MFExportOptions",
+    "createFusionArchiveExportOptions",
+    "createSTEPExportOptions",
+    "createSTLExportOptions"
+  ],
+  "cutout_layout_analytic": {
+    "notches": [
+      {
+        "name": "Action",
+        "wall": "right",
+        "center": "actionY",
+        "half_width": "(3.45 mm)+buttonClearance",
+        "floor": "buttonCenterZ-buttonHalfZ-buttonClearance",
+        "low_mm": 30.33,
+        "high_mm": 37.83,
+        "floor_mm": 2.2699999999999987,
+        "radius_mm": 1.0,
+        "floor_ligament_mm": 2.6699999999999986
+      },
+      {
+        "name": "Volume up",
+        "wall": "right",
+        "center": "volumeUpY",
+        "half_width": "(5.60 mm)+buttonClearance",
+        "floor": "buttonCenterZ-buttonHalfZ-buttonClearance",
+        "low_mm": 42.33,
+        "high_mm": 54.129999999999995,
+        "floor_mm": 2.2699999999999987,
+        "radius_mm": 1.0,
+        "floor_ligament_mm": 2.6699999999999986
+      },
+      {
+        "name": "Volume down",
+        "wall": "right",
+        "center": "volumeDownY",
+        "half_width": "(5.60 mm)+buttonClearance",
+        "floor": "buttonCenterZ-buttonHalfZ-buttonClearance",
+        "low_mm": 56.53,
+        "high_mm": 68.33000000000001,
+        "floor_mm": 2.2699999999999987,
+        "radius_mm": 1.0,
+        "floor_ligament_mm": 2.6699999999999986
+      },
+      {
+        "name": "Side button",
+        "wall": "left",
+        "center": "sideButtonY",
+        "half_width": "(8.85 mm)+buttonClearance",
+        "floor": "buttonCenterZ-buttonHalfZ-buttonClearance",
+        "low_mm": 46.18000000000001,
+        "high_mm": 64.48,
+        "floor_mm": 2.2699999999999987,
+        "radius_mm": 1.0,
+        "floor_ligament_mm": 2.6699999999999986
+      },
+      {
+        "name": "USB-C",
+        "wall": "bottom",
+        "center": "usbCenterX",
+        "half_width": "usbNotchHalfWidth",
+        "floor": "usbNotchFloor",
+        "low_mm": 28.294999999999995,
+        "high_mm": 43.34499999999999,
+        "floor_mm": 0.29999999999999893,
+        "radius_mm": 1.0,
+        "floor_ligament_mm": 0.699999999999999
+      }
+    ],
+    "gaps": [
+      {
+        "wall": "left",
+        "between": [
+          "Side button",
+          "Camera Control"
+        ],
+        "low_mm": 64.48,
+        "high_mm": 82.16962643122255,
+        "width_mm": 17.68962643122255
+      },
+      {
+        "wall": "right",
+        "between": [
+          "Action",
+          "Volume up"
+        ],
+        "low_mm": 37.83,
+        "high_mm": 42.33,
+        "width_mm": 4.5
+      },
+      {
+        "wall": "right",
+        "between": [
+          "Volume up",
+          "Volume down"
+        ],
+        "low_mm": 54.129999999999995,
+        "high_mm": 56.53,
+        "width_mm": 2.4000000000000057
+      },
+      {
+        "wall": "bottom",
+        "between": [
+          "5-port group",
+          "USB-C"
+        ],
+        "low_mm": 25.235,
+        "high_mm": 28.294999999999995,
+        "width_mm": 3.059999999999995
+      },
+      {
+        "wall": "bottom",
+        "between": [
+          "USB-C",
+          "3-port group"
+        ],
+        "low_mm": 43.34499999999999,
+        "high_mm": 46.39499999999999,
+        "width_mm": 3.049999999999997
+      }
+    ],
+    "minimum_web_mm": 0.6,
+    "radius_mm": 1.0
+  },
+  "validation_box_count_analytic": 23,
+  "factory_math": {
+    "status": "offline_geometry_checks_passed",
+    "native_fusion_run": "NOT EXECUTED — no embedded Fusion execution channel in this session",
+    "physical_fit": "NOT TESTED",
+    "sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+    "deviation_spline_to_pdf_mm": 0.013669153644106837,
+    "deviation_pdf_to_spline_mm": 0.013669134599677293,
+    "expected_dimensions_mm": {
+      "width": 75.22999999999999,
+      "height": 151.23999999999998,
+      "depth": 10.51,
+      "rear_standoff": 1.9,
+      "cavity_width": 72.22999999999999,
+      "cavity_height": 148.23999999999998,
+      "rim_opening_width": 70.83,
+      "rim_opening_height": 146.83999999999997,
+      "flash_opening_radius": 6.215121937025479,
+      "control_flare": 1.2603735687774777
+    },
+    "plateau_check": {
+      "source_page": 2,
+      "source_detail": "D",
+      "sampled_boundary_points": 690,
+      "maximum_distance_to_camera_center_segment_mm": 12.541894443845683,
+      "chosen_envelope_radius_mm": 12.55,
+      "mechanical_clearance_mm": 0.5,
+      "minimum_trace_margin_mm": 0.5081055561543177,
+      "note": "A conservative mechanically verified envelope, not the exact plateau shape."
+    },
+    "flash_minimum_radial_margin_mm": 0.4999999999999991,
+    "flash_to_uniform_dielectric_region_x_margin_mm": 2.23487806297452,
+    "independent_parameter_sweep": [
+      {
+        "parameter": "wallThickness",
+        "value": 1.8,
+        "expected": {
+          "width": 75.83,
+          "height": 151.83999999999997,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.4704358302403908
+        }
+      },
+      {
+        "parameter": "fitClearance",
+        "value": 0.4,
+        "expected": {
+          "width": 75.42999999999999,
+          "height": 151.44,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.42999999999999,
+          "cavity_height": 148.44,
+          "rim_opening_width": 71.03,
+          "rim_opening_height": 147.04,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.3303943225984487
+        }
+      },
+      {
+        "parameter": "phoneWidth",
+        "value": 72,
+        "expected": {
+          "width": 75.6,
+          "height": 151.23999999999998,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.6,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 71.2,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "phoneHeight",
+        "value": 148,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.6,
+          "depth": 10.51,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.6,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 147.2,
+          "flash_opening_radius": 6.215121937025479,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "phoneThickness",
+        "value": 8,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.23999999999998,
+          "depth": 10.7,
+          "rear_standoff": 1.9,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.977371969801089,
+          "control_flare": 1.2603735687774777
+        }
+      },
+      {
+        "parameter": "backThickness",
+        "value": 1.6,
+        "expected": {
+          "width": 75.22999999999999,
+          "height": 151.23999999999998,
+          "depth": 10.61,
+          "rear_standoff": 2.0,
+          "cavity_width": 72.22999999999999,
+          "cavity_height": 148.23999999999998,
+          "rim_opening_width": 70.83,
+          "rim_opening_height": 146.83999999999997,
+          "flash_opening_radius": 6.535007837004672,
+          "control_flare": 1.2603735687774777
+        }
+      }
+    ],
+    "limits": [
+      "Sampled PDF distance; not a certified Hausdorff tolerance",
+      "No native BRep, mesh manifold, global thickness or physical fit verification yet"
+    ]
+  },
+  "protected_files_unchanged": true,
+  "unexpected_preexisting_file_changes": [],
+  "experimental_project_files_preserved": 6,
+  "export_and_diagnostic_files_preserved": 27,
+  "native_fusion_run_after_restoration": "NOT_EXECUTED",
+  "known_historical_native_limit": "exports/20261109-133737-454402: 1.1.0 failed sweep step 3 phoneWidth; preserved by exact restoration"
+}

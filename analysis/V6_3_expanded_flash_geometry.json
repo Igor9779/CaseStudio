@@ -1,0 +1,1098 @@
+{
+  "status": "no_compatible_local_expansion",
+  "target_document": "iPhone_16_Leather_MagSafe_V6_3",
+  "components_for_feasible_design": [
+    "TPU_Case",
+    "Camera_Frame"
+  ],
+  "native_fusion_executed": false,
+  "source_sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+  "sources": {
+    "drawing": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-16.pdf",
+    "drawing_scope": "iPhone 16: printed sheets 3 (N–N/M–M) and 4 (Keepout 2, note 5)",
+    "guidelines": "https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+    "guidelines_revision": "2026-10-30",
+    "guidelines_sections": [
+      "4.9.1",
+      "4.9.2",
+      "4.9.3",
+      "5.1.1",
+      "5.7.1",
+      "5.10.6"
+    ],
+    "keepout_rule": "No conductive material. Nonconductive material must be uniform in thickness."
+  },
+  "keepout_section_validation": {
+    "drawn_slope_dx_dz": 1.732066646747891,
+    "shown_depth_mm": 5.977548280489821,
+    "half_angle_from_vertical_deg": 60.0
+  },
+  "assumptions": {
+    "depth": "positive outward from the rear glass",
+    "expansion": "advance of the free throat along +X at the flash axis relative to V6.1",
+    "optical_model": "V5.1 round envelope of the two Apple flash meridians, with the original allowance",
+    "optical_allowance_mm": 0.05,
+    "tpu_outer_depth_mm": 1.4,
+    "leather_thickness_mm": 0.5,
+    "leather_outer_depth_mm": 1.95,
+    "leather_adhesive_mm": 0.05,
+    "lens_glass_depth_mm": 3.48,
+    "prototype_equal_crest_depth_mm": 3.68,
+    "apple_flat_surface_glass_clearance_mm": 0.85,
+    "equal_crest_depth_for_apple_flat_surface_glass_clearance_mm": 4.33,
+    "flash_limit_from_drawing_mm": 3.9,
+    "wall_targets_mm": [
+      0.6,
+      0.7,
+      0.8
+    ],
+    "reference_free_right_x_mm": 36.44076568855824,
+    "reference_tpu_cut_right_x_mm": 37.090765688558236,
+    "reference_flange_right_x_mm": 37.29076568855824,
+    "sampled_bevel_mm": 0.2
+  },
+  "optimistic_optical_bounds": [
+    {
+      "depth_mm": 1.4,
+      "documented_horizontal_ray_x_mm": 34.42591877224379,
+      "round_clear_radius_mm": 5.023841452769109,
+      "round_clear_right_x_mm": 35.03384145276911,
+      "rightward_expansion_for_documented_ray_mm": 0.0,
+      "rightward_expansion_for_round_envelope_mm": 0.0,
+      "throat_expansion_with_020_crest_bevel_mm": 0.0,
+      "outer_right_x_with_horizontal_wall_mm": {
+        "0.60": 35.63384145276911,
+        "0.70": 35.73384145276911,
+        "0.80": 35.83384145276911
+      }
+    },
+    {
+      "depth_mm": 1.95,
+      "documented_horizontal_ray_x_mm": 35.79766455864825,
+      "round_clear_radius_mm": 5.839249985451117,
+      "round_clear_right_x_mm": 35.84924998545112,
+      "rightward_expansion_for_documented_ray_mm": 0.0,
+      "rightward_expansion_for_round_envelope_mm": 0.0,
+      "throat_expansion_with_020_crest_bevel_mm": 0.0,
+      "outer_right_x_with_horizontal_wall_mm": {
+        "0.60": 36.44924998545112,
+        "0.70": 36.54924998545112,
+        "0.80": 36.649249985451114
+      }
+    },
+    {
+      "depth_mm": 2.15,
+      "documented_horizontal_ray_x_mm": 36.78069596486249,
+      "round_clear_radius_mm": 6.822281391665355,
+      "round_clear_right_x_mm": 36.832281391665354,
+      "rightward_expansion_for_documented_ray_mm": 0.33993027630424866,
+      "rightward_expansion_for_round_envelope_mm": 0.39151570310711925,
+      "throat_expansion_with_020_crest_bevel_mm": 0.19151570310711924,
+      "outer_right_x_with_horizontal_wall_mm": {
+        "0.60": 37.432281391665356,
+        "0.70": 37.53228139166536,
+        "0.80": 37.63228139166535
+      }
+    },
+    {
+      "depth_mm": 2.25,
+      "documented_horizontal_ray_x_mm": 37.2722116679696,
+      "round_clear_radius_mm": 7.313797094772473,
+      "round_clear_right_x_mm": 37.32379709477247,
+      "rightward_expansion_for_documented_ray_mm": 0.8314459794113667,
+      "rightward_expansion_for_round_envelope_mm": 0.8830314062142373,
+      "throat_expansion_with_020_crest_bevel_mm": 0.6830314062142373,
+      "outer_right_x_with_horizontal_wall_mm": {
+        "0.60": 37.923797094772475,
+        "0.70": 38.023797094772476,
+        "0.80": 38.12379709477247
+      }
+    },
+    {
+      "depth_mm": 3.68,
+      "documented_horizontal_ray_x_mm": 44.30088622240143,
+      "round_clear_radius_mm": 14.342471649204306,
+      "round_clear_right_x_mm": 44.352471649204304,
+      "rightward_expansion_for_documented_ray_mm": 7.860120533843197,
+      "rightward_expansion_for_round_envelope_mm": 7.911705960646071,
+      "throat_expansion_with_020_crest_bevel_mm": 7.7117059606460705,
+      "outer_right_x_with_horizontal_wall_mm": {
+        "0.60": 44.952471649204305,
+        "0.70": 45.05247164920431,
+        "0.80": 45.1524716492043
+      }
+    }
+  ],
+  "no_wall_keepout_witness_at_nominal_skin": {
+    "keepout_on_glass_left_mm": 38.46,
+    "keepout_on_glass_right_mm": 64.32,
+    "keepout_central_y_mm": 19.92,
+    "at_leather": {
+      "depth_mm": 1.95,
+      "y_mm": 19.92,
+      "rf_left_x_mm": 35.082500925240694,
+      "optical_right_x_mm": 35.258165431137904,
+      "optical_to_rf_gap_mm": -0.17566450589720972
+    },
+    "at_leather_gap_without_round_model_allowance_mm": -0.11997588203016818,
+    "maximum_depth_before_overlap_in_central_section_mm": 1.8980930171579533,
+    "slanted_witness_angle_from_vertical_deg": 59.9,
+    "slanted_rays_origins_on_glass_x_mm": [
+      38.5,
+      51.39
+    ],
+    "first_required_air_depth_on_test_ray_mm": 1.9138401430877945,
+    "missing_leather_axial_on_test_ray_mm": 0.03615985691220547,
+    "vertical_witness": {
+      "common_interval_depth_mm": [
+        1.9319200715438973,
+        1.95
+      ],
+      "test_x_mm": 35.17107090809908,
+      "control_x_mm": 51.39
+    }
+  },
+  "horizontal_ray_at_nominal_crest": {
+    "flash_y_mm": 22.48,
+    "glass_projection_left_x_mm": 38.563386821261204,
+    "round_clear_envelope_first_reaches_glass_projection_depth_mm": 2.5021973801961255,
+    "documented_ray_overrun_into_glass_projection_mm": 5.7374994011402265
+  },
+  "one_sided_sweep": [
+    {
+      "expansion_at_flash_axis_mm": 0.5,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          36.94076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 34.269677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217780724807,
+      "crest_clearance_at_right_flash_axis_mm": -7.211705960646068,
+      "crest_clearance_all_azimuths_mm": -7.712215244635476,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 37.110204571859754,
+          "tpu_cut_overrun_into_rf_section_mm": 1.0750757024561821,
+          "tpu_cut_overrun_into_glass_projection_mm": -1.3497954281402471,
+          "flange_right_x_at_flash_axis_mm": 37.79076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 37.217133321262075,
+          "tpu_cut_overrun_into_rf_section_mm": 1.1820044518585036,
+          "tpu_cut_overrun_into_glass_projection_mm": -1.2428666787379257,
+          "flange_right_x_at_flash_axis_mm": 37.89076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 37.324062086588235,
+          "tpu_cut_overrun_into_rf_section_mm": 1.2889332171846632,
+          "tpu_cut_overrun_into_glass_projection_mm": -1.135937913411766,
+          "flange_right_x_at_flash_axis_mm": 37.99076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 1.0,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          37.44076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 34.769677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.591021771946048,
+      "crest_clearance_at_right_flash_axis_mm": -6.711705960646068,
+      "crest_clearance_all_azimuths_mm": -7.712215248595091,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 37.60878790503348,
+          "tpu_cut_overrun_into_rf_section_mm": 1.573659035629909,
+          "tpu_cut_overrun_into_glass_projection_mm": -0.8512120949665203,
+          "flange_right_x_at_flash_axis_mm": 38.29076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 37.71582799013595,
+          "tpu_cut_overrun_into_rf_section_mm": 1.6806991207323776,
+          "tpu_cut_overrun_into_glass_projection_mm": -0.7441720098640516,
+          "flange_right_x_at_flash_axis_mm": 38.39076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 37.82286810787719,
+          "tpu_cut_overrun_into_rf_section_mm": 1.7877392384736197,
+          "tpu_cut_overrun_into_glass_projection_mm": -0.6371318921228095,
+          "flange_right_x_at_flash_axis_mm": 38.49076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 1.5,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          37.94076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 35.269677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217658198684,
+      "crest_clearance_at_right_flash_axis_mm": -6.211705960646068,
+      "crest_clearance_all_azimuths_mm": -7.71221525255569,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 38.107376369692595,
+          "tpu_cut_overrun_into_rf_section_mm": 2.0722475002890235,
+          "tpu_cut_overrun_into_glass_projection_mm": -0.35262363030740573,
+          "flange_right_x_at_flash_axis_mm": 38.79076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 38.21452858373676,
+          "tpu_cut_overrun_into_rf_section_mm": 2.1793997143331865,
+          "tpu_cut_overrun_into_glass_projection_mm": -0.24547141626324276,
+          "flange_right_x_at_flash_axis_mm": 38.89076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 38.32168084788894,
+          "tpu_cut_overrun_into_rf_section_mm": 2.2865519784853703,
+          "tpu_cut_overrun_into_glass_projection_mm": -0.13831915211105894,
+          "flange_right_x_at_flash_axis_mm": 38.99076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 2.0,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          38.44076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 35.769677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217596939393,
+      "crest_clearance_at_right_flash_axis_mm": -5.711705960646068,
+      "crest_clearance_all_azimuths_mm": -7.712215256517273,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 38.60596995133516,
+          "tpu_cut_overrun_into_rf_section_mm": 2.57084108193159,
+          "tpu_cut_overrun_into_glass_projection_mm": 0.14596995133516089,
+          "flange_right_x_at_flash_axis_mm": 39.29076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 38.71323508520344,
+          "tpu_cut_overrun_into_rf_section_mm": 2.678106215799872,
+          "tpu_cut_overrun_into_glass_projection_mm": 0.2532350852034426,
+          "flange_right_x_at_flash_axis_mm": 39.39076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 38.820500287366464,
+          "tpu_cut_overrun_into_rf_section_mm": 2.7853714179628923,
+          "tpu_cut_overrun_into_glass_projection_mm": 0.3605002873664631,
+          "flange_right_x_at_flash_axis_mm": 39.49076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 2.5,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          38.94076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 36.269677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217535682625,
+      "crest_clearance_at_right_flash_axis_mm": -5.211705960646068,
+      "crest_clearance_all_azimuths_mm": -7.71221526047984,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 39.10456863538159,
+          "tpu_cut_overrun_into_rf_section_mm": 3.069439765978018,
+          "tpu_cut_overrun_into_glass_projection_mm": 0.6445686353815887,
+          "flange_right_x_at_flash_axis_mm": 39.79076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 39.21194747758262,
+          "tpu_cut_overrun_into_rf_section_mm": 3.1768186081790475,
+          "tpu_cut_overrun_into_glass_projection_mm": 0.7519474775826183,
+          "flange_right_x_at_flash_axis_mm": 39.89076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 39.319326406945834,
+          "tpu_cut_overrun_into_rf_section_mm": 3.284197537542262,
+          "tpu_cut_overrun_into_glass_projection_mm": 0.8593264069458328,
+          "flange_right_x_at_flash_axis_mm": 39.99076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 3.0,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          39.44076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 36.769677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217474428361,
+      "crest_clearance_at_right_flash_axis_mm": -4.711705960646068,
+      "crest_clearance_all_azimuths_mm": -7.712215264443389,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 39.60317240717642,
+          "tpu_cut_overrun_into_rf_section_mm": 3.5680435377728514,
+          "tpu_cut_overrun_into_glass_projection_mm": 1.1431724071764222,
+          "flange_right_x_at_flash_axis_mm": 40.29076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 39.71066574383089,
+          "tpu_cut_overrun_into_rf_section_mm": 3.6755368744273156,
+          "tpu_cut_overrun_into_glass_projection_mm": 1.2506657438308864,
+          "flange_right_x_at_flash_axis_mm": 40.39076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 39.818159187159075,
+          "tpu_cut_overrun_into_rf_section_mm": 3.783030317755504,
+          "tpu_cut_overrun_into_glass_projection_mm": 1.3581591871590746,
+          "flange_right_x_at_flash_axis_mm": 40.49076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 3.5,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          39.94076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 37.269677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217413176628,
+      "crest_clearance_at_right_flash_axis_mm": -4.211705960646068,
+      "crest_clearance_all_azimuths_mm": -7.71221526840792,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 40.10178125199008,
+          "tpu_cut_overrun_into_rf_section_mm": 4.066652382586511,
+          "tpu_cut_overrun_into_glass_projection_mm": 1.641781251990082,
+          "flange_right_x_at_flash_axis_mm": 40.79076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 40.20938986681712,
+          "tpu_cut_overrun_into_rf_section_mm": 4.174260997413548,
+          "tpu_cut_overrun_into_glass_projection_mm": 1.7493898668171184,
+          "flange_right_x_at_flash_axis_mm": 40.89076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 40.31699860843694,
+          "tpu_cut_overrun_into_rf_section_mm": 4.281869739033368,
+          "tpu_cut_overrun_into_glass_projection_mm": 1.856998608436939,
+          "flange_right_x_at_flash_axis_mm": 40.99076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 4.0,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          40.44076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 37.769677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.59102173519274,
+      "crest_clearance_at_right_flash_axis_mm": -3.711705960646068,
+      "crest_clearance_all_azimuths_mm": -7.712215272373433,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 40.60039515502076,
+          "tpu_cut_overrun_into_rf_section_mm": 4.5652662856171915,
+          "tpu_cut_overrun_into_glass_projection_mm": 2.1403951550207623,
+          "flange_right_x_at_flash_axis_mm": 41.29076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 40.70811982932468,
+          "tpu_cut_overrun_into_rf_section_mm": 4.672990959921108,
+          "tpu_cut_overrun_into_glass_projection_mm": 2.248119829324679,
+          "flange_right_x_at_flash_axis_mm": 41.39076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 40.81584465111167,
+          "tpu_cut_overrun_into_rf_section_mm": 4.780715781708096,
+          "tpu_cut_overrun_into_glass_projection_mm": 2.355844651111667,
+          "flange_right_x_at_flash_axis_mm": 41.49076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 4.5,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          40.94076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 38.269677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217290680686,
+      "crest_clearance_at_right_flash_axis_mm": -3.211705960646068,
+      "crest_clearance_all_azimuths_mm": -7.712215276339925,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 41.09901410139609,
+          "tpu_cut_overrun_into_rf_section_mm": 5.063885231992515,
+          "tpu_cut_overrun_into_glass_projection_mm": 2.6390141013960857,
+          "flange_right_x_at_flash_axis_mm": 41.79076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 41.20685561405371,
+          "tpu_cut_overrun_into_rf_section_mm": 5.171726744650137,
+          "tpu_cut_overrun_into_glass_projection_mm": 2.7468556140537075,
+          "flange_right_x_at_flash_axis_mm": 41.89076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 41.3146972954197,
+          "tpu_cut_overrun_into_rf_section_mm": 5.279568426016127,
+          "tpu_cut_overrun_into_glass_projection_mm": 2.8546972954196974,
+          "flange_right_x_at_flash_axis_mm": 41.99076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 5.0,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          41.44076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 38.769677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217229436503,
+      "crest_clearance_at_right_flash_axis_mm": -2.711705960646068,
+      "crest_clearance_all_azimuths_mm": -7.712215280307396,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 41.59763807617498,
+          "tpu_cut_overrun_into_rf_section_mm": 5.562509206771409,
+          "tpu_cut_overrun_into_glass_projection_mm": 3.13763807617498,
+          "flange_right_x_at_flash_axis_mm": 42.29076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 41.705597203623356,
+          "tpu_cut_overrun_into_rf_section_mm": 5.670468334219784,
+          "tpu_cut_overrun_into_glass_projection_mm": 3.2455972036233547,
+          "flange_right_x_at_flash_axis_mm": 42.39076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 41.81355652150445,
+          "tpu_cut_overrun_into_rf_section_mm": 5.778427652100881,
+          "tpu_cut_overrun_into_glass_projection_mm": 3.3535565215044514,
+          "flange_right_x_at_flash_axis_mm": 42.49076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 5.5,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          41.94076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 39.269677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217168194816,
+      "crest_clearance_at_right_flash_axis_mm": -2.211705960646068,
+      "crest_clearance_all_azimuths_mm": -7.712215284275845,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 42.09626706434941,
+          "tpu_cut_overrun_into_rf_section_mm": 6.0611381949458405,
+          "tpu_cut_overrun_into_glass_projection_mm": 3.6362670643494113,
+          "flange_right_x_at_flash_axis_mm": 42.79076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 42.20434458057396,
+          "tpu_cut_overrun_into_rf_section_mm": 6.169215711170388,
+          "tpu_cut_overrun_into_glass_projection_mm": 3.7443445805739586,
+          "flange_right_x_at_flash_axis_mm": 42.89076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 42.31242230941897,
+          "tpu_cut_overrun_into_rf_section_mm": 6.277293440015399,
+          "tpu_cut_overrun_into_glass_projection_mm": 3.8524223094189693,
+          "flange_right_x_at_flash_axis_mm": 42.99076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 6.0,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          42.44076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 39.769677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217106955651,
+      "crest_clearance_at_right_flash_axis_mm": -1.7117059606460678,
+      "crest_clearance_all_azimuths_mm": -7.712215288245272,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 42.59490105084614,
+          "tpu_cut_overrun_into_rf_section_mm": 6.559772181442568,
+          "tpu_cut_overrun_into_glass_projection_mm": 4.134901050846139,
+          "flange_right_x_at_flash_axis_mm": 43.29076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 42.70309772736931,
+          "tpu_cut_overrun_into_rf_section_mm": 6.6679688579657395,
+          "tpu_cut_overrun_into_glass_projection_mm": 4.24309772736931,
+          "flange_right_x_at_flash_axis_mm": 43.39076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 42.81129463912859,
+          "tpu_cut_overrun_into_rf_section_mm": 6.776165769725019,
+          "tpu_cut_overrun_into_glass_projection_mm": 4.351294639128589,
+          "flange_right_x_at_flash_axis_mm": 43.49076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 6.5,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          42.94076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 40.269677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910217045719008,
+      "crest_clearance_at_right_flash_axis_mm": -1.2117059606460678,
+      "crest_clearance_all_azimuths_mm": -7.712215292215674,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 43.09354002052848,
+          "tpu_cut_overrun_into_rf_section_mm": 7.058411151124908,
+          "tpu_cut_overrun_into_glass_projection_mm": 4.6335400205284785,
+          "flange_right_x_at_flash_axis_mm": 43.79076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 43.20185662639878,
+          "tpu_cut_overrun_into_rf_section_mm": 7.166727756995208,
+          "tpu_cut_overrun_into_glass_projection_mm": 4.7418566263987785,
+          "flange_right_x_at_flash_axis_mm": 43.89076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 43.3101734905136,
+          "tpu_cut_overrun_into_rf_section_mm": 7.275044621110027,
+          "tpu_cut_overrun_into_glass_projection_mm": 4.850173490513598,
+          "flange_right_x_at_flash_axis_mm": 43.99076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 7.0,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          43.44076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 40.769677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.591021698448488,
+      "crest_clearance_at_right_flash_axis_mm": -0.7117059606460678,
+      "crest_clearance_all_azimuths_mm": -7.712215296187053,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 43.592183958198056,
+          "tpu_cut_overrun_into_rf_section_mm": 7.557055088794485,
+          "tpu_cut_overrun_into_glass_projection_mm": 5.1321839581980555,
+          "flange_right_x_at_flash_axis_mm": 44.29076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 43.7006212599795,
+          "tpu_cut_overrun_into_rf_section_mm": 7.665492390575928,
+          "tpu_cut_overrun_into_glass_projection_mm": 5.240621259979498,
+          "flange_right_x_at_flash_axis_mm": 44.39076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 43.80905884337185,
+          "tpu_cut_overrun_into_rf_section_mm": 7.773929973968279,
+          "tpu_cut_overrun_into_glass_projection_mm": 5.34905884337185,
+          "flange_right_x_at_flash_axis_mm": 44.49076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 7.5,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          43.94076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 41.269677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910216923253255,
+      "crest_clearance_at_right_flash_axis_mm": -0.21170596064606784,
+      "crest_clearance_all_azimuths_mm": -7.712215300159406,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 44.09083284859652,
+          "tpu_cut_overrun_into_rf_section_mm": 8.055703979192948,
+          "tpu_cut_overrun_into_glass_projection_mm": 5.630832848596519,
+          "flange_right_x_at_flash_axis_mm": 44.79076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 44.19939161035855,
+          "tpu_cut_overrun_into_rf_section_mm": 8.164262740954982,
+          "tpu_cut_overrun_into_glass_projection_mm": 5.7393916103585525,
+          "flange_right_x_at_flash_axis_mm": 44.89076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 44.30795067742132,
+          "tpu_cut_overrun_into_rf_section_mm": 8.272821808017746,
+          "tpu_cut_overrun_into_glass_projection_mm": 5.847950677421316,
+          "flange_right_x_at_flash_axis_mm": 44.99076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    },
+    {
+      "expansion_at_flash_axis_mm": 8.0,
+      "free_outline_simple_in_sample": true,
+      "beveled_outline_simple_in_sample": true,
+      "free_envelope": {
+        "x_mm": [
+          2.6710884880186114,
+          44.44076568855824
+        ],
+        "y_mm": [
+          2.6710884880186114,
+          42.28891151198139
+        ],
+        "width_mm": 41.769677200539626,
+        "length_mm": 39.61782302396278
+      },
+      "skin_clearance_all_azimuths_mm": 0.5910216862024145,
+      "crest_clearance_at_right_flash_axis_mm": 0.28829403935393216,
+      "crest_clearance_all_azimuths_mm": -7.712215304132734,
+      "radial_offsets": [
+        {
+          "throat_wall_mm": 0.6,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 44.589486676407276,
+          "tpu_cut_overrun_into_rf_section_mm": 8.554357807003704,
+          "tpu_cut_overrun_into_glass_projection_mm": 6.129486676407275,
+          "flange_right_x_at_flash_axis_mm": 45.29076568855824,
+          "upper_wall_horizontal_mm": 0.6500000000000001
+        },
+        {
+          "throat_wall_mm": 0.7,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 44.69816765971509,
+          "tpu_cut_overrun_into_rf_section_mm": 8.663038790311518,
+          "tpu_cut_overrun_into_glass_projection_mm": 6.238167659715089,
+          "flange_right_x_at_flash_axis_mm": 45.39076568855824,
+          "upper_wall_horizontal_mm": 0.75
+        },
+        {
+          "throat_wall_mm": 0.8,
+          "groove_step_mm": 0.25,
+          "capture_per_side_mm": 0.2,
+          "offset_rings_simple_in_sample": true,
+          "tpu_cut_right_x_at_keepout_y_mm": 44.806848972302724,
+          "tpu_cut_overrun_into_rf_section_mm": 8.771720102899152,
+          "tpu_cut_overrun_into_glass_projection_mm": 6.346848972302723,
+          "flange_right_x_at_flash_axis_mm": 45.49076568855824,
+          "upper_wall_horizontal_mm": 0.8500000000000001
+        }
+      ]
+    }
+  ],
+  "one_sided_trial_at_necessary_rightward_throat_shift": {
+    "expansion_at_flash_axis_mm": 7.7117059606460705,
+    "free_outline_simple_in_sample": true,
+    "beveled_outline_simple_in_sample": true,
+    "free_envelope": {
+      "x_mm": [
+        2.6710884880186114,
+        44.15247164920431
+      ],
+      "y_mm": [
+        2.6710884880186114,
+        42.28891151198139
+      ],
+      "width_mm": 41.4813831611857,
+      "length_mm": 39.61782302396278
+    },
+    "skin_clearance_all_azimuths_mm": 0.5910216897327816,
+    "crest_clearance_at_right_flash_axis_mm": 3.552713678800501e-15,
+    "crest_clearance_all_azimuths_mm": -7.712215301841642,
+    "radial_offsets": [
+      {
+        "throat_wall_mm": 0.6,
+        "groove_step_mm": 0.25,
+        "capture_per_side_mm": 0.2,
+        "offset_rings_simple_in_sample": true,
+        "tpu_cut_right_x_at_keepout_y_mm": 44.30196822208288,
+        "tpu_cut_overrun_into_rf_section_mm": 8.266839352679305,
+        "tpu_cut_overrun_into_glass_projection_mm": 5.841968222082876,
+        "flange_right_x_at_flash_axis_mm": 45.00247164920431,
+        "upper_wall_horizontal_mm": 0.6500000000000001
+      },
+      {
+        "throat_wall_mm": 0.7,
+        "groove_step_mm": 0.25,
+        "capture_per_side_mm": 0.2,
+        "offset_rings_simple_in_sample": true,
+        "tpu_cut_right_x_at_keepout_y_mm": 44.41057864108774,
+        "tpu_cut_overrun_into_rf_section_mm": 8.375449771684167,
+        "tpu_cut_overrun_into_glass_projection_mm": 5.950578641087738,
+        "flange_right_x_at_flash_axis_mm": 45.10247164920431,
+        "upper_wall_horizontal_mm": 0.75
+      },
+      {
+        "throat_wall_mm": 0.8,
+        "groove_step_mm": 0.25,
+        "capture_per_side_mm": 0.2,
+        "offset_rings_simple_in_sample": true,
+        "tpu_cut_right_x_at_keepout_y_mm": 44.519189375513,
+        "tpu_cut_overrun_into_rf_section_mm": 8.48406050610943,
+        "tpu_cut_overrun_into_glass_projection_mm": 6.059189375513,
+        "flange_right_x_at_flash_axis_mm": 45.20247164920431,
+        "upper_wall_horizontal_mm": 0.8500000000000001
+      }
+    ]
+  }
+}

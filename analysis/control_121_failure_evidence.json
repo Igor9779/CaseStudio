@@ -1,0 +1,65 @@
+{
+  "source_run": "exports/20261109-144312-521996",
+  "fusion_version": "2706.1.17",
+  "failed_operation": {
+    "time": "2026-11-09T14:43:12.655",
+    "event": "operation_failed",
+    "sketch": "01 Outer housing profile",
+    "operation": "native control Y driving dimension",
+    "label": "corner 1, Bezier 1, control 2",
+    "coordinate_expression": "0 mm",
+    "point_before": {
+      "isValid": true,
+      "isFixed": false,
+      "isReference": false,
+      "isFullyConstrained": false,
+      "position_mm": [
+        55.6225719476,
+        0.0,
+        0.0
+      ]
+    },
+    "error": "3 : VCS_SKETCH_OVER_CONSTRAINTS - Sketch geometry is over constrained",
+    "point_after": {
+      "isValid": true,
+      "isFixed": false,
+      "isReference": false,
+      "isFullyConstrained": false,
+      "position_mm": [
+        55.6225719476,
+        0.0,
+        0.0
+      ]
+    },
+    "geometric_constraint_types": [],
+    "dimension_expressions": [
+      "254.23 mm",
+      "200.00 mm",
+      "255.6225719476 mm"
+    ]
+  },
+  "successful_dimension_creations": [
+    {
+      "operation": "native control X driving dimension",
+      "label": "corner 1, Bezier 1, control 1"
+    },
+    {
+      "operation": "native control Y driving dimension",
+      "label": "corner 1, Bezier 1, control 1"
+    },
+    {
+      "operation": "native control X driving dimension",
+      "label": "corner 1, Bezier 1, control 2"
+    }
+  ],
+  "source_hashes": {
+    "FusionIPhone16Case.py": "ea6a84a7e6e9d76d487f834b0161240aad3fe501bc6e285a95f7ff7421f15ae4",
+    "specs.py": "0d1a1b9c4842aa57ee788ce223400132a7f9ffa34e606aadda8d0ba809d20c6c",
+    "sketch_coordinates.py": "050c797d70cbd972a738bc3bc79cdf2437905f9ad56763e66a5a88e83bd3923b",
+    "drawing_data.json": "cd3a8293b4494d47087875fb1d7313c48635b27cd467532fbc95e6b92f132af1"
+  },
+  "earlier_120_generic_dimension_creations": 176,
+  "proven": "Fourth dimension (second control Y), 3 existing dimensions, empty GLOBAL constraint list; no duplicated complete point is established",
+  "not_proven": "No point-local constraints/dimensions/controlFrameLines were recorded; the exact named automatic/internal relation cannot be identified",
+  "proposed_strategy": "Generic initial control polygons; all contour dimensions prepared before symbolic assignment; audit point and frame ownership; no constraint deletion"
+}

@@ -1,0 +1,218 @@
+{
+  "status": "blocked_nominal_finish",
+  "native_fusion_executed": false,
+  "source_sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+  "parameters_mm": {
+    "leatherThickness": 0.5,
+    "liningThickness": 0.25,
+    "outerAdhesiveThickness": 0.05,
+    "innerAdhesiveThickness": 0.05,
+    "frameAxialFitAllowance": 0.1,
+    "frameRadialWallThickness": 0.35,
+    "frameOuterFlangeThickness": 0.2,
+    "frameInnerFlangeThickness": 0.18,
+    "frameOuterRetentionOverlap": 0.25,
+    "frameInnerRetentionOverlap": 0.25,
+    "frameGrooveDepth": 0.25,
+    "frameRadialFitAllowance": 0.05,
+    "frameProtectionClearance": 0.5,
+    "frameEdgeRadius": 0.05,
+    "glassClearanceReserve": 0.1,
+    "magSafeAdhesiveThickness": 0.0
+  },
+  "required_components": [
+    "TPU_Case",
+    "Camera_Frame"
+  ],
+  "mandatory_geometry_blockers": [
+    "Leather contact face and outer flange intercept the flash envelope on N\u2013N",
+    "A continuous crest at the protection height intercepts the N\u2013N rays"
+  ],
+  "seat": {
+    "source_station_count": 316,
+    "cubic_span_count": 28,
+    "outer_inside": {
+      "radius_mm": 11.298911511981387,
+      "width_mm": 22.597823023962775,
+      "length_mm": 40.317823023962774
+    },
+    "outer_outside": {
+      "radius_mm": 10.531020988888168,
+      "width_mm": 21.062041977776335,
+      "length_mm": 38.78204197777633
+    },
+    "free_inside": {
+      "radius_mm": 10.948911511981388,
+      "width_mm": 21.897823023962776,
+      "length_mm": 39.61782302396277
+    },
+    "free_outside": {
+      "radius_mm": 10.181020988888168,
+      "width_mm": 20.362041977776336,
+      "length_mm": 38.082041977776335
+    },
+    "minimum_radial_wall_mm": 0.35,
+    "minimum_camera_clearance_mm": 0.09966428496815993,
+    "minimum_mic_clearance_mm": 2.761020988888168,
+    "outer_groove_depth_mm": 0.25,
+    "inner_groove_depth_mm": 0.25,
+    "outer_capture_mm": 0.2,
+    "inner_capture_at_contact_mm": 0.2
+  },
+  "finish": {
+    "tpu_mm": 0.9999999999999999,
+    "outer_stack_mm": 0.55,
+    "inner_stack_mm": 0.3,
+    "stack_all_layers_mm": 1.8499999999999999,
+    "leather_face_depth_mm": 1.95,
+    "case_to_glass_with_lining_mm": 0.10000000000000003,
+    "insert_projection_mm": 0.04999999999999993,
+    "magsafe_to_glass_with_lining_mm": 0.0500000000000001,
+    "magsafe_to_glass_with_relief_mm": 0.3500000000000001
+  },
+  "stack_A": {
+    "groove_width_mm": 1.95,
+    "retained_stack_mm": 1.8499999999999999,
+    "contact_depth_mm": 0.10000000000000003,
+    "glass_gap_before_axial_play_mm": -0.07999999999999996,
+    "glass_gap_worst_mm": -0.17999999999999997,
+    "reserve_surplus_mm": -0.27999999999999997
+  },
+  "stack_B": {
+    "groove_width_mm": 1.65,
+    "retained_stack_mm": 1.5499999999999998,
+    "contact_depth_mm": 0.4,
+    "glass_gap_before_axial_play_mm": 0.22000000000000003,
+    "glass_gap_worst_mm": 0.12000000000000002,
+    "reserve_surplus_mm": 0.020000000000000018
+  },
+  "inner_flange_B": {
+    "radius_mm": 11.858233857593143,
+    "width_mm": 23.716467715186287,
+    "length_mm": 41.43646771518628,
+    "min_free_opening": {
+      "radius_mm": 10.948911511981388,
+      "width_mm": 21.897823023962776,
+      "length_mm": 39.61782302396277
+    },
+    "max_free_opening": {
+      "radius_mm": 11.508233857593144,
+      "width_mm": 23.016467715186288,
+      "length_mm": 40.736467715186286
+    },
+    "required_lining_relief_nominal": {
+      "radius_mm": 11.958233857593143,
+      "width_mm": 23.916467715186286,
+      "length_mm": 41.636467715186285
+    },
+    "additional_capture_from_flare_mm": 0.30932234561175526,
+    "radial_deflection_for_insertion_from_skin_mm": 1.277212868704975,
+    "radial_deflection_for_insertion_from_phone_side_mm": 0.1999999999999993,
+    "remaining_space_to_sidewall_mm": 1.8279283194241618,
+    "to_magsafe_xy_mm": 8.570551073802717,
+    "mic_clearance_mm": 3.528911511981388
+  },
+  "outer_flange": {
+    "radius_mm": 10.781020988888168,
+    "width_mm": 21.562041977776335,
+    "length_mm": 39.28204197777633,
+    "contact_face_depth_mm": 1.95,
+    "required_nominal_thickness_mm": 0.2,
+    "flash_allowance_mm": 0.05,
+    "bare_tpu_edge_to_horizontal_rays_mm": 0.021314452463585987,
+    "bare_tpu_edge_to_reserved_cone_mm": -0.030270974339284606,
+    "flange_to_horizontal_rays_mm": -0.1786855475364133,
+    "flange_to_reserved_cone_mm": -0.2302709743392839,
+    "maximum_outer_stack_at_contact_mm": 0.3946802666265494,
+    "outer_stack_to_remove_at_contact_mm": 0.15531973337345062,
+    "maximum_outer_stack_constant_flange_mm": 0.09468026662654941,
+    "outer_stack_to_remove_constant_flange_mm": 0.45531973337345066,
+    "minimum_flash_side_conflicting_span_mm": 3.247272606664118,
+    "minimum_finished_flash_diameter_mm": 11.678499970902234,
+    "leather_opening_radial_relief_vs_tpu_mm": 0.8154085326820075
+  },
+  "crest": {
+    "target_depth_mm": 3.98,
+    "height_over_glass_mm": 3.98,
+    "height_over_tpu_mm": 2.58,
+    "height_over_lens_mm": 0.5,
+    "height_over_leather_mm": 2.0300000000000002,
+    "overall_axial_height_variant_B_mm": 3.86,
+    "camera_l_l_model_radii_mm": [
+      6.372527265675764,
+      4.402975776616437
+    ],
+    "proposed_constant_envelope_to_flash_mm": -10.208039747413826,
+    "minimal_closed_wall_to_documented_horizontal_rays_mm": -7.432220769237091,
+    "minimum_closed_crest_radius_mm": 8.45,
+    "partial_crest_test": {
+      "points_mm": [
+        [
+          13.62,
+          3.0139790111118323
+        ],
+        [
+          21.92,
+          7.017145979446742
+        ],
+        [
+          21.92,
+          37.942854020553256
+        ],
+        [
+          13.62,
+          41.946020988888165
+        ],
+        [
+          5.3199999999999985,
+          37.942854020553256
+        ],
+        [
+          5.3199999999999985,
+          7.017145979446742
+        ]
+      ],
+      "minimum_flash_clearance_at_points_mm": 1.6342836129576774,
+      "lens_projection_margin_inside_contact_polygon_mm": 0.3000000000000007,
+      "note": "Crest contact points only. Full connecting ramp, stiffness and finish need a new design."
+    }
+  },
+  "flash_stations": [
+    {
+      "depth_mm": 1.4,
+      "horizontal_radius_mm": 4.4159187722437885,
+      "vertical_radius_mm": 4.9738414527691095,
+      "round_envelope_radius_mm": 4.9738414527691095
+    },
+    {
+      "depth_mm": 1.95,
+      "horizontal_radius_mm": 5.787664558648246,
+      "vertical_radius_mm": 5.789249985451117,
+      "round_envelope_radius_mm": 5.789249985451117
+    },
+    {
+      "depth_mm": 3.9,
+      "horizontal_radius_mm": 15.372220769237092,
+      "vertical_radius_mm": 15.373806196039965,
+      "round_envelope_radius_mm": 15.373806196039965
+    },
+    {
+      "depth_mm": 3.98,
+      "horizontal_radius_mm": 15.76543333172279,
+      "vertical_radius_mm": 15.767018758525658,
+      "round_envelope_radius_mm": 15.767018758525658
+    }
+  ],
+  "fdm": {
+    "default_line_width_for_nozzle_040_mm": 0.45,
+    "default_line_width_for_nozzle_020_mm": 0.225,
+    "experimental_layer_height_mm": [
+      0.06,
+      0.09
+    ],
+    "wall_perimeters_at_default_width_040": 0.7777777777777777,
+    "wall_perimeters_at_default_width_020": 1.5555555555555554,
+    "min_tpu_ligament_mm": 0.6968994633785818,
+    "note": "Layer counting and line widths screen a future PETG coupon. Neither proves printability or insertion safety."
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "status": "blocked_at_uniform_protection_height",
+  "native_fusion_executed": false,
+  "source_sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+  "expected_components_if_unblocked": [
+    "TPU_Case",
+    "Camera_Frame"
+  ],
+  "v51_source_stations": 316,
+  "v51_source_cubics": 28,
+  "lower_throat_study": {
+    "free_outline": {
+      "x_mm": [
+        2.6710884880186114,
+        36.44076568855824
+      ],
+      "y_mm": [
+        2.6710884880186114,
+        42.28891151198139
+      ],
+      "width_mm": 33.769677200539626,
+      "length_mm": 39.61782302396278
+    },
+    "unified_tpu_outline": {
+      "x_mm": [
+        2.021088488018611,
+        37.090765688558236
+      ],
+      "y_mm": [
+        2.021088488018611,
+        42.93891151198139
+      ],
+      "width_mm": 35.06967720053962,
+      "length_mm": 40.917823023962775
+    },
+    "outer_flange_outline": {
+      "x_mm": [
+        1.8210884880186118,
+        37.29076568855824
+      ],
+      "y_mm": [
+        1.8210884880186118,
+        43.13891151198139
+      ],
+      "width_mm": 35.46967720053963,
+      "length_mm": 41.31782302396278
+    },
+    "flash_lobe_radius_mm_without_wall": 6.430765688558235,
+    "camera_cap_radius_mm_without_wall": 10.948911511981388,
+    "radial_wall_mm": 0.6,
+    "fit_per_side_mm": 0.05,
+    "capture_per_side_mm": 0.2,
+    "groove_depth_mm": 0.25,
+    "groove_width_mm": 1.65,
+    "inner_flange_axial_thickness_mm": 0.18,
+    "outer_flange_axial_thickness_mm": 0.2,
+    "inner_flange_camera_side_outer_r_mm": 12.108233857593143,
+    "concave_free_r_mm": 3.2,
+    "concave_tpu_r_mm": 2.5500000000000003,
+    "concave_flange_r_mm": 2.35,
+    "tpu_g1": {
+      "max_join_gap_mm": 3.552713678800501e-15,
+      "max_unit_tangent_difference": 2.4492935982947064e-16,
+      "max_curvature_jump_per_mm": 0.5333845270944343
+    },
+    "simple_sampled_offsets": true,
+    "planar_flange_to_magsafe_mm": 8.630823922960595,
+    "conservative_camera_side_flange_to_wall_mm": 1.5779283194241618,
+    "glass_gap_worst_mm": 0.12000000000000002,
+    "magsafe_glass_gap_before_insert_glue_mm": 0.0500000000000001
+  },
+  "g2_shoulders_study": {
+    "transition_spans": [
+      [
+        [
+          24.547159614447935,
+          12.930184040793073
+        ],
+        [
+          24.55471999293983,
+          13.049945640135514
+        ],
+        [
+          24.560639638480172,
+          13.169810816602725
+        ],
+        [
+          24.56128523627291,
+          13.289959721939223
+        ],
+        [
+          24.5711913584404,
+          13.40968235709483
+        ],
+        [
+          24.586675456454515,
+          13.528679175156027
+        ]
+      ],
+      [
+        [
+          28.21299997725863,
+          16.283532844043435
+        ],
+        [
+          28.33179108785602,
+          16.266542492574477
+        ],
+        [
+          28.4497857757283,
+          16.243983807796265
+        ],
+        [
+          28.56558693071987,
+          16.21182434347271
+        ],
+        [
+          28.68292004569354,
+          16.1865108138636
+        ],
+        [
+          28.800779484020318,
+          16.16394639946179
+        ]
+      ],
+      [
+        [
+          28.800779484020318,
+          28.79605360053821
+        ],
+        [
+          28.68292004569354,
+          28.773489186136402
+        ],
+        [
+          28.56558693071987,
+          28.74817565652729
+        ],
+        [
+          28.4497857757283,
+          28.716016192203735
+        ],
+        [
+          28.33179108785602,
+          28.693457507425524
+        ],
+        [
+          28.21299997725863,
+          28.676467155956566
+        ]
+      ],
+      [
+        [
+          24.586675456454515,
+          31.431320824843972
+        ],
+        [
+          24.5711913584404,
+          31.550317642905167
+        ],
+        [
+          24.56128523627291,
+          31.670040278060775
+        ],
+        [
+          24.560639638480172,
+          31.790189183397278
+        ],
+        [
+          24.55471999293983,
+          31.91005435986449
+        ],
+        [
+          24.547159614447935,
+          32.02981595920693
+        ]
+      ]
+    ],
+    "trim_each_end_mm": 0.3,
+    "pure_bridge_min_radius_mm": 3.2,
+    "smoothed_min_concave_radius_mm": 2.854259970450599,
+    "offset_before_local_cusp_mm": 2.854259970450599,
+    "residual_concave_radius_at_flange_mm": 2.004259970450599,
+    "simple_sampled_offsets": true,
+    "clear_bridge_witnesses": 101,
+    "shape_at_tpu_envelope": {
+      "x_mm": [
+        2.0210884880186115,
+        37.090765688558236
+      ],
+      "y_mm": [
+        2.0210884880186115,
+        42.93891151198139
+      ],
+      "width_mm": 35.06967720053962,
+      "length_mm": 40.917823023962775
+    },
+    "minimum_flash_margin_mm": 0.0995060810920414,
+    "minimum_plateau_margin_in_tpu_depth_mm": 0.09914918725037403,
+    "minimum_mic_margin_mm": 8.124498082981802,
+    "note": "Exact G2 at the four bridge joins; remaining capsule line/arc seams are G1."
+  },
+  "lower_search": {
+    "trial_count": 567,
+    "invalid_fillet_count": 9,
+    "passed_glass_projection_only": 558
+  },
+  "crest": {
+    "depth_mm": 3.68,
+    "above_lens_mm": 0.2,
+    "above_original_tpu_mm": 2.2800000000000002,
+    "above_leather_mm": 1.7300000000000002,
+    "overall_axial_height_mm": 3.56,
+    "flash_required_radius_mm": 14.342471649204306,
+    "minimum_flash_lobe_diameter_mm": 28.684943298408612,
+    "minimum_flash_crown_right_x_mm": 44.352471649204304,
+    "camera_optical_meridional_radii_mm": [
+      5.819995999865727,
+      4.1328545633270855
+    ],
+    "launch_depth_mm": 1.95,
+    "minimum_width_mm": 7.911705960646071,
+    "minimum_angle_deg": 77.66565166336657
+  },
+  "bevel_angles": [
+    {
+      "angle_from_vertical_deg": 45.0,
+      "height_mm": 1.7300000000000002,
+      "width_mm": 1.73,
+      "minimum_radial_flash_margin_mm": -6.18170596064607,
+      "remaining_concave_radius_mm": 1.4700000000000002,
+      "radial_wall_under_unflared_outer_contour_mm": -1.13,
+      "normal_wall_at_horizontal_060_mm": 0.4242640687119285,
+      "horizontal_wall_for_normal_060_mm": 0.8485281374238569
+    },
+    {
+      "angle_from_vertical_deg": 60.0,
+      "height_mm": 1.7300000000000002,
+      "width_mm": 2.996447897094157,
+      "minimum_radial_flash_margin_mm": -4.915258063551914,
+      "remaining_concave_radius_mm": 0.20355210290584314,
+      "radial_wall_under_unflared_outer_contour_mm": -2.396447897094157,
+      "normal_wall_at_horizontal_060_mm": 0.30000000000000004,
+      "horizontal_wall_for_normal_060_mm": 1.1999999999999997
+    },
+    {
+      "angle_from_vertical_deg": 70.0,
+      "height_mm": 1.7300000000000002,
+      "width_mm": 4.753135935656495,
+      "minimum_radial_flash_margin_mm": -3.158570024989576,
+      "remaining_concave_radius_mm": -1.5531359356564947,
+      "radial_wall_under_unflared_outer_contour_mm": -4.153135935656495,
+      "normal_wall_at_horizontal_060_mm": 0.20521208599540128,
+      "horizontal_wall_for_normal_060_mm": 1.7542826400978517
+    },
+    {
+      "angle_from_vertical_deg": 75.0,
+      "height_mm": 1.7300000000000002,
+      "width_mm": 6.456447897094159,
+      "minimum_radial_flash_margin_mm": -1.4552580635519128,
+      "remaining_concave_radius_mm": -3.2564478970941586,
+      "radial_wall_under_unflared_outer_contour_mm": -5.856447897094159,
+      "normal_wall_at_horizontal_060_mm": 0.15529142706151244,
+      "horizontal_wall_for_normal_060_mm": 2.318221983093764
+    },
+    {
+      "angle_from_vertical_deg": 77.66565166336657,
+      "height_mm": 1.7300000000000002,
+      "width_mm": 7.911705960646071,
+      "minimum_radial_flash_margin_mm": 0.0,
+      "remaining_concave_radius_mm": -4.7117059606460705,
+      "radial_wall_under_unflared_outer_contour_mm": -7.311705960646071,
+      "normal_wall_at_horizontal_060_mm": 0.12816964712500342,
+      "horizontal_wall_for_normal_060_mm": 2.808777335938931
+    },
+    {
+      "angle_from_vertical_deg": 78.5,
+      "height_mm": 1.7300000000000002,
+      "width_mm": 8.503221663753186,
+      "minimum_radial_flash_margin_mm": 0.5915157031071132,
+      "remaining_concave_radius_mm": -5.3032216637531855,
+      "radial_wall_under_unflared_outer_contour_mm": -7.903221663753186,
+      "normal_wall_at_horizontal_060_mm": 0.1196207606503183,
+      "horizontal_wall_for_normal_060_mm": 3.0095110417527846
+    }
+  ],
+  "initial_bevel": {
+    "frameInnerBevelAngle": 45.0,
+    "frameInnerBevelHeight": 1.7300000000000002,
+    "frameInnerBevelWidth": 1.7300000000000002,
+    "angle_unit": "deg from the vertical Z axis",
+    "height_and_width_unit": "mm"
+  },
+  "rf_witness": {
+    "y_mm": 22.48,
+    "rounded_glass_projection_left_x_mm": 38.563386821261204,
+    "historical_conservative_left_x_mm": 38.46,
+    "lowest_proven_flash_ray_right_x_mm": 44.30088622240143,
+    "horizontal_ray_footprint_overlap_mm": 5.7374994011402265,
+    "round_envelope_overlap_mm": 5.7890848279431,
+    "maximum_height_even_without_wall_mm": 2.5021973801961255,
+    "optimistic_height_with_mm_060_radial_wall_mm": 2.380126000541906,
+    "mm_060_radial_wall_height_relative_to_lens_mm": -1.0998739994580942
+  },
+  "thickness_trial": {
+    "phone_thickness_mm": 8.0,
+    "former_separate_ligament_applicable": false,
+    "nominal_tpu_flash_outer_clearance_mm": 1.1252376517717062,
+    "crest_round_flash_radius_mm": 15.276351485107831,
+    "crest_rf_overlap_mm": 6.722964663846625
+  },
+  "assumptions": [
+    "RF: preserve the Apple p5 Keepout 2 uniform dielectric geometry already checked in V5.1",
+    "Maximum uniform height is optimistic: excludes the sloped volume outside the glass footprint",
+    "Lower shapes are witnesses only; they are not native CAD or cleared printable parts",
+    "The optical contradiction uses the horizontal N\u2013N ray, independent of a round-envelope assumption"
+  ]
+}
