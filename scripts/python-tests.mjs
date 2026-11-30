@@ -10,10 +10,13 @@ const targets = {
   reference: ["cad-engine/reference_library.py"],
   geometry: ["-S", "-m", "unittest", "discover", "-s", "tests/geometry_python", "-v"],
   parity: ["-S", "tests/geometry_python/parity_cases.py"],
+  body: ["cad-engine/case_body_library.py"],
+  caseGeometry: ["-S", "-m", "unittest", "discover", "-s", "tests/case_geometry_python", "-v"],
+  bodyParity: ["-S", "tests/case_geometry_python/parity_cases.py"],
 };
 const selected = process.argv[2];
 if (!Object.hasOwn(targets, selected))
-  throw new Error("Select contracts, legacy, reference, geometry or parity.");
+  throw new Error(`Select one of ${Object.keys(targets).join(", ")}.`);
 const windows = process.platform === "win32";
 const local = join(root, windows ? ".venv/Scripts/python.exe" : ".venv/bin/python");
 const python = process.env.PYTHON ?? (existsSync(local) ? local : windows ? "python" : "python3");

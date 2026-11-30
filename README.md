@@ -2,13 +2,15 @@
 
 Case Studio — локальный конфигуратор для параметрического проектирования чехлов с интеграцией Autodesk Fusion 360. Phase 2B добавляет проверяемую офлайн-библиотеку из профиля iPhone 16, шаблона `universal-leather-case` и его первой конфигурации V6.4 Experimental. V5.1 остаётся исторической реализацией, источником алгоритмов и регрессионным эталоном. Phase 2C.1 добавляет независимое от Fusion математическое ядро. [Geometry Core](docs/architecture/geometry-core.md), [паритет](docs/architecture/phase-2c1-parity-report.md). [Архитектура камерной системы](docs/architecture/camera-contour-generator.md).
 
+Phase 2C.2 рассчитывает корпус, функциональные вырезы, пазы MagSafe и стек материалов из версионируемых входов. [Параметрический корпус](docs/architecture/parametric-case-body.md), [паритет](docs/architecture/phase-2c2-parity-report.md).
+
 ## Что есть в проекте
 
 | Путь                                                 | Содержание                                                                                                                          |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | [`packages/config-schema/`](packages/config-schema/) | Канонические JSON Schema Draft 2020-12, TypeScript-типы, Ajv, каталог из 166 записей и отдельный перечень будущих опций.            |
 | [`packages/shared/`](packages/shared/)               | Правила переопределений, зависимости и чистые функции для будущего редактора.                                                       |
-| [`cad-engine/`](cad-engine/)                         | Офлайн-валидатор Python, математические примитивы, кривые, контуры и пространственные сечения.                                      |
+| [`cad-engine/`](cad-engine/)                         | Офлайн-валидатор, математическое ядро и параметрический расчёт корпуса, зон доступа и MagSafe.                                      |
 | [`phone-profiles/`](phone-profiles/)                 | Версионируемый профиль iPhone 16 со ссылками на источники.                                                                          |
 | [`case-templates/`](case-templates/)                 | Универсальный шаблон и его политика инженерных проверок.                                                                            |
 | [`case-configurations/`](case-configurations/)       | Закреплённый по хешам снимок V6.4 Experimental.                                                                                     |
@@ -47,6 +49,16 @@ npm run geometry:parity
 
 Команда `npm test` включает тесты ядра. Отдельно их можно выполнить стандартным Python без сторонних пакетов через `python3 -S -m unittest discover -s tests/geometry_python -v`. Паритет сравнивает независимые результаты с legacy. Границы применения и допуск каждого вида проверки указаны в документации. [Политика допусков](docs/architecture/geometry-tolerance-policy.md), [отчёт](docs/architecture/phase-2c1-parity-report.md).
 
+## Проверки корпуса Phase 2C.2
+
+```sh
+npm run body:check
+npm run body:parity
+npm run test:case-body
+```
+
+Проверка `body:check` рассчитывает эталон через доверенные контракты. Тесты корпуса и команда паритета также запускаются с `python -S`. Доступные инженерные вводы и границы указаны в документации. [Корпус](docs/architecture/parametric-case-body.md), [функциональные зоны](docs/architecture/functional-zone-engine.md), [MagSafe](docs/architecture/magsafe-geometry-engine.md), [пакет материалов](docs/architecture/material-stack.md).
+
 ## Исходные офлайн-тесты
 
 Для 118 тестов исходных генераторов дополнительно установите NumPy и PyMuPDF из [файла зависимостей](analysis/requirements-analysis.txt).
@@ -71,7 +83,7 @@ npm run test:legacy
 | `apps/api/`     | Локальный API на Node.js и Express. Ajv для контрактов, SQLite для сохранения проектов и конфигураций.  |
 | `fusion-addin/` | Локальная интеграция с Fusion для получения проверенных заданий и публикации событий построения.        |
 
-Следующий этап Phase 2C.2 переносит расчёт корпуса и функциональных вырезов в чистые математические планы. Камерная система, сборка Geometry Plan и нативная материализация следуют после него. [Дорожная карта CAD Engine](docs/architecture/migration-roadmap.md).
+Следующий этап Phase 2C.3 рассчитывает общий пространственный профиль камеры для отверстия TPU, рамки, паза и раскроя. Geometry Plan и нативная материализация следуют отдельными этапами. [Дорожная карта CAD Engine](docs/architecture/migration-roadmap.md).
 
 ## Локальные файлы
 
