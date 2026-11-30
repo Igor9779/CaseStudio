@@ -21,8 +21,10 @@
     "reference:check": "node scripts/python-tests.mjs reference",
     "test:ts": "npm run build && vitest run",
     "test:python": "node scripts/python-tests.mjs contracts",
+    "test:geometry": "node scripts/python-tests.mjs geometry",
+    "geometry:parity": "node scripts/python-tests.mjs parity",
     "test:legacy": "node scripts/python-tests.mjs legacy",
-    "test": "npm run test:ts && npm run test:python",
+    "test": "npm run test:ts && npm run test:python && npm run test:geometry",
     "check": "npm run contracts:check && npm run reference:check && npm run typecheck && npm run lint && npm run format:check && npm test && npm run test:legacy"
   },
   "devDependencies": {

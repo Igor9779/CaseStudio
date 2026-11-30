@@ -1,6 +1,6 @@
 # Case Studio
 
-Case Studio — локальный конфигуратор для параметрического проектирования чехлов с интеграцией Autodesk Fusion 360. Phase 2B добавляет проверяемую офлайн-библиотеку из профиля iPhone 16, шаблона `universal-leather-case` и его первой конфигурации V6.4 Experimental. V5.1 остаётся исторической реализацией, источником алгоритмов и регрессионным эталоном. [Архитектура камерной системы](docs/architecture/camera-contour-generator.md).
+Case Studio — локальный конфигуратор для параметрического проектирования чехлов с интеграцией Autodesk Fusion 360. Phase 2B добавляет проверяемую офлайн-библиотеку из профиля iPhone 16, шаблона `universal-leather-case` и его первой конфигурации V6.4 Experimental. V5.1 остаётся исторической реализацией, источником алгоритмов и регрессионным эталоном. Phase 2C.1 добавляет независимое от Fusion математическое ядро. [Geometry Core](docs/architecture/geometry-core.md), [паритет](docs/architecture/phase-2c1-parity-report.md). [Архитектура камерной системы](docs/architecture/camera-contour-generator.md).
 
 ## Что есть в проекте
 
@@ -8,7 +8,7 @@ Case Studio — локальный конфигуратор для параме�
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | [`packages/config-schema/`](packages/config-schema/) | Канонические JSON Schema Draft 2020-12, TypeScript-типы, Ajv, каталог из 166 записей и отдельный перечень будущих опций.            |
 | [`packages/shared/`](packages/shared/)               | Правила переопределений, зависимости и чистые функции для будущего редактора.                                                       |
-| [`cad-engine/`](cad-engine/)                         | Офлайн-валидатор Python для тех же контрактов.                                                                                      |
+| [`cad-engine/`](cad-engine/)                         | Офлайн-валидатор Python, математические примитивы, кривые, контуры и пространственные сечения.                                      |
 | [`phone-profiles/`](phone-profiles/)                 | Версионируемый профиль iPhone 16 со ссылками на источники.                                                                          |
 | [`case-templates/`](case-templates/)                 | Универсальный шаблон и его политика инженерных проверок.                                                                            |
 | [`case-configurations/`](case-configurations/)       | Закреплённый по хешам снимок V6.4 Experimental.                                                                                     |
@@ -38,6 +38,15 @@ npm test
 
 TypeScript и Python читают общие синтетические фикстуры Phase 2A и проверяют реальные записи библиотеки Phase 2B. Команда `npm run reference:check` сверяет ревизии, хеши, выбор камеры и статус нарушения Keepout 2. Команда `npm run contracts:generate` обновляет TypeScript-типы, индекс схем и каталог из исходного реестра Phase 1. Подробности описаны в документации. [Локальная установка](docs/development/local-setup.md), [контракты данных](docs/architecture/data-contracts.md), [структура монорепозитория](docs/architecture/monorepo-structure.md), [основа интерфейса](docs/architecture/schema-driven-ui.md).
 
+## Проверки Geometry Core
+
+```sh
+npm run test:geometry
+npm run geometry:parity
+```
+
+Команда `npm test` включает тесты ядра. Отдельно их можно выполнить стандартным Python без сторонних пакетов через `python3 -S -m unittest discover -s tests/geometry_python -v`. Паритет сравнивает независимые результаты с legacy. Границы применения и допуск каждого вида проверки указаны в документации. [Политика допусков](docs/architecture/geometry-tolerance-policy.md), [отчёт](docs/architecture/phase-2c1-parity-report.md).
+
 ## Исходные офлайн-тесты
 
 Для 118 тестов исходных генераторов дополнительно установите NumPy и PyMuPDF из [файла зависимостей](analysis/requirements-analysis.txt).
@@ -62,7 +71,7 @@ npm run test:legacy
 | `apps/api/`     | Локальный API на Node.js и Express. Ajv для контрактов, SQLite для сохранения проектов и конфигураций.  |
 | `fusion-addin/` | Локальная интеграция с Fusion для получения проверенных заданий и публикации событий построения.        |
 
-Следующий этап — материализация проверенного профиля через CAD-адаптер и проверка нативного паритета V6.4. Планируемые стратегии и настройки требуют собственных инженерных данных, алгоритмов и проверок. [Дорожная карта CAD Engine](docs/architecture/migration-roadmap.md).
+Следующий этап Phase 2C.2 переносит расчёт корпуса и функциональных вырезов в чистые математические планы. Камерная система, сборка Geometry Plan и нативная материализация следуют после него. [Дорожная карта CAD Engine](docs/architecture/migration-roadmap.md).
 
 ## Локальные файлы
 

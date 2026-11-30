@@ -8,9 +8,12 @@ const targets = {
   contracts: ["-m", "unittest", "discover", "-s", "tests/contracts_python", "-v"],
   legacy: ["-m", "unittest", "discover", "-s", "tests", "-v"],
   reference: ["cad-engine/reference_library.py"],
+  geometry: ["-S", "-m", "unittest", "discover", "-s", "tests/geometry_python", "-v"],
+  parity: ["-S", "tests/geometry_python/parity_cases.py"],
 };
 const selected = process.argv[2];
-if (!Object.hasOwn(targets, selected)) throw new Error("Select contracts, legacy or reference.");
+if (!Object.hasOwn(targets, selected))
+  throw new Error("Select contracts, legacy, reference, geometry or parity.");
 const windows = process.platform === "win32";
 const local = join(root, windows ? ".venv/Scripts/python.exe" : ".venv/bin/python");
 const python = process.env.PYTHON ?? (existsSync(local) ? local : windows ? "python" : "python3");
