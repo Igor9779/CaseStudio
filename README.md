@@ -10,6 +10,8 @@ Phase 2C.3B рассчитывает отдельную пространстве
 
 Phase 2C.3C проверяет рассчитанные поверхности, доступные оптические меридианы, толщину, посадку, защиту объективов, Keepout и предварительную геометрию FDM. Результаты сохраняют доказанные нарушения, условные оценки и невыполненные проверки. [Политика валидации](docs/architecture/engineering-validation-policy.md), [паритет и сценарии](docs/architecture/phase-2c3c-parity-report.md).
 
+Phase 2C.3D восстанавливает динамический профиль высоты V6.4 по меридианам вспышки и измеряет оптические зазоры на фактических гранях. Для вариантов с изменённой глубиной паза внутренние оптические поверхности сохраняются. [Оптическая регрессия](docs/architecture/phase-2c3d-optical-regression-report.md).
+
 ## Что есть в проекте
 
 | Путь                                                 | Содержание                                                                                                                          |
@@ -93,10 +95,11 @@ npm run engineering:check
 npm run engineering:check -- --json
 npm run engineering:parity
 npm run engineering:scenarios
+npm run engineering:regression
 npm run test:engineering
 ```
 
-`engineering:check` и `engineering:scenarios` используют локальный PDF iPhone 16 и зависимости анализа из инструкции ниже. `engineering:parity` и математические тесты выполняются с `python -S`. Код завершения аудита показывает, выполнен ли расчёт. Допуск изделия указан в самих результатах.
+`engineering:check` и `engineering:scenarios` используют локальный PDF iPhone 16 и зависимости анализа из инструкции ниже. `engineering:parity`, `engineering:regression` и математические тесты выполняются с `python -S`. Флаг `-- --previous-height-law` у `engineering:scenarios` воспроизводит прежний профиль высоты для сравнения. Код завершения аудита показывает, выполнен ли расчёт. Допуск изделия указан в самих результатах.
 
 ## Исходные офлайн-тесты
 

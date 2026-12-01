@@ -24,6 +24,7 @@ const targets = {
   engineeringGeometry: ["-S", "-m", "unittest", "discover", "-s", "tests/engineering_python", "-v"],
   engineeringParity: ["-S", "tests/engineering_python/parity.py"],
   engineeringScenarios: ["tests/engineering_python/scenarios.py"],
+  engineeringRegression: ["-S", "tests/engineering_python/regression_d.py"],
 };
 const selected = process.argv[2];
 if (!Object.hasOwn(targets, selected))

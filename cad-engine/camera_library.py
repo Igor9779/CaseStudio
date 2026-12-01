@@ -7,12 +7,13 @@ from pathlib import Path
 from case_body_library import frozen_camera_protection
 from case_geometry import calculate_case, nominal_parameters
 from camera_geometry import (
-    BevelInputs, CameraCalculation, CameraInputs, FrameCalculation, FrameInputs, GrooveInputs, HeightInputs,
+    BevelInputs, CameraCalculation, CameraInputs, FrameCalculation, FrameInputs, GrooveInputs,
     MatingOffsets, calculate_camera,
     mathematical_strategy_support, parameter_support,
 )
 from camera_geometry.asymmetric import AsymmetricContour
 from camera_geometry.frame import _calculate_frame
+from camera_geometry.height_profile import reference_height_inputs
 from camera_geometry.planner import _archived_plan
 from geometry_core import GeometryDiagnostic, GeometryError, Point2D, SpatialProfile, Vector2D
 from legacy_v64_geometry import read_v64_sweep
@@ -108,18 +109,15 @@ def _finish_changes(body_changes, leather, lining):
 
 def _reference_frame_inputs(ref, nominal):
     dims = ref.audit["frame_dimensions_mm"]
-    measured = ref.audit["measured"]
-    nominal_skin = nominal.body.rear_air + measured["retained_axial_mm"]
+    nominal_skin = (nominal.body.rear_air + nominal.body.back + nominal.materials.outer_adhesive
+                    + nominal.materials.leather)
     return FrameInputs(
         groove=GrooveInputs(axial_clearance=dims["axial_play"],
                             inner_flange_thickness=dims["lower_flange"],
                             minimum_outer_thickness=dims["minimum_upper_flange"],
                             axial_shift_reserve=dims["validated_shift"]),
-        height=HeightInputs(mode="variable", datum="skin",
-                            maximum=measured["maximum_crown_mm"] - nominal_skin,
-                            minimum=measured["minimum_crown_mm"] - nominal_skin),
-        bevel=BevelInputs(width=dims["bevel"],
-                          outer_rim_extra=measured["maximum_radial_wall_top_mm"] - dims["wall"]),
+        height=reference_height_inputs(ref.profile, nominal_skin, dims),
+        bevel=BevelInputs(width=dims["bevel"]),
     )
 
 

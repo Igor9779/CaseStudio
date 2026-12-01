@@ -3,16 +3,29 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"cad-engine"))
 
-from camera_library import calculate_reference_camera, camera_support
+from camera_geometry import CameraInputs
+from camera_library import calculate_reference_camera, calculate_reference_frame, camera_support
 from legacy_v64_geometry import read_v64_sweep
 from reference_library import load_reference
 
 
 class CameraIntegration(unittest.TestCase):
+    def test_reference_frame_regenerates_nominal_crest_without_archive_access(self):
+        ref = load_reference()
+        with patch("camera_library._archive", side_effect=AssertionError("Dynamic mode must rebuild the frame.")):
+            result = calculate_reference_frame(options=CameraInputs())
+        self.assertTrue(result.ok,result.errors)
+        plan = result.plan
+        self.assertEqual(plan.frame.height.source,"meridianLimitedCrest")
+        self.assertIsNone(plan.keepout_exception)
+        self.assertIsNone(plan.camera.archived_crest)
+        self.assertLess(max(abs(x-y) for x,y in zip(plan.frame.height.controls,ref.geometry["crest"],strict=True)),1e-10)
+
     def test_archive_only_preserves_the_exact_crest_and_exception(self):
         ref=load_reference()
         calculation=calculate_reference_camera()

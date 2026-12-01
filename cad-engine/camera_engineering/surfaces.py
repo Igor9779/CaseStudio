@@ -48,6 +48,7 @@ class Face:
     point_pair: Callable[[float], tuple[Point3D, Point3D]]
     xy_speed: tuple[float, float]
     axial_speed: tuple[float, float]
+    span: int | None = None
     # Positive depth is outward, while actual Point3D vertices use canonical Z.
 
     def rails(self, t):
@@ -80,14 +81,14 @@ def _frame_bounds(sweep, i, piece):
 
 def optical_faces(plan, layers):
     for layer in layers:
-        for piece in layer.aperture.segments:
+        for i, piece in enumerate(layer.aperture.segments):
             speed = _point_speed(piece)
 
             def at(t, piece=piece, layer=layer):
                 xy = piece.point(t).coords
                 return Point3D(*xy, -layer.low), Point3D(*xy, -layer.high)
 
-            yield Face(layer.role, layer.role, (layer.low, layer.high), at, (speed, speed), (0., 0.))
+            yield Face(layer.role, layer.role, (layer.low, layer.high), at, (speed, speed), (0., 0.), i)
     if plan.frame:
         sweep = plan.frame
         g = sweep.groove
@@ -107,7 +108,7 @@ def optical_faces(plan, layers):
                     return row[j], row[k]
 
                 yield Face(role, "camera-frame", (low, high), at,
-                           (bounds[j][0], bounds[k][0]), (bounds[j][1], bounds[k][1]))
+                           (bounds[j][0], bounds[k][0]), (bounds[j][1], bounds[k][1]), i)
 
 
 def clamp(number, a=0., b=1.):

@@ -35,6 +35,7 @@
     "engineering:check": "node scripts/python-tests.mjs engineering",
     "engineering:parity": "node scripts/python-tests.mjs engineeringParity",
     "engineering:scenarios": "node scripts/python-tests.mjs engineeringScenarios",
+    "engineering:regression": "node scripts/python-tests.mjs engineeringRegression",
     "test:engineering": "node scripts/python-tests.mjs engineeringGeometry",
     "geometry:parity": "node scripts/python-tests.mjs parity",
     "test:legacy": "node scripts/python-tests.mjs legacy",

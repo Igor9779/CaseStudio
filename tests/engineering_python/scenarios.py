@@ -2,10 +2,12 @@
 
 from copy import deepcopy
 from collections import Counter
+import argparse
 import json
 
 from witnesses_engineering import ROOT, inputs, candidate
 from frame_scenarios import scenarios
+from frame_fixtures import REAL_HEIGHT, audited_height
 from camera_geometry import CameraInputs, FrameInputs, GrooveInputs, HeightInputs
 from camera_engineering import validate_camera
 from engineering_library import verify_local_drawing
@@ -44,11 +46,12 @@ def summary(index, label, report):
     }
 
 
-def assessments():
+def assessments(*, previous_height_law=False):
     ref = load_reference(ROOT)
     verify_local_drawing(ref, ROOT)
     real, fake = inputs(), inputs(3)
-    for index, label, build in scenarios():
+    height = REAL_HEIGHT if previous_height_law else audited_height(real)
+    for index, label, build in scenarios(height):
         synthetic = index in (6,7)
         phone = fake[0] if synthetic else real[0]
         if index == 1:
@@ -70,11 +73,14 @@ def assessments():
     missing["microphones"] = []
     missing["cameraPlatforms"][0]["flashes"] = []
     yield 31,"synthetic missing optics and acoustics",validate_camera(missing,fixture,configuration="trial.synthetic-missing")
-    control = candidate(real)
+    control = candidate(real, height=height)
     yield 32,"nominal groove with recalculated crest",validate_camera(
         real[0],control,configuration="trial.recalculated-crest",verified_drawing=True)
 
 
 if __name__ == "__main__":
-    for index,label,report in assessments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--previous-height-law", action="store_true", help="Reproduce the earlier quintic default.")
+    args = parser.parse_args()
+    for index,label,report in assessments(previous_height_law=args.previous_height_law):
         print(json.dumps(summary(index,label,report)),flush=True)

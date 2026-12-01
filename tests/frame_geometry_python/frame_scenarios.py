@@ -1,18 +1,20 @@
 """Controlled Phase 2C.3B scenarios and their computed witnesses."""
 
 from dataclasses import replace
+from functools import partial
 import json
 
-from frame_fixtures import REAL_HEIGHT, archived_plan, candidate, inputs, real_with_changes
+from frame_fixtures import REAL_HEIGHT, archived_plan, candidate as trial, inputs, real_with_changes
 from camera_fixtures import calculate as calculate_footprint
 from camera_geometry import AsymmetricShape, BevelInputs, CameraInputs, FrameInputs, GrooveInputs, ManualOpening, SectionRequest
 from geometry_core import Point2D
 
 
-def scenarios():
+def scenarios(height_policy=REAL_HEIGHT):
     real = inputs()
     synthetic = inputs(3)
-    defaults = FrameInputs(height=REAL_HEIGHT)
+    candidate = partial(trial,height=height_policy)
+    defaults = FrameInputs(height=height_policy)
     nominal = calculate_footprint(real, CameraInputs())
     assert nominal.ok, nominal.errors
     bounds = nominal.plan.aperture.bounds()
@@ -47,8 +49,8 @@ def scenarios():
     yield 14, "manual width 1.64", candidate(real, frame=groove(mode="manual", width=1.64))
     yield 15, "inner flange 0.20; outer land 0.205", candidate(real, frame=groove(
         inner_flange_thickness=.20, outer_flange_thickness=.205))
-    yield 16, "maximum crest 1.83 above skin", candidate(real, frame=replace(defaults, height=replace(REAL_HEIGHT, maximum=1.83)))
-    yield 17, "minimum flash crest 0.28 above skin", candidate(real, frame=replace(defaults, height=replace(REAL_HEIGHT, minimum=.28)))
+    yield 16, "maximum crest 1.83 above skin", candidate(real, frame=replace(defaults, height=replace(height_policy, maximum=1.83)))
+    yield 17, "minimum flash crest 0.28 above skin", candidate(real, frame=replace(defaults, height=replace(height_policy, minimum=.28)))
     yield 18, "bevel 12 degrees from Z", candidate(real, frame=replace(defaults, bevel=BevelInputs(
         width=None, angle_degrees=12.)))
     yield 19, "bevel off", candidate(real, frame=replace(defaults, bevel=BevelInputs(enabled=False)))
@@ -61,7 +63,7 @@ def scenarios():
         SectionRequest("unsupportedLargeRing", -1.4, 7.0),)))
     yield 26, "leather 0.60", with_body(**{"v64.LEATHER": .60})
     yield 27, "manual width 1.64; minimum crest 0.25 above skin", candidate(real, frame=replace(
-        groove(mode="manual", width=1.64), height=replace(REAL_HEIGHT, minimum=.25)))
+        groove(mode="manual", width=1.64), height=replace(height_policy, minimum=.25)))
 
 
 def witness(index, name, result):

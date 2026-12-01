@@ -2,11 +2,28 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+import math
 
 from geometry_core import CircularArc, Contour, CubicBezier, GeometryError, Point2D
 from geometry_core.units import finite
 
 from .offsets import periodic_controls
+from .optical_profiles import read_meridians
+
+
+@dataclass(frozen=True, slots=True)
+class MeridianHeightPolicy:
+    """Fixed construction reference for the inner optical surfaces.
+
+    The projection reach is independent of the live retention flange. The
+    complete live frame is still evaluated by the engineering validator.
+    """
+
+    projection_mm: float
+    radial_padding_mm: float = .24
+    flash_reserve_mm: float = .05
+    solver_reserve_mm: float = .020
+    axial_shift_reserve_mm: float = .025
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,6 +38,20 @@ class HeightInputs:
     protection_half_length: float = 1.
     protection_standoff: float = 0.
     smoothness: str = "G2"
+    meridian_policy: MeridianHeightPolicy | None = None
+
+
+def reference_height_inputs(phone, nominal_skin_depth, dimensions) -> HeightInputs:
+    """V6.4 design recipe using documented inputs, with no stored XY or crest."""
+    lens_depth = max(lens["glassProtrusion"] for row in phone["cameraPlatforms"] for lens in row["lenses"])
+    return HeightInputs(
+        mode="meridianLimited", datum="skin",
+        maximum=lens_depth+dimensions["lens_standoff"]-nominal_skin_depth,
+        # V6.4 candidate headroom above the minimum retaining flange.
+        minimum=dimensions["axial_play"]/2+dimensions["minimum_upper_flange"]+.012,
+        meridian_policy=MeridianHeightPolicy(dimensions["wall"]+dimensions["fit"]+dimensions["capture"],
+                                            axial_shift_reserve_mm=dimensions["validated_shift"]),
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -105,6 +136,20 @@ def height_bounds(phone, body, options: HeightInputs) -> tuple[float, float]:
         raise GeometryError("frame.heightPolicy", "Height transitions use the G2 policy.")
     origin = datum_depth(phone, body, options.datum)
     high = origin + finite(options.maximum, "maximum height")
+    if options.mode == "meridianLimited":
+        if not isinstance(options.meridian_policy, MeridianHeightPolicy) or options.minimum is None:
+            raise GeometryError("frame.opticalHeightPolicy", "Meridian height needs a construction recipe and depth limits.")
+        if options.protected_lenses:
+            raise GeometryError("frame.opticalHeightPolicy", "Explicit arc-length protection zones require the variable height law.")
+        low = origin + finite(options.minimum, "minimum height")
+        policy = options.meridian_policy
+        controls = (policy.projection_mm, policy.radial_padding_mm, policy.flash_reserve_mm,
+                    policy.solver_reserve_mm, policy.axial_shift_reserve_mm)
+        if low >= high or any(finite(value) < 0 for value in controls):
+            raise GeometryError("frame.opticalHeightPolicy", "Invalid meridian height limits or reserves.")
+        return low, high
+    if options.meridian_policy is not None:
+        raise GeometryError("frame.opticalHeightPolicy", "Only the meridian-limited law consumes a meridian recipe.")
     if options.mode == "uniform" and options.minimum is None and not options.protected_lenses:
         return high, high
     if options.mode != "variable" or options.minimum is None:
@@ -158,11 +203,48 @@ class HeightLaw:
         return self.by_length(path.at(span, t))
 
 
-def make_height(phone, contour, path, bounds, options, *, periodic: bool, archived=()) -> HeightLaw:
+def _from_meridians(phone, stations, limits, policy, axial_play):
+    flashes = [flash for row in phone.get("cameraPlatforms", ()) for flash in row.get("flashes", ())]
+    if len(flashes) != 1:
+        raise GeometryError("frame.opticalHeightSource", "The meridian height recipe needs one documented flash.")
+    flash = flashes[0]
+    meridians, _ = read_meridians(phone, flash["id"])
+    independent = any(abs(math.sin(left.azimuth-right.azimuth)) > 1e-8
+                      for left in meridians for right in meridians)
+    if not independent or not all(field in flash.get("center", {}) for field in ("x", "y")) or not flash.get("diameter", 0.) > 0:
+        raise GeometryError("frame.opticalHeightSource", "Two independent measured meridians and a physical flash radius are required.")
+    lower, upper = limits
+    shift = max(axial_play/2, policy.axial_shift_reserve_mm)
+    source = Point2D(flash["center"]["x"], flash["center"]["y"])
+    controls = []
+    for i, station in enumerate(stations):
+        anchor = Point2D(station.anchor.x, station.anchor.y)
+        dx, dy = (source-anchor).coords
+        nx, ny, _ = station.normal.coords
+        length = max(0., min(policy.projection_mm, dx*nx+dy*ny))
+        radial = math.hypot(dx-length*nx, dy-length*ny)
+        radial -= policy.flash_reserve_mm+policy.radial_padding_mm
+        if radial < max(flash["diameter"]/2, *(m.base_radius for m in meridians)):
+            raise GeometryError("frame.opticalHeightRadius", "The construction reach cannot clear the flash entrance radius.", (i,))
+        ceiling = min(m.maximum_depth(radial) for m in meridians)-shift-policy.solver_reserve_mm
+        # The retained flange sets a hard floor. Report any geometric optical
+        # violation from the built surfaces, including where that floor governs.
+        controls.append(min(upper, max(lower, ceiling)))
+    return tuple(controls)
+
+
+def make_height(phone, contour, path, bounds, options, *, periodic: bool, archived=(), stations=(),
+                axial_play=0.) -> HeightLaw:
     low, high = bounds
     if archived:
         controls = tuple(archived)
         source = "pinnedV64Crest"
+        law = HeightLaw(min(controls), max(controls), path.length_mm)
+    elif options.mode == "meridianLimited":
+        if not periodic or len(stations) != len(contour.segments):
+            raise GeometryError("frame.opticalHeightStrategy", "This meridian recipe needs the shared periodic station controls.")
+        controls = _from_meridians(phone, stations, bounds, options.meridian_policy, axial_play)
+        source = "meridianLimitedCrest"
         law = HeightLaw(min(controls), max(controls), path.length_mm)
     else:
         if options.mode == "uniform":

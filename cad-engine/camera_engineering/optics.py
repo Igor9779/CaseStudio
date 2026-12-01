@@ -6,42 +6,11 @@ from itertools import count
 import math
 
 from camera_geometry.clearance import Boundary
+from camera_geometry.optical_profiles import Meridian, read_meridians
 from geometry_core import Point2D
 
 from .report import Finding
 from .surfaces import optical_faces, xy_projection
-
-
-@dataclass(frozen=True, slots=True)
-class Meridian:
-    azimuth: float
-    origin: float
-    base_radius: float
-    stages: tuple[tuple[float, float], ...]
-
-    def radius(self, depth):
-        length = max(0., depth-self.origin)
-        return self.base_radius + sum(
-            max(0., min(length, self.stages[i+1][0] if i+1 < len(self.stages) else length)-start)*slope
-            for i, (start, slope) in enumerate(self.stages)
-        )
-
-
-def read_meridians(phone, feature_id):
-    source = next((row for row in phone.get("opticalEnvelopes", ()) if row["featureId"] == feature_id), None)
-    if source is None or source.get("datum") not in ("frontGlass", "rearGlass"):
-        return (), ()
-    datum = phone["body"]["dimensions"]["thickness"] if source["datum"] == "frontGlass" else 0.
-    meridians = []
-    for row in source.get("meridians", ()):
-        stages = tuple((stage["startDepth"], math.tan(math.radians(stage["fullAngle"]/2)))
-                       for stage in row["stages"] if 0. < stage["fullAngle"] < 180.)
-        if (len(stages) != len(row["stages"]) or not stages or stages[0][0] != 0 or
-                any(a[0] >= b[0] for a, b in zip(stages, stages[1:]))):
-            return (), ()
-        azimuth = math.radians(row["azimuth"])
-        meridians.append(Meridian(azimuth, row["baseOffset"]-datum, row["baseRadius"], stages))
-    return tuple(meridians), (source["evidenceRef"],)
 
 
 def documented_features(phone):
@@ -68,11 +37,18 @@ class Contact:
     face: str
     azimuth: float
     model: str
+    span: int | None = None
+    surface_parameters: tuple[float, float] | None = None
+    axial_shift: float = 0.
+    meridian: float | None = None
+    meridian_error_mm: float | None = None
 
     def details(self):
         return {"clearanceMm": self.clearance, "xyzMm": self.xyz, "outwardDepthMm": -self.xyz[2],
                 "material": self.material, "surface": self.face, "azimuthDeg": self.azimuth,
-                "penetrationMm": max(0., -self.clearance), "envelope": self.model}
+                "penetrationMm": max(0., -self.clearance), "envelope": self.model,
+                "span": self.span, "surfaceTU": self.surface_parameters, "axialShiftMm": self.axial_shift,
+                "documentedPlaneDeg": self.meridian, "planeResidualMm": self.meridian_error_mm}
 
 
 def _axis_crossing(pt, x, y, angle):
@@ -91,11 +67,12 @@ def _meridian_witness(face, t0, t1, u0, u1, meridian, x, y, shift, min_depth):
         a, b = p(t, u0), p(t, u1)
         ka, kb = (_axis_crossing(q, x, y, meridian.azimuth) for q in (a, b))
         if ka*kb < 0:
-            points.append(a.lerp(b, ka/(ka-kb)))
+            f = ka/(ka-kb)
+            points.append((t, u0+(u1-u0)*f, a.lerp(b, f)))
         if abs(ka) < 1e-10:
-            points.append(a)
+            points.append((t, u0, a))
         if abs(kb) < 1e-10:
-            points.append(b)
+            points.append((t, u1, b))
     for u in (u0, (u0+u1)/2, u1):
         a, b = t0, t1
         aa, bb = (_axis_crossing(p(t, u), x, y, meridian.azimuth) for t in (a, b))
@@ -108,15 +85,19 @@ def _meridian_witness(face, t0, t1, u0, u1, meridian, x, y, shift, min_depth):
                 b = mid
             else:
                 a, aa = mid, value
-        points.append(p((a+b)/2, u))
-    return tuple(_contact(q, face, x, y, meridian.radius(-q.z+shift), shift, "documentedMeridian")
-                 for q in points if -q.z+shift >= max(meridian.origin, min_depth))
+        t = (a+b)/2
+        points.append((t,u,p(t,u)))
+    return tuple(_contact(q, face, x, y, meridian.radius(-q.z+shift), shift, "documentedMeridian",
+                          parameters=(t,u), meridian=math.degrees(meridian.azimuth),
+                          residual=abs(_axis_crossing(q,x,y,meridian.azimuth)))
+                 for t,u,q in points if -q.z+shift >= max(meridian.origin, min_depth))
 
 
-def _contact(point, face, x, y, radius, shift, model):
+def _contact(point, face, x, y, radius, shift, model, *, parameters=None, meridian=None, residual=None):
     dx, dy = point.x-x, point.y-y
     return Contact(math.hypot(dx, dy)-radius, (point.x, point.y, point.z-shift),
-                   face.material, face.role, math.degrees(math.atan2(dy, dx)) % 360, model)
+                   face.material, face.role, math.degrees(math.atan2(dy, dx)) % 360, model,
+                   face.span, parameters, shift, meridian, residual)
 
 
 def scan_surfaces(faces, center, radius, start, meridians=(), axial_shift=0., *, budget=420):
@@ -143,12 +124,13 @@ def scan_surfaces(faces, center, radius, start, meridians=(), axial_shift=0., *,
         depth_hi = min(hi, -min(a.z, b.z)+dz) + shift
         if depth_hi < start:
             return
-        nearest = a.lerp(b, xy_projection(a, b, x, y))
+        near_fraction = xy_projection(a, b, x, y)
+        nearest = a.lerp(b, near_fraction)
         lower = math.hypot(nearest.x-x, nearest.y-y)-dx-radius(depth_hi)
-        for point in (a, nearest, b):
+        for u,point in ((u0,a),(u0+(u1-u0)*near_fraction,nearest),(u1,b)):
             depth = -point.z+shift
             if depth >= start:
-                value = _contact(point, face, x, y, radius(depth), shift, "outerEnvelope")
+                value = _contact(point, face, x, y, radius(depth), shift, "outerEnvelope", parameters=(mid,u))
                 part = (face.material, face.role)
                 if part not in components or value.clearance < components[part].clearance:
                     components[part] = value

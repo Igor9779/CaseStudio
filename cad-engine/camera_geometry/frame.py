@@ -135,7 +135,8 @@ def _calculate_frame(phone, template, configuration, body, limits, camera, offse
             return FrameCalculation(CameraFramePlan(plan, openings, None, None, None, plan.checks, body), warnings=warnings)
         path = contour_path(plan.aperture)
         periodic = plan.strategy == "asymmetric"
-        height = make_height(phone, plan.aperture, path, bounds, height_inputs, periodic=periodic, archived=controls)
+        height = make_height(phone, plan.aperture, path, bounds, height_inputs, periodic=periodic,
+                             archived=controls, stations=plan.spatial.stations, axial_play=groove.axial_clearance_mm)
         lens_tops = [lens["glassProtrusion"] for platform in phone.get("cameraPlatforms", ())
                      for lens in platform.get("lenses", ()) if "glassProtrusion" in lens]
         if lens_tops and height.maximum_depth < max(lens_tops) - tolerance.geometric_mm:

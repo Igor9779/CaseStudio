@@ -12,6 +12,7 @@ from witnesses import library_inputs
 from camera_geometry import CameraInputs, FrameInputs, HeightInputs, calculate_camera_frame
 from camera_geometry.asymmetric import AsymmetricContour
 from camera_geometry.frame import _calculate_frame
+from camera_geometry.height_profile import reference_height_inputs
 from case_geometry import calculate_case
 from dataclasses import dataclass
 from geometry_core import Point2D, Vector2D, SpatialProfile
@@ -21,9 +22,15 @@ from legacy_v64_geometry import read_v64_sweep
 REAL_HEIGHT = HeightInputs(mode="variable", datum="skin", maximum=1.73, minimum=.237)
 
 
-def candidate(dataset, *, camera=None, frame=None, offsets=None):
+def audited_height(dataset):
+    phone, _, config, body, _, _, _, _ = dataset
+    dims = read(config["reference"]["engineeringAudit"]["path"])["frame_dimensions_mm"]
+    return reference_height_inputs(phone, -body.materials.outside_surface_z, dims)
+
+
+def candidate(dataset, *, camera=None, frame=None, offsets=None, height=REAL_HEIGHT):
     phone, template, config, body, limits, nominal, seed, radius = dataset
-    controls = frame if frame is not None else FrameInputs(height=REAL_HEIGHT) if seed else FrameInputs()
+    controls = frame if frame is not None else FrameInputs(height=height) if seed else FrameInputs()
     return calculate_camera_frame(phone, template, config, body, limits, camera or CameraInputs(),
                                   offsets or nominal, controls, preset=seed, plateau_radius=radius)
 
