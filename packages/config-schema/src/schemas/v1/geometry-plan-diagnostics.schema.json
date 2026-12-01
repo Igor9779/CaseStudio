@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/geometry-plan-diagnostics.schema.json",
+  "title": "GeometryPlanDiagnostics",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "GeometryPlanDiagnostics"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "engineVersion": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "identity": {
+      "$ref": "https://schemas.casestudio.local/v1/geometry-plan.schema.json#/$defs/PlanIdentity"
+    },
+    "readiness": {
+      "$ref": "https://schemas.casestudio.local/v1/geometry-plan.schema.json#/$defs/PlanReadiness"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/geometry-plan.schema.json#/$defs/PlanDiagnostic"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "configuration": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/geometry-plan.schema.json#/$defs/PlanValidationRecord"
+          }
+        },
+        "details": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonObject"
+        },
+        "policyCoverage": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/geometry-plan.schema.json#/$defs/PlanPolicyCoverage"
+          }
+        }
+      },
+      "required": ["configuration", "records", "details", "policyCoverage"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "engineVersion",
+    "identity",
+    "readiness",
+    "diagnostics",
+    "validation"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

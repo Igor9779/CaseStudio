@@ -1,0 +1,2156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/geometry-plan.schema.json",
+  "title": "GeometryPlan",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "GeometryPlan"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "engineVersion": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "identity": {
+      "$ref": "#/$defs/PlanIdentity"
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "profileRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+        },
+        "templateRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+        },
+        "catalogRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+        },
+        "calculationPolicy": {
+          "$ref": "https://schemas.casestudio.local/v1/geometry-calculation-request.schema.json#/$defs/CalculationPolicy"
+        },
+        "validationPolicy": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+        },
+        "configurationSha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "profileRef",
+        "templateRef",
+        "catalogRef",
+        "calculationPolicy",
+        "validationPolicy",
+        "configurationSha256"
+      ],
+      "additionalProperties": false
+    },
+    "resolvedConfiguration": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/PlanValue"
+              }
+            },
+            "strategies": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "capabilities": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "synthetic": {
+              "type": "boolean"
+            },
+            "features": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "constraints": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              }
+            }
+          },
+          "required": [
+            "values",
+            "strategies",
+            "capabilities",
+            "synthetic",
+            "features",
+            "constraints"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "const": "phoneProfile"
+        },
+        "length": {
+          "const": "mm"
+        },
+        "angle": {
+          "const": "rad"
+        },
+        "rearGlassZ": {
+          "const": 0
+        },
+        "outwardDepthSign": {
+          "const": -1
+        },
+        "axes": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "z": {
+              "type": "string"
+            }
+          },
+          "required": ["x", "y", "z"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["frame", "length", "angle", "rearGlassZ", "outwardDepthSign", "axes"],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanProvenanceSource"
+          }
+        },
+        "tolerance": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+          }
+        },
+        "archivedBinding": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drawing": {
+          "$ref": "#/$defs/PlanDrawingEvidence"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/phone-profile.schema.json#/$defs/Evidence"
+          }
+        }
+      },
+      "required": ["sources", "tolerance", "archivedBinding", "drawing", "evidence"],
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanComponent"
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanGeometryObject"
+          }
+        },
+        "body": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanBodyGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "magSafe": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanMagSafeGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "camera": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanCameraGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanMaterialLayer"
+          }
+        }
+      },
+      "required": ["objects", "body", "magSafe", "camera", "materials"],
+      "additionalProperties": false
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanOperation"
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanMeasurement"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "configuration": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanValidationRecord"
+          }
+        },
+        "details": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonObject"
+        },
+        "policyCoverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanPolicyCoverage"
+          }
+        }
+      },
+      "required": ["configuration", "records", "details", "policyCoverage"],
+      "additionalProperties": false
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanDiagnostic"
+      }
+    },
+    "readiness": {
+      "$ref": "#/$defs/PlanReadiness"
+    },
+    "exportIntent": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanExportIntent"
+      }
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanStage"
+      }
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "engineVersion",
+    "identity",
+    "input",
+    "resolvedConfiguration",
+    "coordinateSystem",
+    "provenance",
+    "components",
+    "geometry",
+    "operations",
+    "measurements",
+    "validation",
+    "diagnostics",
+    "readiness",
+    "exportIntent",
+    "stages"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "PlanLine": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "line"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            },
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            },
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+            }
+          ]
+        }
+      },
+      "required": ["kind", "start", "end"],
+      "additionalProperties": false
+    },
+    "PlanArc": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "arc"
+        },
+        "center": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+        },
+        "radiusMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+        },
+        "startRad": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "sweepRad": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        }
+      },
+      "required": ["kind", "center", "radiusMm", "startRad", "sweepRad"],
+      "additionalProperties": false
+    },
+    "PlanBezier": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "cubicBezier"
+        },
+        "controlPoints": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+              },
+              {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+              }
+            ]
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": ["kind", "controlPoints"],
+      "additionalProperties": false
+    },
+    "PlanContour": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "contour"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/PlanLine"
+              },
+              {
+                "$ref": "#/$defs/PlanArc"
+              },
+              {
+                "$ref": "#/$defs/PlanBezier"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": ["kind", "segments", "closed"],
+      "additionalProperties": false
+    },
+    "PlanOffset": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "normalOffset"
+        },
+        "baseRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "distanceMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "minimumSpeedFactor": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        }
+      },
+      "required": ["kind", "baseRef", "distanceMm", "minimumSpeedFactor"],
+      "additionalProperties": false
+    },
+    "PlanPlane": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "plane"
+        },
+        "origin": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+        },
+        "normal": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+        }
+      },
+      "required": ["kind", "origin", "normal"],
+      "additionalProperties": false
+    },
+    "PlanSection": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "section"
+        },
+        "contourRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "planeRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "offsetMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        }
+      },
+      "required": ["kind", "contourRef", "planeRef", "offsetMm"],
+      "additionalProperties": false
+    },
+    "PlanSpatial": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "stationProfile"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "law": {
+          "enum": ["undefined", "periodicUniformCubic"]
+        },
+        "stations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "anchor": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+              },
+              "normal": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+              }
+            },
+            "required": ["anchor", "normal"],
+            "additionalProperties": false
+          },
+          "minItems": 2
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sectionRef": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+                },
+                "minItems": 2
+              }
+            },
+            "required": ["sectionRef", "points"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": ["kind", "closed", "law", "stations", "sections"],
+      "additionalProperties": false
+    },
+    "PlanBounds": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "bounds"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            },
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+            }
+          ]
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+            },
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point3"
+            }
+          ]
+        }
+      },
+      "required": ["kind", "minimum", "maximum"],
+      "additionalProperties": false
+    },
+    "PlanGuide": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "guide"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/PlanLine"
+              },
+              {
+                "$ref": "#/$defs/PlanArc"
+              },
+              {
+                "$ref": "#/$defs/PlanBezier"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": ["kind", "segments", "closed"],
+      "additionalProperties": false
+    },
+    "PlanBend": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "transitionProfile"
+        },
+        "side": {
+          "enum": ["left", "right", "bottom"]
+        },
+        "longitudinalRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "upperToolRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "innerRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "transverse": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stationMm": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "radialRadiusMm": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "verticalRadiusMm": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "curveRef": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "toolRef": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              }
+            },
+            "required": ["stationMm", "radialRadiusMm", "verticalRadiusMm", "curveRef", "toolRef"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "supportToolRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "side",
+        "longitudinalRef",
+        "upperToolRef",
+        "innerRef",
+        "transverse",
+        "supportToolRef"
+      ],
+      "additionalProperties": false
+    },
+    "PlanSweep": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ruledSurface"
+        },
+        "apertureRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "stationProfileRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "rails": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "heightLaw": {
+          "$ref": "#/$defs/PlanHeightLaw"
+        },
+        "bevelLaw": {
+          "$ref": "#/$defs/PlanBevelLaw"
+        },
+        "groove": {
+          "$ref": "#/$defs/PlanGrooveLaw"
+        },
+        "normalLaw": {
+          "enum": ["periodicUniformCubic", "analyticOutwardNormal"]
+        }
+      },
+      "required": [
+        "kind",
+        "apertureRef",
+        "stationProfileRef",
+        "rails",
+        "heightLaw",
+        "bevelLaw",
+        "groove",
+        "normalLaw"
+      ],
+      "additionalProperties": false
+    },
+    "PlanHeightLaw": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "minimumDepthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "maximumDepthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "perimeterMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "spanBezierDepthMm": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "controlDepthMm": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+          }
+        },
+        "flashStationsMm": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+          }
+        },
+        "protectedStationsMm": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "stationMm": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              }
+            },
+            "required": ["id", "stationMm"],
+            "additionalProperties": false
+          }
+        },
+        "lowHalfLengthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "transitionLengthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "spanLengthTablesMm": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            "minItems": 2
+          }
+        },
+        "spanStartLengthsMm": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+          }
+        }
+      },
+      "required": [
+        "source",
+        "minimumDepthMm",
+        "maximumDepthMm",
+        "perimeterMm",
+        "spanBezierDepthMm",
+        "controlDepthMm",
+        "flashStationsMm",
+        "protectedStationsMm",
+        "lowHalfLengthMm",
+        "transitionLengthMm",
+        "spanLengthTablesMm",
+        "spanStartLengthsMm"
+      ],
+      "additionalProperties": false
+    },
+    "PlanBevelLaw": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": ["disabled", "width", "angle"]
+        },
+        "startDepthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "slope": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "constantWidthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "maximumWidthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "outsideRimOffsetMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        }
+      },
+      "required": [
+        "mode",
+        "startDepthMm",
+        "slope",
+        "constantWidthMm",
+        "maximumWidthMm",
+        "outsideRimOffsetMm"
+      ],
+      "additionalProperties": false
+    },
+    "PlanGrooveLaw": {
+      "type": "object",
+      "properties": {
+        "innerBottomDepthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "upperContactDepthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "lowerContactDepthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "rootOffsetMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "flangeOffsetMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "seatOffsetMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "outerShoulderDepthMm": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "innerBottomDepthMm",
+        "upperContactDepthMm",
+        "lowerContactDepthMm",
+        "rootOffsetMm",
+        "flangeOffsetMm",
+        "seatOffsetMm",
+        "outerShoulderDepthMm"
+      ],
+      "additionalProperties": false
+    },
+    "PlanGeometryObject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "frame": {
+          "enum": [
+            "phoneXY",
+            "phoneXYZ",
+            "openingLongitudinalZ",
+            "openingRadialZ",
+            "factoryXZ",
+            "factoryYZ"
+          ]
+        },
+        "quality": {
+          "enum": ["analytic", "parametric", "approximation", "stations", "bound", "sampled"]
+        },
+        "origin": {
+          "enum": ["profile", "calculated", "archived", "mixed"]
+        },
+        "errorMm": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shape": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PlanContour"
+            },
+            {
+              "$ref": "#/$defs/PlanOffset"
+            },
+            {
+              "$ref": "#/$defs/PlanPlane"
+            },
+            {
+              "$ref": "#/$defs/PlanSection"
+            },
+            {
+              "$ref": "#/$defs/PlanSpatial"
+            },
+            {
+              "$ref": "#/$defs/PlanBounds"
+            },
+            {
+              "$ref": "#/$defs/PlanGuide"
+            },
+            {
+              "$ref": "#/$defs/PlanBend"
+            },
+            {
+              "$ref": "#/$defs/PlanSweep"
+            }
+          ]
+        }
+      },
+      "required": ["id", "frame", "quality", "origin", "errorMm", "evidenceRefs", "shape"],
+      "additionalProperties": false
+    },
+    "PlanValue": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "manufacturer",
+            "catalogDefault",
+            "templateDefault",
+            "engineeringDefault",
+            "engineeringTrial",
+            "derived",
+            "internal",
+            "constraint",
+            "unsupported",
+            "archived",
+            "user"
+          ]
+        },
+        "sourceRef": {
+          "type": "string"
+        },
+        "value": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+        },
+        "support": {
+          "type": "string"
+        },
+        "readOnly": {
+          "const": true
+        },
+        "applicable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "affectedComponents": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "affectedStages": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Unit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonObject"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trialEditable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "sourceRef",
+        "support",
+        "readOnly",
+        "applicable",
+        "available",
+        "dependencies",
+        "affectedComponents",
+        "affectedStages",
+        "unit",
+        "limits",
+        "trialEditable"
+      ],
+      "additionalProperties": false
+    },
+    "PlanMeasurement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "value": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "unit": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Unit"
+        },
+        "componentRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "method": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "source": {
+          "enum": ["calculated", "archived", "manufacturer", "engineering"]
+        },
+        "confidence": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Confidence"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometryRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "value",
+        "unit",
+        "componentRef",
+        "method",
+        "source",
+        "confidence",
+        "error",
+        "geometryRefs",
+        "evidenceRefs"
+      ],
+      "additionalProperties": false
+    },
+    "PlanComponent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "kind": {
+          "enum": [
+            "physicalPart",
+            "finishMaterial",
+            "purchasedComponent",
+            "referenceGeometry",
+            "constructionGeometry",
+            "cutPattern"
+          ]
+        },
+        "purpose": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "geometryRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "measurementRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "checkRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "buildStatus": {
+          "enum": ["planned", "unresolved", "disabled", "referenceOnly"]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "purpose",
+        "material",
+        "enabled",
+        "geometryRefs",
+        "dependencies",
+        "measurementRefs",
+        "checkRefs",
+        "limitations",
+        "buildStatus"
+      ],
+      "additionalProperties": false
+    },
+    "PlanOperation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "kind": {
+          "enum": [
+            "createComponent",
+            "createPlane",
+            "sketchContour",
+            "createGuide",
+            "extrude",
+            "loft",
+            "cut",
+            "formFunctionalOpening",
+            "formMagneticPocket",
+            "formCameraFrame",
+            "formRetentionGroove",
+            "formFinishOpening"
+          ]
+        },
+        "componentRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "geometryRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "resultKind": {
+          "enum": [
+            "component",
+            "plane",
+            "sketch",
+            "guide",
+            "tool",
+            "bodyFeature",
+            "surface",
+            "outline"
+          ]
+        },
+        "status": {
+          "enum": ["planned", "unresolved"]
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "nativeChecks": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "componentRef",
+        "geometryRefs",
+        "dependsOn",
+        "resultKind",
+        "status",
+        "preconditions",
+        "nativeChecks",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "PlanEngineeringEvidence": {
+      "type": "object",
+      "properties": {
+        "configuration": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "inconclusive",
+            "notRun",
+            "notApplicable",
+            "warning",
+            "unsupported"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "numericalError": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "criticalXYZmm": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relatedParameters": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "followup": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "criticalSurface": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonObject"
+        }
+      },
+      "required": [
+        "configuration",
+        "status",
+        "method",
+        "confidence",
+        "numericalError",
+        "criticalXYZmm",
+        "sources",
+        "relatedParameters",
+        "followup",
+        "mandatory"
+      ],
+      "additionalProperties": false
+    },
+    "PlanValidationRecord": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "https://schemas.casestudio.local/v1/validation-result.schema.json"
+        },
+        "evidence": {
+          "$ref": "#/$defs/PlanEngineeringEvidence"
+        },
+        "domain": {
+          "enum": [
+            "geometry",
+            "optical",
+            "mechanical",
+            "spatialThickness",
+            "keepout",
+            "magSafe",
+            "manufacturing",
+            "nativeCAD",
+            "physical",
+            "rf"
+          ]
+        },
+        "componentRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "geometryRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "measurementRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "parameterRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "result",
+        "evidence",
+        "domain",
+        "componentRefs",
+        "geometryRefs",
+        "measurementRefs",
+        "parameterRefs"
+      ],
+      "additionalProperties": false
+    },
+    "PlanDiagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "category": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "severity": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Severity"
+        },
+        "messageKey": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "arguments": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonObject"
+        },
+        "parameterRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "componentRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "measured": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Unit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "followup": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "category",
+        "severity",
+        "messageKey",
+        "arguments",
+        "parameterRefs",
+        "componentRefs",
+        "measured",
+        "limit",
+        "unit",
+        "reason",
+        "direction",
+        "followup"
+      ],
+      "additionalProperties": false
+    },
+    "PlanMaterialLayer": {
+      "type": "object",
+      "properties": {
+        "componentRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "kind": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "thicknessMm": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/NonnegativeNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "innerZMm": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outerZMm": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applicability": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "geometryRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "affectsComponents": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "sourceRef": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "componentRef",
+        "kind",
+        "enabled",
+        "thicknessMm",
+        "innerZMm",
+        "outerZMm",
+        "applicability",
+        "geometryRefs",
+        "affectsComponents",
+        "sourceRef"
+      ],
+      "additionalProperties": false
+    },
+    "PlanStage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "status": {
+          "enum": ["complete", "failed", "skipped", "disabled"]
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "diagnosticCodes": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["id", "status", "dependsOn", "diagnosticCodes"],
+      "additionalProperties": false
+    },
+    "PlanIdentity": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "case-studio-binary64-v1"
+        },
+        "inputSha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        },
+        "resultSha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        }
+      },
+      "required": ["algorithm", "inputSha256", "resultSha256"],
+      "additionalProperties": false
+    },
+    "GeometryPlanRef": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "engineVersion": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+        },
+        "inputSha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        },
+        "resultSha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        }
+      },
+      "required": ["schemaVersion", "engineVersion", "inputSha256", "resultSha256"],
+      "additionalProperties": false
+    },
+    "PlanProvenanceSource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "kind": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "sha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        },
+        "path": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/RelativePath"
+        }
+      },
+      "required": ["id", "kind", "sha256"],
+      "additionalProperties": false
+    },
+    "PlanReadiness": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "enum": ["pass", "fail", "inconclusive", "blocked", "notRun", "eligible", "pending"]
+        },
+        "engineering": {
+          "enum": ["pass", "fail", "inconclusive", "blocked", "notRun", "eligible", "pending"]
+        },
+        "experimental": {
+          "enum": ["pass", "fail", "inconclusive", "blocked", "notRun", "eligible", "pending"]
+        },
+        "nativeCAD": {
+          "enum": ["pass", "fail", "inconclusive", "blocked", "notRun", "eligible", "pending"]
+        },
+        "physical": {
+          "enum": ["pass", "fail", "inconclusive", "blocked", "notRun", "eligible", "pending"]
+        },
+        "production": {
+          "enum": ["pass", "fail", "inconclusive", "blocked", "notRun", "eligible", "pending"]
+        },
+        "calculation": {
+          "enum": ["complete", "partial", "failed"]
+        },
+        "completeness": {
+          "enum": ["complete", "partial", "unavailable"]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "externalChecks": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "geometry",
+        "engineering",
+        "experimental",
+        "nativeCAD",
+        "physical",
+        "production",
+        "calculation",
+        "completeness",
+        "reasons",
+        "externalChecks"
+      ],
+      "additionalProperties": false
+    },
+    "PlanBodyGeometry": {
+      "type": "object",
+      "properties": {
+        "phoneOutlineRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "cavityRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "outerRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "screenOpeningRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "boundsRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "profileRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "supportRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "factorySectionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanFunctionalOpening"
+          }
+        },
+        "cameraCutRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "phoneOutlineRef",
+        "cavityRef",
+        "outerRef",
+        "screenOpeningRef",
+        "boundsRef",
+        "profileRefs",
+        "supportRefs",
+        "factorySectionRefs",
+        "openings",
+        "cameraCutRefs",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "PlanFunctionalOpening": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "side": {
+          "enum": ["left", "right", "bottom"]
+        },
+        "transitionRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "footprintRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "supportFootprintRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lowMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "highMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "startMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "endMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "lipZMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "floorZMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "cutDepthMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "toolOutwardMm": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+        },
+        "access": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "role": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+              },
+              "lowMm": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "highMm": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "bottomZMm": {
+                "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/FiniteNumber"
+              },
+              "evidenceRef": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "role", "lowMm", "highMm", "bottomZMm", "evidenceRef"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "side",
+        "transitionRef",
+        "footprintRef",
+        "supportFootprintRef",
+        "lowMm",
+        "highMm",
+        "startMm",
+        "endMm",
+        "lipZMm",
+        "floorZMm",
+        "cutDepthMm",
+        "toolOutwardMm",
+        "access"
+      ],
+      "additionalProperties": false
+    },
+    "PlanMagSafeGeometry": {
+      "type": "object",
+      "properties": {
+        "ringRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "alignmentRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "center": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+        },
+        "alignmentCenter": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Point2"
+        },
+        "facePlaneRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "floorPlaneRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "centerStatus": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ringRefs",
+        "alignmentRefs",
+        "center",
+        "alignmentCenter",
+        "facePlaneRef",
+        "floorPlaneRef",
+        "centerStatus"
+      ],
+      "additionalProperties": false
+    },
+    "PlanCameraGeometry": {
+      "type": "object",
+      "properties": {
+        "requested": {
+          "type": "string"
+        },
+        "strategy": {
+          "enum": ["asymmetric", "roundedRectangle"]
+        },
+        "reason": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "apertureRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "sectionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "stationProfileRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "frameSurfaceRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frameOuterRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frameRailRoles": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "leatherOpeningRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outerAdhesiveOpeningRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "liningOpeningRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "localLiningTrim": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "archivedConfiguration": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "requested",
+        "strategy",
+        "reason",
+        "apertureRef",
+        "sectionRefs",
+        "stationProfileRef",
+        "frameSurfaceRef",
+        "frameOuterRef",
+        "frameRailRoles",
+        "leatherOpeningRef",
+        "outerAdhesiveOpeningRef",
+        "liningOpeningRef",
+        "localLiningTrim",
+        "archivedConfiguration",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "PlanExportIntent": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "https://schemas.casestudio.local/v1/geometry-calculation-request.schema.json#/$defs/PlanExportTarget"
+        },
+        "state": {
+          "enum": ["availableAsJson", "planned", "blocked"]
+        },
+        "reason": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        }
+      },
+      "required": ["target", "state", "reason"],
+      "additionalProperties": false
+    },
+    "PlanDrawingEvidence": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": ["verified", "unavailable", "mismatch", "notApplicable"]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["status", "sha256"],
+      "additionalProperties": false
+    },
+    "PlanPolicyCoverage": {
+      "type": "object",
+      "properties": {
+        "checkId": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "category": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/EngineeringCategory"
+        },
+        "findingRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["checkId", "category", "findingRefs"],
+      "additionalProperties": false
+    }
+  }
+}

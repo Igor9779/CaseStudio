@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -24,6 +24,9 @@ const targets = {
   engineeringGeometry: ["-S", "-m", "unittest", "discover", "-s", "tests/engineering_python", "-v"],
   engineeringParity: ["-S", "tests/engineering_python/parity.py"],
   engineeringScenarios: ["tests/engineering_python/scenarios.py"],
+  geometryPlan: ["-m", "geometry_plan"],
+  geometryPlanTests: ["-m", "unittest", "discover", "-s", "tests/geometry_plan_python", "-v"],
+  geometryPlanScenarios: ["tests/geometry_plan_python/scenarios.py"],
   engineeringRegression: ["-S", "tests/engineering_python/regression_d.py"],
 };
 const selected = process.argv[2];
@@ -34,6 +37,15 @@ const local = join(root, windows ? ".venv/Scripts/python.exe" : ".venv/bin/pytho
 const python = process.env.PYTHON ?? (existsSync(local) ? local : windows ? "python" : "python3");
 const run = spawnSync(python, [...targets[selected], ...process.argv.slice(3)], {
   cwd: root,
+  env:
+    selected === "geometryPlan"
+      ? {
+          ...process.env,
+          PYTHONPATH: [join(root, "cad-engine"), process.env.PYTHONPATH]
+            .filter(Boolean)
+            .join(delimiter),
+        }
+      : process.env,
   encoding: "utf8",
   stdio: "inherit",
 });

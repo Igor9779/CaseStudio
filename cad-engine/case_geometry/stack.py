@@ -52,6 +52,7 @@ def plan_stack(body, b, m, limits, relief):
     if -inner_z <= limits.legacy_coordinate_mm:
         raise GeometryError("stack.glass", "The inner finish reaches the nominal rear glass.")
     if -outer_z > limits.maximum_rear_envelope+limits.legacy_coordinate_mm:
-        raise GeometryError("stack.envelope", "Rear cover stack exceeds its authorized envelope.")
+        raise GeometryError("stack.envelope", "Rear cover stack exceeds its authorized envelope.",
+                            measured=-outer_z, limit=limits.maximum_rear_envelope, unit="mm")
     return StackPlan(nominal,local,air,outer_z,inner_z,-inner_z,air if local else None,
                      nominal.tpu+nominal.outer_finish,-outer_z)

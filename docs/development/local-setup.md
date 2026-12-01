@@ -33,3 +33,22 @@ npm run check
 ```
 
 После изменения схем сначала обновите генерацию, затем проверяйте типы и оба валидатора. Новые общие случаи помещайте в `tests/contracts/fixtures/cases.json`. Сценарии содержат валидные документы, отклоняемые изменения полей и варианты переопределений с ожидаемыми кодами и путями ошибок.
+
+## GeometryPlan
+
+CLI требует Python с `cad-engine/requirements-contracts.txt`. При наличии зависимостей `analysis/requirements-analysis.txt` и локального проверенного PDF доступны проверки исходного чертежа. Самостоятельные математические модули и их тесты сохраняют запуск через `python -S`.
+
+```sh
+npm run --silent geometry-plan -- --describe
+npm run --silent geometry-plan -- docs/architecture/examples/geometry-request.json --output /tmp/case-geometry.json
+npm run --silent geometry-plan -- - < docs/architecture/examples/geometry-request.json
+npm run --silent geometry-plan -- docs/architecture/examples/geometry-request-partial.json --diagnostics-only
+npm run geometry-plan:check
+npm run --silent geometry-plan:scenarios -- --jobs 4
+npm run build
+node scripts/check-geometry-plan.mjs /tmp/case-geometry.json
+```
+
+Прямой запуск из корня использует `PYTHONPATH=cad-engine .venv/bin/python -m geometry_plan` с теми же аргументами. `--output` атомарно записывает результат по явно выбранному пути. Без аргумента результат поступает в stdout. Код 0 означает корректный JSON-результат, в том числе при инженерном отказе. Код 2 сопровождает ошибку запроса, код 3 — техническую ошибку. Сообщение об ошибке записывается в stderr.
+
+[Номинальный запрос](../architecture/examples/geometry-request.json), [пробный запрос с ошибкой геометрии](../architecture/examples/geometry-request-partial.json), [результат диагностики](../architecture/examples/geometry-diagnostic-result.json).

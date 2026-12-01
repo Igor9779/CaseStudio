@@ -32,21 +32,32 @@ def verify_local_drawing(ref, root):
 def calculate_reference_engineering(*, inputs=EngineeringInputs(), root=ROOT, **frame_changes):
     root = Path(root).resolve()
     ref = load_reference(root)
+    build = calculate_reference_frame(root=root, **frame_changes)
+    return evaluate_reference_engineering(ref, build, root=root, inputs=inputs)
+
+
+def reference_drawing_evidence(ref, root):
     try:
         verified = verify_local_drawing(ref, root)
         drawing = verified
-    except (FileNotFoundError, ImportError) as error:
+    except (FileNotFoundError, ImportError):
         verified = None
-        drawing = {"status": "inconclusive", "reason": str(error)}
-    build = calculate_reference_frame(root=root, **frame_changes)
+        drawing = {"status": "inconclusive", "reason": "engineering.drawingUnavailable"}
+    return verified is not None, drawing
+
+
+def evaluate_reference_engineering(ref, build, *, root=ROOT, inputs=EngineeringInputs(), configuration=None,
+                                   drawing_evidence=None):
+    """Apply the shared evidence policy to a previously calculated assembly."""
+    verified, drawing = reference_drawing_evidence(ref, root) if drawing_evidence is None else drawing_evidence
     exception = None
-    if verified is not None and build.ok and build.plan.camera.archived_configuration and build.plan.keepout_exception:
+    if verified and build.ok and build.plan.camera.archived_configuration and build.plan.keepout_exception:
         archived = ref.configuration["reference"]
         check = next(row for row in archived["checks"] if row["checkId"] == "keepout.dielectricThickness")
         if (build.plan.camera.archived_configuration == f"{archived['id']}@{archived['revision']}" and
                 build.plan.keepout_exception == check["exception"]["id"]):
             exception = check["exception"]
-    report = _validate(ref.profile, build, None, inputs, verified is not None, exception)
+    report = _validate(ref.profile, build, configuration, inputs, verified, exception)
     report.details["drawing"] = drawing
     if exception is not None:
         report.details["archivedKeepout"] = {

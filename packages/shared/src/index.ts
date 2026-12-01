@@ -339,3 +339,6 @@ export function validateConfiguration(
   }
   return issues.length ? { ok: false, issues } : config;
 }
+
+export { canonicalGeometryText } from "./canonical.js";
+export { geometryPlanParameterImpact, geometryPlanReference } from "./geometry-plan.js";

@@ -80,3 +80,7 @@
 ```
 
 Границы миграции и имена каталогов описаны в [дорожной карте](migration-roadmap.md).
+
+## Единый математический план
+
+`CaseConfiguration → GeometryCalculationRequest → GeometryPlan → BuildRequest → Native CAD → BuildResult`. Локальная CLI отдаёт манифест, план и диагностику. Ссылка в BuildRequest закрепляет вход и рассчитанную геометрию. Native CAD и Export получают собственные результаты после выполнения. [GeometryPlan](geometry-plan.md), [Calculation Pipeline](calculation-pipeline.md), [контракт Phase 3](frontend-integration-contract.md).

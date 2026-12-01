@@ -16,22 +16,30 @@ class Layer:
     aperture: Contour
 
 
-def material_layers(plan, body):
-    floor, rear = -body.body.floor_z, -body.body.rear_z
-    m = body.materials.nominal
-    openings = plan.openings
-    result = [Layer("tpu", floor, rear, openings.tpu_inner.contour)]
+def stack_intervals(body, stack):
+    """Positive outward-depth intervals, shared by validation and serialization."""
+    floor, rear = -body.floor_z, -body.rear_z
+    m = stack.nominal
+    intervals = {"tpu":(floor,rear)}
     if m.outer_adhesive:
-        result.append(Layer("outer-adhesive", rear, rear+m.outer_adhesive, openings.outer_adhesive.contour))
+        intervals["outer-adhesive"] = (rear,rear + m.outer_adhesive)
     if m.leather:
-        low = rear+m.outer_adhesive
-        result.append(Layer("leather", low, low+m.leather, openings.leather.contour))
+        low = rear + m.outer_adhesive
+        intervals["leather"] = (low,low + m.leather)
     if m.inner_adhesive:
-        result.append(Layer("inner-adhesive", floor-m.inner_adhesive, floor, openings.lining.contour))
+        intervals["inner-adhesive"] = (floor - m.inner_adhesive,floor)
     if m.lining:
-        high = floor-m.inner_adhesive
-        result.append(Layer("lining", high-m.lining, high, openings.lining.contour))
-    return tuple(result)
+        high = floor - m.inner_adhesive
+        intervals["lining"] = (high - m.lining,high)
+    return intervals
+
+
+def material_layers(plan, body):
+    openings = plan.openings
+    sections = {"tpu":openings.tpu_inner,"outer-adhesive":openings.outer_adhesive,
+                "leather":openings.leather,"inner-adhesive":openings.lining,"lining":openings.lining}
+    return tuple(Layer(role,low,high,sections[role].contour)
+                 for role,(low,high) in stack_intervals(body.body,body.materials).items())
 
 
 def _point_speed(piece):

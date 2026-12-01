@@ -60,6 +60,7 @@ class FrameCalculation:
     plan: CameraFramePlan | None
     errors: tuple[GeometryDiagnostic, ...] = ()
     warnings: tuple[GeometryDiagnostic, ...] = ()
+    partial_camera: CameraPlan | None = None
 
     @property
     def ok(self) -> bool:
@@ -87,6 +88,7 @@ def calculate_camera_frame(
 def _calculate_frame(phone, template, configuration, body, limits, camera, offsets, frame,
                      preset, plateau_radius, *, archive=None):
     warnings = ()
+    plan = None
     try:
         if not isinstance(frame, FrameInputs) or type(frame.enabled) is not bool or type(frame.local_lining_trim) is not bool:
             raise GeometryError("frame.inputs", "Provide typed frame controls and Boolean enable flags.")
@@ -149,4 +151,4 @@ def _calculate_frame(phone, template, configuration, body, limits, camera, offse
         return FrameCalculation(CameraFramePlan(plan, openings, sweep, thickness, shell, plan.checks + checks, body),
                                 warnings=warnings)
     except GeometryError as error:
-        return FrameCalculation(None, (error.diagnostic,), warnings)
+        return FrameCalculation(None, (error.diagnostic,), warnings, plan)

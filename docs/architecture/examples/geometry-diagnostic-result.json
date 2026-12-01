@@ -1,0 +1,445 @@
+{
+  "type": "GeometryPlanDiagnostics",
+  "schemaVersion": "1.0.0",
+  "engineVersion": "1.0.0",
+  "identity": {
+    "algorithm": "case-studio-binary64-v1",
+    "inputSha256": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+    "resultSha256": "d7db09a576c6dc61135946ce69336768c0f390ab6aeb6916f01dd9520b22c534"
+  },
+  "validation": {
+    "configuration": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+    "records": [
+      {
+        "result": {
+          "type": "ValidationResult",
+          "schemaVersion": "1.0.0",
+          "checkId": "engineering.geometry",
+          "stage": "mathematics",
+          "category": "geometry",
+          "status": "fail",
+          "severity": "error",
+          "policyOutcome": "blocked",
+          "partRoles": [],
+          "evidenceRefs": [],
+          "diagnostic": {
+            "code": "engineering.geometry",
+            "message": "Base geometry prevented assembly planning.",
+            "stage": "mathematics",
+            "retryable": false
+          }
+        },
+        "evidence": {
+          "configuration": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+          "status": "fail",
+          "method": "bodyAndCameraPlanning",
+          "confidence": "engineeringBound",
+          "numericalError": null,
+          "criticalXYZmm": null,
+          "sources": [],
+          "relatedParameters": [],
+          "followup": [],
+          "mandatory": true
+        },
+        "domain": "geometry",
+        "componentRefs": [],
+        "geometryRefs": [],
+        "parameterRefs": [],
+        "measurementRefs": []
+      },
+      {
+        "result": {
+          "type": "ValidationResult",
+          "schemaVersion": "1.0.0",
+          "checkId": "geometry.failure-1",
+          "stage": "mathematics",
+          "category": "geometry",
+          "status": "fail",
+          "severity": "error",
+          "policyOutcome": "blocked",
+          "partRoles": [],
+          "evidenceRefs": [],
+          "diagnostic": {
+            "code": "geometry.failure-1",
+            "message": "Wall or rear panel is below the minimum web.",
+            "stage": "mathematics",
+            "retryable": false
+          }
+        },
+        "evidence": {
+          "configuration": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+          "status": "fail",
+          "method": "body.thickness",
+          "confidence": "engineeringBound",
+          "numericalError": null,
+          "criticalXYZmm": null,
+          "sources": [],
+          "relatedParameters": [],
+          "followup": [],
+          "mandatory": true
+        },
+        "domain": "geometry",
+        "componentRefs": [],
+        "geometryRefs": [],
+        "parameterRefs": [],
+        "measurementRefs": []
+      },
+      {
+        "result": {
+          "type": "ValidationResult",
+          "schemaVersion": "1.0.0",
+          "checkId": "optics.not-run",
+          "stage": "mathematics",
+          "category": "opticalClearance",
+          "status": "notRun",
+          "severity": "info",
+          "policyOutcome": "notEvaluated",
+          "partRoles": [],
+          "evidenceRefs": [],
+          "diagnostic": {
+            "code": "optics.not-run",
+            "message": "No calculated geometry is available.",
+            "stage": "mathematics",
+            "retryable": false
+          }
+        },
+        "evidence": {
+          "configuration": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+          "status": "notRun",
+          "method": "missingGeometry",
+          "confidence": "unknown",
+          "numericalError": null,
+          "criticalXYZmm": null,
+          "sources": [],
+          "relatedParameters": [],
+          "followup": [],
+          "mandatory": true
+        },
+        "domain": "optical",
+        "componentRefs": [],
+        "geometryRefs": [],
+        "parameterRefs": [],
+        "measurementRefs": []
+      },
+      {
+        "result": {
+          "type": "ValidationResult",
+          "schemaVersion": "1.0.0",
+          "checkId": "mechanics.not-run",
+          "stage": "mathematics",
+          "category": "geometry",
+          "status": "notRun",
+          "severity": "info",
+          "policyOutcome": "notEvaluated",
+          "partRoles": [],
+          "evidenceRefs": [],
+          "diagnostic": {
+            "code": "mechanics.not-run",
+            "message": "No calculated geometry is available.",
+            "stage": "mathematics",
+            "retryable": false
+          }
+        },
+        "evidence": {
+          "configuration": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+          "status": "notRun",
+          "method": "missingGeometry",
+          "confidence": "unknown",
+          "numericalError": null,
+          "criticalXYZmm": null,
+          "sources": [],
+          "relatedParameters": [],
+          "followup": [],
+          "mandatory": true
+        },
+        "domain": "mechanical",
+        "componentRefs": [],
+        "geometryRefs": [],
+        "parameterRefs": [],
+        "measurementRefs": []
+      },
+      {
+        "result": {
+          "type": "ValidationResult",
+          "schemaVersion": "1.0.0",
+          "checkId": "thickness.not-run",
+          "stage": "mathematics",
+          "category": "geometry",
+          "status": "notRun",
+          "severity": "info",
+          "policyOutcome": "notEvaluated",
+          "partRoles": [],
+          "evidenceRefs": [],
+          "diagnostic": {
+            "code": "thickness.not-run",
+            "message": "No calculated geometry is available.",
+            "stage": "mathematics",
+            "retryable": false
+          }
+        },
+        "evidence": {
+          "configuration": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+          "status": "notRun",
+          "method": "missingGeometry",
+          "confidence": "unknown",
+          "numericalError": null,
+          "criticalXYZmm": null,
+          "sources": [],
+          "relatedParameters": [],
+          "followup": [],
+          "mandatory": true
+        },
+        "domain": "spatialThickness",
+        "componentRefs": [],
+        "geometryRefs": [],
+        "parameterRefs": [],
+        "measurementRefs": []
+      },
+      {
+        "result": {
+          "type": "ValidationResult",
+          "schemaVersion": "1.0.0",
+          "checkId": "keepout.not-run",
+          "stage": "mathematics",
+          "category": "keepoutCompliance",
+          "status": "notRun",
+          "severity": "info",
+          "policyOutcome": "notEvaluated",
+          "partRoles": [],
+          "evidenceRefs": [],
+          "diagnostic": {
+            "code": "keepout.not-run",
+            "message": "No calculated geometry is available.",
+            "stage": "mathematics",
+            "retryable": false
+          }
+        },
+        "evidence": {
+          "configuration": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+          "status": "notRun",
+          "method": "missingGeometry",
+          "confidence": "unknown",
+          "numericalError": null,
+          "criticalXYZmm": null,
+          "sources": [],
+          "relatedParameters": [],
+          "followup": [],
+          "mandatory": true
+        },
+        "domain": "keepout",
+        "componentRefs": [],
+        "geometryRefs": [],
+        "parameterRefs": [],
+        "measurementRefs": []
+      },
+      {
+        "result": {
+          "type": "ValidationResult",
+          "schemaVersion": "1.0.0",
+          "checkId": "manufacturing.not-run",
+          "stage": "mathematics",
+          "category": "manufacturing",
+          "status": "notRun",
+          "severity": "info",
+          "policyOutcome": "notEvaluated",
+          "partRoles": [],
+          "evidenceRefs": [],
+          "diagnostic": {
+            "code": "manufacturing.not-run",
+            "message": "No calculated geometry is available.",
+            "stage": "mathematics",
+            "retryable": false
+          }
+        },
+        "evidence": {
+          "configuration": "53c907fe744e0ad1d15fe71d2d84e7d75354fce17330ae21ec81b4c13bce9ba8",
+          "status": "notRun",
+          "method": "missingGeometry",
+          "confidence": "unknown",
+          "numericalError": null,
+          "criticalXYZmm": null,
+          "sources": [],
+          "relatedParameters": [],
+          "followup": [],
+          "mandatory": true
+        },
+        "domain": "manufacturing",
+        "componentRefs": [],
+        "geometryRefs": [],
+        "parameterRefs": [],
+        "measurementRefs": []
+      }
+    ],
+    "details": {
+      "drawing": {
+        "sha256": "61e491a19889a8ab002533480ba8b3669fcc6041760854f1bd1671e60099236f",
+        "drawn_slope_dx_dz": 1.732066646747891,
+        "shown_depth_mm": 5.977548280489821,
+        "half_angle_from_vertical_deg": 60.0
+      }
+    },
+    "policyCoverage": [
+      { "checkId": "camera.phone", "category": "geometry", "findingRefs": [] },
+      { "checkId": "camera.flash", "category": "opticalClearance", "findingRefs": [] },
+      { "checkId": "camera.fov", "category": "opticalClearance", "findingRefs": [] },
+      { "checkId": "camera.microphone", "category": "geometry", "findingRefs": [] },
+      {
+        "checkId": "camera.frame-wall",
+        "category": "geometry",
+        "findingRefs": ["thickness.not-run"]
+      },
+      { "checkId": "camera.retention", "category": "geometry", "findingRefs": [] },
+      {
+        "checkId": "camera.simple",
+        "category": "geometry",
+        "findingRefs": ["engineering.geometry"]
+      },
+      { "checkId": "camera.connectivity", "category": "geometry", "findingRefs": [] },
+      { "checkId": "camera.sidewalls", "category": "geometry", "findingRefs": [] },
+      { "checkId": "camera.magsafe", "category": "geometry", "findingRefs": [] },
+      { "checkId": "camera.lens-protection", "category": "geometry", "findingRefs": [] },
+      {
+        "checkId": "keepout.dielectricThickness",
+        "category": "keepoutCompliance",
+        "findingRefs": []
+      },
+      {
+        "checkId": "keepout.materialCompliance",
+        "category": "keepoutCompliance",
+        "findingRefs": []
+      },
+      { "checkId": "camera.tpu-thickness", "category": "geometry", "findingRefs": [] },
+      { "checkId": "camera.mating-fit", "category": "geometry", "findingRefs": [] },
+      { "checkId": "camera.mechanical-installation", "category": "physicalFit", "findingRefs": [] },
+      {
+        "checkId": "camera.printability",
+        "category": "manufacturing",
+        "findingRefs": ["manufacturing.not-run"]
+      },
+      { "checkId": "camera.sensor-access", "category": "geometry", "findingRefs": [] }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "case.trial",
+      "category": "body",
+      "severity": "warning",
+      "messageKey": "geometryPlan.case.trial",
+      "arguments": { "indices": [] },
+      "parameterRefs": [],
+      "componentRefs": ["TPU_Case"],
+      "measured": null,
+      "limit": null,
+      "unit": null,
+      "reason": "Engineering trial only. Archived assembly and optical checks do not certify the edited inputs.",
+      "direction": null,
+      "followup": []
+    },
+    {
+      "code": "case.nativeRequired",
+      "category": "body",
+      "severity": "warning",
+      "messageKey": "geometryPlan.case.nativeRequired",
+      "arguments": { "indices": [] },
+      "parameterRefs": [],
+      "componentRefs": ["TPU_Case"],
+      "measured": null,
+      "limit": null,
+      "unit": null,
+      "reason": "Native fillets, Loft topology and BRep remain unverified.",
+      "direction": null,
+      "followup": []
+    },
+    {
+      "code": "case.physicalRequired",
+      "category": "body",
+      "severity": "warning",
+      "messageKey": "geometryPlan.case.physicalRequired",
+      "arguments": { "indices": [] },
+      "parameterRefs": [],
+      "componentRefs": ["TPU_Case"],
+      "measured": null,
+      "limit": null,
+      "unit": null,
+      "reason": "Phone fit, material behavior and assembly need physical trials.",
+      "direction": null,
+      "followup": []
+    },
+    {
+      "code": "body.thickness",
+      "category": "body",
+      "severity": "error",
+      "messageKey": "geometryPlan.body.thickness",
+      "arguments": { "indices": [] },
+      "parameterRefs": [],
+      "componentRefs": ["TPU_Case"],
+      "measured": null,
+      "limit": null,
+      "unit": null,
+      "reason": "Wall or rear panel is below the minimum web.",
+      "direction": null,
+      "followup": []
+    },
+    {
+      "code": "engineering.geometry",
+      "category": "geometry",
+      "severity": "error",
+      "messageKey": "geometryPlan.engineering.geometry",
+      "arguments": {
+        "status": "fail",
+        "criticalXYZmm": null,
+        "method": "bodyAndCameraPlanning",
+        "policyOutcome": "blocked"
+      },
+      "parameterRefs": [],
+      "componentRefs": [],
+      "measured": null,
+      "limit": null,
+      "unit": null,
+      "reason": "Base geometry prevented assembly planning.",
+      "direction": null,
+      "followup": []
+    },
+    {
+      "code": "geometry.failure-1",
+      "category": "geometry",
+      "severity": "error",
+      "messageKey": "geometryPlan.geometry.failure-1",
+      "arguments": {
+        "status": "fail",
+        "criticalXYZmm": null,
+        "method": "body.thickness",
+        "policyOutcome": "blocked"
+      },
+      "parameterRefs": [],
+      "componentRefs": [],
+      "measured": null,
+      "limit": null,
+      "unit": null,
+      "reason": "Wall or rear panel is below the minimum web.",
+      "direction": null,
+      "followup": []
+    }
+  ],
+  "readiness": {
+    "calculation": "failed",
+    "completeness": "unavailable",
+    "geometry": "fail",
+    "engineering": "blocked",
+    "experimental": "blocked",
+    "nativeCAD": "blocked",
+    "physical": "notRun",
+    "production": "blocked",
+    "reasons": [
+      "engineering.geometry",
+      "geometry.failure-1",
+      "optics.not-run",
+      "mechanics.not-run",
+      "thickness.not-run",
+      "keepout.not-run",
+      "manufacturing.not-run",
+      "calculation.dependencyFailed"
+    ],
+    "externalChecks": []
+  }
+}

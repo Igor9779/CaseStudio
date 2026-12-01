@@ -30,7 +30,7 @@ class Contracts(unittest.TestCase):
 
     def test_meta_schemas_and_local_references(self):
         self.assertTrue(FIXTURES["synthetic"])
-        self.assertEqual(14, len(SCHEMAS))
+        self.assertEqual(18, len(SCHEMAS))
 
         def refs(value):
             if isinstance(value, dict):
@@ -51,8 +51,11 @@ class Contracts(unittest.TestCase):
                     self.assertIsInstance(resolver.lookup(ref).contents, (dict, bool))
 
     def test_shared_valid_payloads(self):
-        phase_2b = {"CameraStrategyRegistry", "CaseValidationPolicy"}
-        self.assertEqual(set(SCHEMAS) - ({"Common"} | phase_2b), set(FIXTURES["valid"]))
+        covered_elsewhere = {
+            "Common", "CameraStrategyRegistry", "CaseValidationPolicy", "GeometryCalculationRequest",
+            "GeometryPlan", "GeometryPlanDiagnostics", "GeometryLibraryManifest",
+        }
+        self.assertEqual(set(SCHEMAS) - covered_elsewhere, set(FIXTURES["valid"]))
         for name, value in FIXTURES["valid"].items():
             with self.subTest(contract=name):
                 self.assertEqual(validate_contract(name, value), {"ok": True, "value": value})

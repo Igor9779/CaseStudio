@@ -65,6 +65,9 @@
         "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ExperimentalException"
       },
       "uniqueItems": true
+    },
+    "geometryPlanRef": {
+      "$ref": "https://schemas.casestudio.local/v1/geometry-plan.schema.json#/$defs/GeometryPlanRef"
     }
   },
   "required": [

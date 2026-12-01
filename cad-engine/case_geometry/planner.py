@@ -41,10 +41,18 @@ class CasePlan:
 
 
 @dataclass(frozen=True, slots=True)
+class PartialCase:
+    body: BodyPlan | None
+    openings: tuple[OpeningPlan, ...] | None
+    materials: StackPlan | None
+
+
+@dataclass(frozen=True, slots=True)
 class CaseCalculation:
     plan: CasePlan | None
     errors: tuple[GeometryDiagnostic, ...] = ()
     warnings: tuple[GeometryDiagnostic, ...] = ()
+    partial: PartialCase | None = None
 
     @property
     def ok(self) -> bool:
@@ -54,7 +62,7 @@ class CaseCalculation:
 def calculate_case(
     phone_profile, case_template, configuration, nominal: CaseParameters,
     constraints: EngineeringConstraints, tolerance: TolerancePolicy = DEFAULT_TOLERANCE,
-    *, trial_changes=None, rear_protection: RearProtection | None = None,
+    *, trial_changes=None, rear_protection: RearProtection | None = None, frame_enabled: bool | None = None,
 ) -> CaseCalculation:
     """Build an offline body plan from validated versioned inputs.
 
@@ -62,6 +70,7 @@ def calculate_case(
     Engineering trials are an internal channel, preserving public read-only policy.
     """
     warnings = []
+    body = openings = stack = None
     try:
         identity, revision = phone_profile["identity"]["id"],phone_profile["profileRevision"]
         t_id, t_revision = case_template["id"],case_template["revision"]
@@ -93,12 +102,13 @@ def calculate_case(
 
         factory = read_outline(phone_profile,tolerance)
         body = build_body(factory,p.body,constraints)
-        openings = plan_openings(phone_profile,body,p.body,p.access,constraints)
+        candidates = plan_openings(phone_profile,body,p.body,p.access,constraints)
         protection = rear_protection.footprints if rear_protection else ()
         if any(box_gap(opening.bend_footprint,box) < constraints.minimum_web-constraints.legacy_coordinate_mm
-               for opening in openings for box in protection):
+               for opening in candidates for box in protection):
             raise GeometryError("access.camera", "An exterior bend conflicts with a frozen camera guard.")
-        stack = plan_stack(body,p.body,p.materials,constraints,framed)
+        openings = candidates
+        stack = plan_stack(body,p.body,p.materials,constraints,framed if frame_enabled is None else frame_enabled)
         if p.magnets.enabled and phone_profile.get("magSafe",{}).get("availability") == "absent":
             raise GeometryError("magsafe.capability", "The profile explicitly lacks this magnetic capability.")
         magnets = plan_magsafe(body,p.magnets,stack,openings,protection,constraints)
@@ -125,4 +135,4 @@ def calculate_case(
         )
         return CaseCalculation(plan,warnings=tuple(warnings))
     except GeometryError as error:
-        return CaseCalculation(None,(error.diagnostic,),tuple(warnings))
+        return CaseCalculation(None,(error.diagnostic,),tuple(warnings),PartialCase(body, openings, stack))

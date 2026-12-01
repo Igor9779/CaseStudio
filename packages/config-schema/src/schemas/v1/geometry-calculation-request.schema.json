@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/geometry-calculation-request.schema.json",
+  "title": "GeometryCalculationRequest",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "GeometryCalculationRequest"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "configuration": {
+      "$ref": "https://schemas.casestudio.local/v1/case-configuration.schema.json"
+    },
+    "calculationPolicy": {
+      "$ref": "#/$defs/CalculationPolicy"
+    },
+    "validationPolicy": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+    },
+    "exportIntent": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanExportTarget"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "configuration",
+    "calculationPolicy",
+    "validationPolicy",
+    "exportIntent"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "EngineMode": {
+      "enum": ["reference", "engineering"]
+    },
+    "CalculationPolicy": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/EngineMode"
+        },
+        "trialInputs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/JsonValue"
+          }
+        }
+      },
+      "required": ["mode"],
+      "additionalProperties": false
+    },
+    "PlanExportTarget": {
+      "oneOf": [
+        {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/ExportTarget"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "enum": ["svg", "dxf", "json"]
+            },
+            "targetRole": {
+              "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+            }
+          },
+          "required": ["format", "targetRole"],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

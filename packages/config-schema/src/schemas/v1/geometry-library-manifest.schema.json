@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/geometry-library-manifest.schema.json",
+  "title": "GeometryLibraryManifest",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "GeometryLibraryManifest"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "engineVersion": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Version"
+    },
+    "phones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanPhoneLibraryEntry"
+      }
+    },
+    "template": {
+      "$ref": "https://schemas.casestudio.local/v1/case-template.schema.json"
+    },
+    "parameterCatalog": {
+      "$ref": "https://schemas.casestudio.local/v1/parameter-catalog.schema.json"
+    },
+    "cameraCatalog": {
+      "$ref": "https://schemas.casestudio.local/v1/parameter-catalog.schema.json"
+    },
+    "strategyRegistry": {
+      "$ref": "https://schemas.casestudio.local/v1/camera-strategy-registry.schema.json"
+    },
+    "mathematicalSupport": {
+      "type": "object",
+      "properties": {
+        "strategies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "bodyParameterIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["strategies", "camera", "bodyParameterIds"],
+      "additionalProperties": false
+    },
+    "engineeringTrialInputs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+      },
+      "uniqueItems": true
+    },
+    "defaultRequest": {
+      "$ref": "https://schemas.casestudio.local/v1/geometry-calculation-request.schema.json"
+    },
+    "referenceRequest": {
+      "$ref": "https://schemas.casestudio.local/v1/geometry-calculation-request.schema.json"
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "engineVersion",
+    "phones",
+    "template",
+    "parameterCatalog",
+    "cameraCatalog",
+    "strategyRegistry",
+    "mathematicalSupport",
+    "engineeringTrialInputs",
+    "defaultRequest",
+    "referenceRequest"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "PlanPhoneLibraryEntry": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/VersionedRef"
+        },
+        "manufacturer": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["reference", "manufacturer", "model", "capabilities"],
+      "additionalProperties": false
+    }
+  }
+}

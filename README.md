@@ -12,6 +12,8 @@ Phase 2C.3C проверяет рассчитанные поверхности, 
 
 Phase 2C.3D восстанавливает динамический профиль высоты V6.4 по меридианам вспышки и измеряет оптические зазоры на фактических гранях. Для вариантов с изменённой глубиной паза внутренние оптические поверхности сохраняются. [Оптическая регрессия](docs/architecture/phase-2c3d-optical-regression-report.md).
 
+Phase 2C.4 предоставляет единый GeometryPlan 1.0.0 через программный API Python и JSON CLI. План включает результаты математических модулей, декларативные CAD-операции, измерения, инженерные проверки и причины блокировки. [Контракт GeometryPlan](docs/architecture/geometry-plan.md), [отчёт Phase 2C.4](docs/architecture/phase-2c4-integration-report.md).
+
 ## Что есть в проекте
 
 | Путь                                                 | Содержание                                                                                                                          |
@@ -100,6 +102,17 @@ npm run test:engineering
 ```
 
 `engineering:check` и `engineering:scenarios` используют локальный PDF iPhone 16 и зависимости анализа из инструкции ниже. `engineering:parity`, `engineering:regression` и математические тесты выполняются с `python -S`. Флаг `-- --previous-height-law` у `engineering:scenarios` воспроизводит прежний профиль высоты для сравнения. Код завершения аудита показывает, выполнен ли расчёт. Допуск изделия указан в самих результатах.
+
+## GeometryPlan и локальная CLI
+
+```sh
+npm run --silent geometry-plan -- --describe
+npm run --silent geometry-plan -- docs/architecture/examples/geometry-request.json --output /tmp/case-geometry.json
+npm run geometry-plan:check
+npm run --silent geometry-plan:scenarios -- --jobs 4
+```
+
+Запись плана завершается кодом 0 при корректном вычислении результата, в том числе при заблокированной инженерной готовности. Коды 2 и 3 означают отклонённый ввод и технический сбой соответственно. JSON поступает в stdout или в указанный файл. [Локальный запуск](docs/development/local-setup.md#geometryplan), [контракт Phase 3](docs/architecture/frontend-integration-contract.md).
 
 ## Исходные офлайн-тесты
 

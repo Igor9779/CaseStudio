@@ -53,7 +53,8 @@ def displacement_lower_bound(sweep) -> float:
 
 def _gate(id_, value, minimum, method, eps):
     if value < minimum - eps:
-        raise GeometryError("frame." + id_, f"{id_} is {value:.6g} mm, below {minimum:.6g} mm.")
+        raise GeometryError("frame." + id_, f"{id_} is {value:.6g} mm, below {minimum:.6g} mm.",
+                            measured=value, limit=minimum, unit="mm")
     return CameraCheck(id_, value, minimum, method)
 
 
