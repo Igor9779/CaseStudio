@@ -228,7 +228,9 @@ export function Dialog({
     if (!open || !node) return;
     const previous = document.activeElement;
     node.showModal();
-    node.querySelector<HTMLButtonElement>("button")?.focus();
+    (
+      node.querySelector<HTMLElement>("[data-initial-focus]") ?? node.querySelector("button")
+    )?.focus();
     return () => {
       if (node.open) node.close();
       if (previous instanceof HTMLElement && previous.isConnected) previous.focus();

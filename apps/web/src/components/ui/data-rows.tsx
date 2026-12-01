@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { LockKeyhole } from "lucide-react";
 import type { ParameterDefinition, PlanMeasurement, PlanValue } from "@case-studio/config-schema";
 import { labelFor, nameOf, numeric, unitLabels } from "../../domain/display";
@@ -7,14 +8,16 @@ import { Badge } from "./presentation";
 export function MeasurementRow({
   measurement,
   digits = 2,
+  name,
 }: {
   measurement: PlanMeasurement;
   digits?: number;
+  name?: ReactNode;
 }) {
   const unit = unitLabels[measurement.unit];
   return (
     <tr>
-      <th scope="row">{labelFor(measurement.id)}</th>
+      <th scope="row">{name ?? labelFor(measurement.id)}</th>
       <td title={String(measurement.value)}>
         <span className="digits">{numeric(measurement.value, digits)}</span>
         {unit && <span className="measure-unit">{unit}</span>}
@@ -26,9 +29,11 @@ export function MeasurementRow({
 export function ParameterRow({
   definition,
   resolved,
+  name,
 }: {
   definition: ParameterDefinition;
   resolved?: PlanValue;
+  name?: ReactNode;
 }) {
   const label = definition.title.en ?? nameOf(definition.id.split(".").slice(1).join("."));
   const value = resolved?.value;
@@ -36,7 +41,7 @@ export function ParameterRow({
   return (
     <tr>
       <th scope="row">
-        <span>{label}</span>
+        <span>{name ?? label}</span>
         <small className="parameter-id">{definition.id}</small>
       </th>
       <td>
@@ -50,7 +55,7 @@ export function ParameterRow({
                 : "Off"
               : typeof value === "string"
                 ? value
-                : "—"}
+                : "Unavailable"}
           </span>
         )}
       </td>
@@ -60,6 +65,7 @@ export function ParameterRow({
           Read only
         </span>
         {resolved?.support === "planned" && <Badge>Planned</Badge>}
+        {resolved?.applicable === false && <Badge>Not applicable</Badge>}
       </td>
     </tr>
   );

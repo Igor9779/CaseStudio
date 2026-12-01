@@ -48,7 +48,12 @@ function path(ctx: CanvasRenderingContext2D, contour: PlanContour) {
   if (contour.closed) ctx.closePath();
 }
 
-function paint(canvas: HTMLCanvasElement, plan: GeometryPlan, showMagSafe: boolean) {
+function paint(
+  canvas: HTMLCanvasElement,
+  plan: GeometryPlan,
+  showMagSafe: boolean,
+  showCamera: boolean,
+) {
   const { width, height } = canvas.getBoundingClientRect();
   const density = Math.min(window.devicePixelRatio || 1, 3);
   if (!width || !height) return;
@@ -108,7 +113,7 @@ function paint(canvas: HTMLCanvasElement, plan: GeometryPlan, showMagSafe: boole
   ctx.setLineDash([]);
 
   const camera = plan.geometry.camera && lookup.get(plan.geometry.camera.apertureRef);
-  if (camera && camera.kind === "contour") {
+  if (showCamera && camera && camera.kind === "contour") {
     path(ctx, camera);
     ctx.fillStyle = color("aperture");
     ctx.fill();
@@ -180,7 +185,7 @@ function paint(canvas: HTMLCanvasElement, plan: GeometryPlan, showMagSafe: boole
   if (width >= 495) {
     const platform = lookup.get("camera.aperture");
     const cameraPiece = platform?.kind === "contour" ? platform.segments[0] : undefined;
-    if (cameraPiece) {
+    if (showCamera && cameraPiece) {
       const anchor = start(cameraPiece);
       leader("Camera aperture", ox + anchor.x * scale, oy + anchor.y * scale, left - 31, "right");
     }
@@ -201,7 +206,13 @@ function paint(canvas: HTMLCanvasElement, plan: GeometryPlan, showMagSafe: boole
   }
 }
 
-export function PlanPreview({ plan }: { plan: GeometryPlan }) {
+export function PlanPreview({
+  plan,
+  variant = "case",
+}: {
+  plan: GeometryPlan;
+  variant?: "case" | "camera" | "magsafe";
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [showMagSafe, setShowMagSafe] = useState(true);
   const theme = useAppSettings((state) => state.theme);
@@ -210,7 +221,14 @@ export function PlanPreview({ plan }: { plan: GeometryPlan }) {
     if (!node) return;
     // Paint after the document theme effect has updated the CSS variables.
     const redraw = () => {
-      frame = requestAnimationFrame(() => paint(node, plan, showMagSafe));
+      frame = requestAnimationFrame(() =>
+        paint(
+          node,
+          plan,
+          variant === "magsafe" || (variant === "case" && showMagSafe),
+          variant !== "magsafe",
+        ),
+      );
     };
     let frame = 0;
     const observer = new ResizeObserver(() => {
@@ -226,14 +244,20 @@ export function PlanPreview({ plan }: { plan: GeometryPlan }) {
       observer.disconnect();
       appearance.removeEventListener("change", redraw);
     };
-  }, [plan, showMagSafe, theme]);
+  }, [plan, showMagSafe, theme, variant]);
 
   return (
     <section className="panel preview-panel" aria-labelledby="rear-plan-title">
       <div className="panel-toolbar">
         <div className="panel-title">
           <Grid2X2 size={16} aria-hidden="true" />
-          <h2 id="rear-plan-title">Rear plan</h2>
+          <h2 id="rear-plan-title">
+            {variant === "camera"
+              ? "Camera aperture"
+              : variant === "magsafe"
+                ? "MagSafe pockets"
+                : "Rear plan"}
+          </h2>
         </div>
         <span className="toolbar-meta">
           <Ruler size={15} aria-hidden="true" /> XY view <span className="toolbar-divider" /> mm
@@ -243,7 +267,13 @@ export function PlanPreview({ plan }: { plan: GeometryPlan }) {
         <canvas
           ref={canvas}
           role="img"
-          aria-label="Rear XY outline of the iPhone 16 case, camera opening and magnetic pocket locations."
+          aria-label={
+            variant === "magsafe"
+              ? "Rear XY outline and MagSafe pocket locations."
+              : variant === "camera"
+                ? "Rear XY outline and camera aperture."
+                : "Rear XY outline of the iPhone 16 case, camera opening and magnetic pocket locations."
+          }
         />
         <div className="axis-marker" aria-hidden="true">
           <span className="axis-x">X</span>
@@ -255,7 +285,7 @@ export function PlanPreview({ plan }: { plan: GeometryPlan }) {
           <i aria-hidden="true" /> Case outline <i className="legend-profile" aria-hidden="true" />{" "}
           Device profile
         </span>
-        {plan.geometry.magSafe && (
+        {variant === "case" && plan.geometry.magSafe && (
           <Checkbox
             label="Show MagSafe"
             checked={showMagSafe}

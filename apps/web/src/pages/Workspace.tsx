@@ -1,23 +1,25 @@
-import type {
-  Category,
-  EditLevel,
-  GeometryPlan,
-  PlanValidationRecord,
-} from "@case-studio/config-schema";
-import { filterByLevel, isParameterVisible } from "@case-studio/shared";
-import { Download, Layers3, LockKeyhole, TriangleAlert } from "lucide-react";
-import { useState } from "react";
-import { Link, useParams } from "react-router";
-import { findingLabels, findingStatus, measurements, nameOf, numeric } from "../domain/display";
+import type { EditLevel, GeometryPlan } from "@case-studio/config-schema";
+import { Download } from "lucide-react";
+import { Link, useParams, useSearchParams } from "react-router";
+import { measurements, nameOf, numeric } from "../domain/display";
 import { isSectionId, sections } from "../domain/sections";
 import type { SectionId } from "../domain/sections";
 import { referencePlanUrl } from "../services/reference-fixture";
 import { selectCurrentPlan, useConfiguration } from "../stores/configuration";
 import { useWorkspace } from "../stores/workspace";
 import { PlanPreview } from "../components/layout/PlanPreview";
-import { MeasurementRow, ParameterRow } from "../components/ui/data-rows";
-import { SegmentedControl, Select, Tabs } from "../components/ui/controls";
-import { Badge, EmptyState, SectionHeader } from "../components/ui/presentation";
+import { MeasurementRow } from "../components/ui/data-rows";
+import { SegmentedControl, Tabs } from "../components/ui/controls";
+import { EmptyState, SectionHeader } from "../components/ui/presentation";
+import { useEngineeringIndex } from "../components/engineering/context";
+import {
+  ComponentExplorer,
+  MeasurementExplorer,
+  ValidationExplorer,
+} from "../components/engineering/Explorers";
+import { CameraStrategies, ParameterBrowser } from "../components/engineering/ParameterBrowser";
+import { EngineeringSketch } from "../components/engineering/EngineeringSketch";
+import { InspectLink, PanelHeader } from "../components/engineering/elements";
 import { NotFound } from "./LibraryPages";
 
 const modes = [
@@ -31,18 +33,8 @@ const views = [
   { value: "parameters", label: "Parameters" },
 ] as const;
 
-function PanelHeader({ title, meta }: { title: string; meta?: string }) {
-  return (
-    <div className="panel-toolbar">
-      <div className="panel-title">
-        <h2>{title}</h2>
-      </div>
-      {meta && <span className="toolbar-meta">{meta}</span>}
-    </div>
-  );
-}
-
 function Dimensions({ plan, ids }: { plan: GeometryPlan; ids: readonly string[] }) {
+  const index = useEngineeringIndex();
   const rows = measurements(plan, ids);
   if (!rows.length) return null;
   return (
@@ -60,132 +52,16 @@ function Dimensions({ plan, ids }: { plan: GeometryPlan; ids: readonly string[] 
             <MeasurementRow
               key={row.id}
               measurement={row}
+              name={
+                index ? (
+                  <InspectLink index={index} selection={{ kind: "measurement", id: row.id }} />
+                ) : undefined
+              }
               digits={row.id.startsWith("validation.optics.") ? 6 : 2}
             />
           ))}
         </tbody>
       </table>
-    </section>
-  );
-}
-
-function Catalog({
-  section,
-  level,
-  plan,
-}: {
-  section: SectionId;
-  level: EditLevel;
-  plan: GeometryPlan;
-}) {
-  const library = useConfiguration((state) => state.library);
-  if (!library) return null;
-  const categories = new Set<Category>(sections[section].categories);
-  const input = plan.resolvedConfiguration?.values ?? {};
-  const values = Object.fromEntries(Object.entries(input).map(([id, data]) => [id, data.value]));
-  const definitions = [...library.catalog.definitions, ...library.cameraCatalog.definitions].filter(
-    (item) => categories.has(item.category) && isParameterVisible(item, values),
-  );
-  const shown = filterByLevel(definitions, level);
-  return (
-    <section className="panel" aria-label="Read-only parameters">
-      <PanelHeader title="Parameter catalog" meta={`${shown.length} visible`} />
-      {shown.length ? (
-        <table className="data-table parameter-table">
-          <thead>
-            <tr>
-              <th scope="col">Parameter</th>
-              <th scope="col">Reference value</th>
-              <th scope="col">Access</th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((definition) => (
-              <ParameterRow
-                key={definition.id}
-                definition={definition}
-                {...(input[definition.id] ? { resolved: input[definition.id] } : {})}
-              />
-            ))}
-          </tbody>
-        </table>
-      ) : (
-        <div className="inline-note">
-          <LockKeyhole size={16} /> No parameters at this display level.
-          {level !== "expert" && " Select a more detailed level to inspect the catalog."}
-        </div>
-      )}
-    </section>
-  );
-}
-
-const highlighted = [
-  "keepout.dielectricThickness",
-  "optics.flash.rear-flash",
-  "optics.lens.rear-camera-1",
-  "optics.lens.rear-camera-2",
-];
-
-export function Findings({
-  records,
-  title = "Engineering findings",
-}: {
-  records: PlanValidationRecord[];
-  title?: string;
-}) {
-  const [filter, setFilter] = useState("all");
-  const ordered = [
-    ...highlighted.flatMap((id) => records.filter(({ result }) => result.checkId === id)),
-    ...records.filter(({ result }) => !highlighted.includes(result.checkId)),
-  ];
-  const rows = ordered.filter(
-    ({ evidence }) =>
-      filter === "all" ||
-      (filter === "open"
-        ? ["inconclusive", "notRun", "unsupported"].includes(evidence.status)
-        : evidence.status === filter),
-  );
-  return (
-    <section className="panel">
-      <div className="panel-toolbar">
-        <div className="panel-title">
-          <h2>{title}</h2>
-        </div>
-        <Select
-          aria-label="Filter findings"
-          value={filter}
-          onChange={(event) => setFilter(event.currentTarget.value)}
-        >
-          <option value="all">All statuses</option>
-          <option value="fail">Failures</option>
-          <option value="open">Incomplete</option>
-          <option value="pass">Passed</option>
-        </Select>
-      </div>
-      {rows.length ? (
-        <ul className="findings-list">
-          {rows.map(({ result, evidence, domain }) => {
-            const status = findingStatus[evidence.status];
-            return (
-              <li key={result.checkId}>
-                <div className="finding-title">
-                  <h3>{findingLabels[result.checkId] ?? nameOf(result.checkId)}</h3>
-                  <Badge tone={status.tone}>{status.label}</Badge>
-                </div>
-                <p>{result.diagnostic?.message ?? nameOf(domain)}</p>
-                {result.exception && (
-                  <p className="finding-exception">
-                    <TriangleAlert size={14} aria-hidden="true" />
-                    Archived experimental exception. {result.exception.reason}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="inline-note">No findings match this filter.</p>
-      )}
     </section>
   );
 }
@@ -266,21 +142,44 @@ function Exports({ plan }: { plan: GeometryPlan }) {
 
 function Overview({ section, plan }: { section: SectionId; plan: GeometryPlan }) {
   const library = useConfiguration((state) => state.library);
-  if (section === "validation") return <Findings records={plan.validation.records} />;
+  const index = useEngineeringIndex();
+  if (section === "validation")
+    return index && <ValidationExplorer index={index} records={plan.validation.records} />;
   if (section === "export") return <Exports plan={plan} />;
   if (section === "manufacturing")
     return (
-      <Findings
-        title="Manufacturing and physical checks"
-        records={plan.validation.records.filter((row) =>
-          ["manufacturing", "physical", "nativeCAD", "rf"].includes(row.domain),
-        )}
-      />
+      index && (
+        <ValidationExplorer
+          index={index}
+          scope="manufacturing"
+          title="Manufacturing and physical checks"
+          records={plan.validation.records.filter((row) =>
+            ["manufacturing", "physical", "nativeCAD", "rf"].includes(row.domain),
+          )}
+        />
+      )
     );
-  if (section === "functional-zones") return <Openings plan={plan} />;
+  if (section === "functional-zones")
+    return (
+      <div className="section-stack">
+        <EngineeringSketch plan={plan} kind="openings" />
+        <Openings plan={plan} />
+      </div>
+    );
   return (
     <div className="section-stack">
       {section === "case-body" && plan.geometry.body && <PlanPreview plan={plan} />}
+      {section === "camera-system" && (
+        <>
+          <CameraStrategies plan={plan} />
+          {plan.geometry.camera && <PlanPreview plan={plan} variant="camera" />}
+        </>
+      )}
+      {section === "magsafe" && plan.geometry.magSafe && (
+        <PlanPreview plan={plan} variant="magsafe" />
+      )}
+      {section === "screen-protection" && <EngineeringSketch plan={plan} kind="screen" />}
+      {section === "materials" && <EngineeringSketch plan={plan} kind="materials" />}
       {section === "phone-profile" && library && (
         <div className="panel panel-action-row">
           <div>
@@ -292,22 +191,21 @@ function Overview({ section, plan }: { section: SectionId; plan: GeometryPlan })
           </Link>
         </div>
       )}
-      {section === "camera-system" && plan.geometry.camera && (
-        <div className="panel panel-action-row">
-          <div className="panel-title">
-            <Layers3 size={18} />
-            <strong>Shared aperture and separate frame</strong>
-          </div>
-          <Badge tone="info">{nameOf(plan.geometry.camera.strategy)}</Badge>
-        </div>
-      )}
       <Dimensions plan={plan} ids={sections[section].measurements} />
     </div>
   );
 }
 
 function WorkspaceSection({ section }: { section: SectionId }) {
-  const [view, setView] = useState<"overview" | "parameters">("overview");
+  const [query, setQuery] = useSearchParams();
+  const view = query.get("view") === "parameters" ? "parameters" : "overview";
+  const index = useEngineeringIndex();
+  const setView = (next: "overview" | "parameters") => {
+    const options = new URLSearchParams(query);
+    if (next === "overview") options.delete("view");
+    else options.set("view", next);
+    setQuery(options, { replace: true });
+  };
   const plan = useConfiguration(selectCurrentPlan);
   const calculation = useConfiguration((state) => state.calculation);
   const level = useWorkspace((state) => state.level);
@@ -332,7 +230,7 @@ function WorkspaceSection({ section }: { section: SectionId }) {
           {view === "overview" ? (
             <Overview section={section} plan={plan} />
           ) : (
-            <Catalog section={section} level={level} plan={plan} />
+            index && <ParameterBrowser section={section} level={level} index={index} />
           )}
         </Tabs>
       ) : calculation === "stale" ? (
@@ -350,5 +248,24 @@ function WorkspaceSection({ section }: { section: SectionId }) {
 
 export function WorkspacePage() {
   const { section } = useParams();
+  const index = useEngineeringIndex();
+  const phase = useConfiguration((state) => state.calculation);
+  if (section === "measurements" || section === "components")
+    return (
+      <>
+        <SectionHeader title={section === "measurements" ? "Measurements" : "Components"} />
+        {!index && (phase === "stale" || phase === "error") && (
+          <EmptyState title="No current result">
+            A current GeometryPlan is required to inspect these records.
+          </EmptyState>
+        )}
+        {index &&
+          (section === "measurements" ? (
+            <MeasurementExplorer index={index} />
+          ) : (
+            <ComponentExplorer index={index} />
+          ))}
+      </>
+    );
   return isSectionId(section) ? <WorkspaceSection key={section} section={section} /> : <NotFound />;
 }

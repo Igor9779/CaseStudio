@@ -27,6 +27,8 @@ npm run test:web
 
 Vite печатает локальный адрес, по умолчанию `http://127.0.0.1:5173/`. Интерфейс использует архивный fixture и показывает состояния Keepout 2, оптической проверки и производственной готовности. [Локальный запуск](docs/development/local-setup.md#case-studio-web), [отчёт Phase 3.1](docs/architecture/phase-3-1-report.md).
 
+Phase 3.2 добавляет Parameter Inspector, Measurement Explorer, Component Explorer, расширенную Validation и общий поиск Cmd+K / Ctrl+K. Переходы используют опубликованные ссылки GeometryPlan. [Инженерное рабочее пространство](docs/architecture/engineering-workspace.md), [отчёт Phase 3.2](docs/architecture/phase-3-2-report.md).
+
 ## Что есть в проекте
 
 | Путь                                                 | Содержание                                                                                                                          |

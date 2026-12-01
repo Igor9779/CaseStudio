@@ -9,15 +9,18 @@ import {
   Menu,
   Monitor,
   Moon,
+  Ruler,
+  Boxes,
+  Search,
   PanelLeft,
   PanelRight,
   Plug,
   Settings2,
   Sun,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { RefObject } from "react";
-import { Link, NavLink, Outlet, useLocation, useMatch } from "react-router";
+import { Link, NavLink, Outlet, useLocation, useMatch, useSearchParams } from "react-router";
 import {
   findingLabels,
   findingStatus,
@@ -26,6 +29,10 @@ import {
   readinessStatus,
 } from "../../domain/display";
 import { defaultSection, isSectionId, sectionIds, sections } from "../../domain/sections";
+import { buildEngineeringIndex, readSelection } from "../../domain/engineering";
+import { EngineeringContext, InspectionContext } from "../engineering/context";
+import { EntityInspector } from "../engineering/EntityInspector";
+import { GlobalSearch } from "../engineering/GlobalSearch";
 import type { CalculationService } from "../../services/calculation";
 import {
   selectCurrentPlan,
@@ -65,9 +72,11 @@ function ThemeSelect() {
 
 function TopBar({
   onAbout,
+  onSearch,
   menuRef,
 }: {
   onAbout: () => void;
+  onSearch: () => void;
   menuRef: RefObject<HTMLButtonElement | null>;
 }) {
   const toggleNavigation = useWorkspace((state) => state.toggleNavigation);
@@ -103,6 +112,16 @@ function TopBar({
         </nav>
       </div>
       <div className="topbar-actions">
+        <Button
+          className="global-search-trigger"
+          aria-label="Search workspace"
+          title="Search workspace (⌘K / Ctrl+K)"
+          onClick={onSearch}
+        >
+          <Search size={16} aria-hidden="true" />
+          <span>Search</span>
+          <kbd aria-hidden="true">⌘K</kbd>
+        </Button>
         <Button className="fixture-button" aria-label="Fixture mode" onClick={onAbout}>
           <Database size={14} aria-hidden="true" />
           <span className="fixture-label-wide">Fixture mode</span>
@@ -147,6 +166,11 @@ function ProjectBar() {
   const project = useConfiguration((state) => state.library);
   const match = useMatch("/workspace/:section");
   const current = match?.params.section;
+  const currentName = isSectionId(current)
+    ? sections[current].name
+    : current === "measurements" || current === "components"
+      ? nameOf(current)
+      : null;
   return (
     <div className="projectbar">
       <div className="project-breadcrumb">
@@ -154,15 +178,16 @@ function ProjectBar() {
         <Link to={base} className="project-name">
           {project ? "iPhone 16 — V6.4" : "Reference workspace"}
         </Link>
-        {isSectionId(current) && (
+        {currentName && (
           <>
             <ChevronRight size={14} aria-hidden="true" />
-            <span className="current-crumb">{sections[current].name}</span>
+            <span className="current-crumb">{currentName}</span>
           </>
         )}
       </div>
       {project && (
         <div className="project-badges">
+          <span className="mobile-fixture-badge">Fixture</span>
           <span className="project-device">
             <LockKeyhole size={13} aria-hidden="true" />
             {project.profile.identity.modelName}
@@ -210,6 +235,17 @@ function Navigation({ onClose }: { onClose: () => void }) {
               })}
           </div>
         ))}
+        <div className="nav-group">
+          <h2>EXPLORERS</h2>
+          <NavLink className="section-link" to="/workspace/measurements" onClick={onClose}>
+            <Ruler size={17} aria-hidden="true" />
+            <span>Measurements</span>
+          </NavLink>
+          <NavLink className="section-link" to="/workspace/components" onClick={onClose}>
+            <Boxes size={17} aria-hidden="true" />
+            <span>Components</span>
+          </NavLink>
+        </div>
       </nav>
       <div className="nav-bottom">
         <NavLink to="/projects" onClick={onClose}>
@@ -397,6 +433,7 @@ function StatusBar() {
 
 export function AppShell({ service }: { service: CalculationService }) {
   const [about, setAbout] = useState(false);
+  const [search, setSearch] = useState(false);
   const navOpen = useWorkspace((state) => state.navigationOpen);
   const navHidden = useWorkspace((state) => state.navigationHidden);
   const closeNavigation = useWorkspace((state) => state.closeNavigation);
@@ -408,6 +445,55 @@ export function AppShell({ service }: { service: CalculationService }) {
   const calculate = useConfiguration((state) => state.calculate);
   const currentPlan = useConfiguration(selectCurrentPlan);
   const location = useLocation();
+  const [query, setQuery] = useSearchParams();
+  const index = useMemo(
+    () => (library && currentPlan ? buildEngineeringIndex(library, currentPlan) : null),
+    [library, currentPlan],
+  );
+  const candidate = useMemo(() => readSelection(query), [query]);
+  const selection = candidate && index?.has(candidate) ? candidate : null;
+  const selectedKey = selection ? selection.kind + ":" + selection.id : null;
+  const showInspector = useWorkspace((state) => state.showInspector);
+  const inspectorHidden = useWorkspace((state) => state.inspectorHidden);
+  const main = useRef<HTMLElement>(null);
+  const closeInspector = () => {
+    setQuery(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        next.delete("inspect");
+        next.delete("id");
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
+  useEffect(() => {
+    if (selectedKey) showInspector();
+  }, [selectedKey, showInspector]);
+  useEffect(() => {
+    if (!query.has("inspect") && !query.has("id")) return;
+    const requested = readSelection(query);
+    if (phase === "stale" || (index && (!requested || !index.has(requested)))) {
+      const next = new URLSearchParams(query);
+      next.delete("inspect");
+      next.delete("id");
+      setQuery(next, { replace: true });
+    }
+  }, [index, phase, query, setQuery]);
+  useEffect(() => {
+    if (main.current) main.current.scrollTop = 0;
+  }, [location.pathname]);
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !about) {
+        event.preventDefault();
+        setSearch(true);
+      }
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, [about]);
 
   useEffect(() => {
     void load(service);
@@ -431,69 +517,91 @@ export function AppShell({ service }: { service: CalculationService }) {
   const workspaceRoute = location.pathname.startsWith("/workspace/");
 
   return (
-    <div className="app-shell">
-      <a className="skip-link" href="#workspace-main">
-        Skip to workspace
-      </a>
-      <TopBar onAbout={() => setAbout(true)} menuRef={menuRef} />
-      <ProjectBar />
-      <div className="workspace-grid" data-nav-hidden={navHidden}>
-        <Navigation onClose={closeNavigation} />
-        {navOpen && (
-          <button
-            className="nav-backdrop"
-            type="button"
-            aria-label="Close workspace navigation"
-            onClick={() => {
-              closeNavigation();
-              menuRef.current?.focus();
-            }}
+    <EngineeringContext.Provider value={index}>
+      <InspectionContext.Provider value={selection}>
+        <div className="app-shell">
+          <a className="skip-link" href="#workspace-main">
+            Skip to workspace
+          </a>
+          <TopBar
+            onAbout={() => setAbout(true)}
+            onSearch={() => setSearch(true)}
+            menuRef={menuRef}
           />
-        )}
-        <main className="work-area" id="workspace-main" tabIndex={-1}>
-          {phase === "pending" && workspaceRoute && !currentPlan && (
-            <LoadingState title="Loading reference snapshot…" />
-          )}
-          {phase === "error" && issue && (
-            <ErrorState title="Reference data could not be loaded">
-              <p data-message-key={issue.messageKey}>{issue.detail}</p>
-              <Button
+          <ProjectBar />
+          <div className="workspace-grid" data-nav-hidden={navHidden}>
+            <Navigation onClose={closeNavigation} />
+            {navOpen && (
+              <button
+                className="nav-backdrop"
+                type="button"
+                aria-label="Close workspace navigation"
                 onClick={() => {
-                  void (library ? calculate(service) : load(service));
+                  closeNavigation();
+                  menuRef.current?.focus();
                 }}
-              >
-                Retry loading
-              </Button>
-            </ErrorState>
-          )}
-          <Outlet />
-        </main>
-        <Inspector />
-      </div>
-      <StatusBar />
-      <Dialog open={about} title="Reference data source" onClose={() => setAbout(false)}>
-        <p>
-          <CircleHelp size={17} aria-hidden="true" />
-          This workspace loads the pinned iPhone 16 V6.4 Experimental GeometryPlan.
-        </p>
-        {currentPlan && (
-          <dl className="reference-details">
-            <div>
-              <dt>Engine</dt>
-              <dd>{currentPlan.engineVersion}</dd>
-            </div>
-            <div>
-              <dt>Source</dt>
-              <dd>{currentPlan.provenance.archivedBinding}</dd>
-            </div>
-            <div>
-              <dt>Result SHA-256</dt>
-              <dd className="digits">{currentPlan.identity.resultSha256}</dd>
-            </div>
-          </dl>
-        )}
-        <p>Live calculation and Fusion are disconnected.</p>
-      </Dialog>
-    </div>
+              />
+            )}
+            <main className="work-area" ref={main} id="workspace-main" tabIndex={-1}>
+              {phase === "pending" && workspaceRoute && !currentPlan && (
+                <LoadingState title="Loading reference snapshot…" />
+              )}
+              {phase === "error" && issue && (
+                <ErrorState title="Reference data could not be loaded">
+                  <p data-message-key={issue.messageKey}>{issue.detail}</p>
+                  <Button
+                    onClick={() => {
+                      void (library ? calculate(service) : load(service));
+                    }}
+                  >
+                    Retry loading
+                  </Button>
+                </ErrorState>
+              )}
+              <Outlet />
+            </main>
+            {index && selection && !inspectorHidden ? (
+              <>
+                <button
+                  className="entity-backdrop"
+                  type="button"
+                  tabIndex={-1}
+                  aria-label="Dismiss inspector"
+                  onClick={closeInspector}
+                />
+                <EntityInspector index={index} selection={selection} onClose={closeInspector} />
+              </>
+            ) : (
+              <Inspector />
+            )}
+          </div>
+          <StatusBar />
+          <Dialog open={about} title="Reference data source" onClose={() => setAbout(false)}>
+            <p>
+              <CircleHelp size={17} aria-hidden="true" />
+              This workspace loads the pinned iPhone 16 V6.4 Experimental GeometryPlan.
+            </p>
+            {currentPlan && (
+              <dl className="reference-details">
+                <div>
+                  <dt>Engine</dt>
+                  <dd>{currentPlan.engineVersion}</dd>
+                </div>
+                <div>
+                  <dt>Source</dt>
+                  <dd>{currentPlan.provenance.archivedBinding}</dd>
+                </div>
+                <div>
+                  <dt>Result SHA-256</dt>
+                  <dd className="digits">{currentPlan.identity.resultSha256}</dd>
+                </div>
+              </dl>
+            )}
+            <p>Live calculation and Fusion are disconnected.</p>
+          </Dialog>
+          <GlobalSearch open={search} onClose={() => setSearch(false)} />
+        </div>
+      </InspectionContext.Provider>
+    </EngineeringContext.Provider>
   );
 }
