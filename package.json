@@ -9,17 +9,18 @@
   },
   "packageManager": "npm@11.19.0",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
     "contracts:generate": "node packages/config-schema/scripts/generate-types.mjs && node packages/config-schema/scripts/generate-catalog.mjs",
     "contracts:check": "node packages/config-schema/scripts/generate-types.mjs --check && node packages/config-schema/scripts/generate-catalog.mjs --check",
     "build": "tsc -b packages/config-schema packages/shared",
-    "typecheck": "npm run build && tsc -p tsconfig.tests.json",
-    "lint": "eslint packages scripts tests/contracts",
-    "format:check": "prettier --check package.json package-lock.json tsconfig*.json eslint.config.mjs .prettierrc.json packages scripts tests/contracts tests/case_geometry_python/fixtures phone-profiles case-templates case-configurations docs/architecture/examples",
+    "typecheck": "npm run build && tsc -p tsconfig.tests.json && npm run typecheck -w @case-studio/web",
+    "lint": "eslint packages scripts tests/contracts apps/web",
+    "format:check": "prettier --check package.json package-lock.json tsconfig*.json eslint.config.mjs .prettierrc.json packages scripts tests/contracts tests/case_geometry_python/fixtures phone-profiles case-templates case-configurations docs/architecture/examples apps/web",
     "reference:check": "node scripts/python-tests.mjs reference",
-    "test:ts": "npm run build && vitest run",
+    "test:ts": "npm run build && vitest run tests/contracts",
     "test:python": "node scripts/python-tests.mjs contracts",
     "test:geometry": "node scripts/python-tests.mjs geometry",
     "test:case-body": "node scripts/python-tests.mjs caseGeometry",
@@ -39,11 +40,15 @@
     "test:engineering": "node scripts/python-tests.mjs engineeringGeometry",
     "geometry:parity": "node scripts/python-tests.mjs parity",
     "test:legacy": "node scripts/python-tests.mjs legacy",
-    "test": "npm run test:ts && npm run test:python && npm run test:geometry && npm run test:case-body && npm run test:camera && npm run test:frame && npm run test:engineering && npm run geometry-plan:check",
+    "test": "npm run test:ts && npm run test:python && npm run test:geometry && npm run test:case-body && npm run test:camera && npm run test:frame && npm run test:engineering && npm run geometry-plan:check && npm run test:web",
     "check": "npm run contracts:check && npm run reference:check && npm run typecheck && npm run lint && npm run format:check && npm test && npm run test:legacy",
     "geometry-plan": "node scripts/python-tests.mjs geometryPlan",
     "geometry-plan:check": "node scripts/python-tests.mjs geometryPlanTests",
-    "geometry-plan:scenarios": "node scripts/python-tests.mjs geometryPlanScenarios"
+    "geometry-plan:scenarios": "node scripts/python-tests.mjs geometryPlanScenarios",
+    "dev:web": "npm run build && npm run dev -w @case-studio/web",
+    "build:web": "npm run build && npm run build -w @case-studio/web",
+    "test:web": "npm run build && npm run test -w @case-studio/web",
+    "fixture:web": "node scripts/generate-web-fixture.mjs"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

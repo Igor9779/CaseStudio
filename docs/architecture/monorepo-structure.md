@@ -2,6 +2,8 @@
 
 ```text
 fuison-iphone-case/
+  apps/
+    web/                локальное рабочее пространство React
   packages/
     config-schema/      схемы, типы и каталоги
     shared/             правила конфигурации и чистые функции интерфейса
@@ -23,9 +25,9 @@ fuison-iphone-case/
   tsconfig.base.json
 ```
 
-npm workspaces управляет двумя пакетами. `config-schema` владеет схемами и валидатором Ajv. `shared` использует эти контракты и не зависит от браузера, сервера или Fusion. Python читает те же схемы напрямую. Корневая сборка TypeScript использует project references и строгий режим. Форматирование и статический анализ применяются к новому слою. Источники и ресурсы существующих Fusion-скриптов остаются в зарегистрированных каталогах.
+npm workspaces управляет двумя общими пакетами и приложением `@case-studio/web`. `config-schema` владеет схемами и валидатором Ajv. `shared` использует эти контракты и не зависит от браузера, сервера или Fusion. Python читает те же схемы напрямую. Корневая сборка TypeScript использует project references и строгий режим. Форматирование и статический анализ применяются к новому слою. Источники и ресурсы существующих Fusion-скриптов остаются в зарегистрированных каталогах.
 
-Будущий `apps/web` использует React, Vite, Tailwind CSS и Zustand. Будущий `apps/api` использует Node.js, Express и SQLite. На транспортной границе контрактов будет использоваться Ajv. Каталоги приложений и `fusion-addin` появятся вместе с их реализацией.
+`apps/web` использует React, Vite, Tailwind CSS, Zustand и React Router. Ajv валидирует библиотеку и архивный GeometryPlan. Будущие `apps/api` и `fusion-addin` появятся вместе с их реализацией. [Архитектура frontend](frontend-architecture.md).
 
 ## Зависимости будущего Fusion Add-in
 

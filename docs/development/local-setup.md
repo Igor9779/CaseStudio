@@ -52,3 +52,21 @@ node scripts/check-geometry-plan.mjs /tmp/case-geometry.json
 Прямой запуск из корня использует `PYTHONPATH=cad-engine .venv/bin/python -m geometry_plan` с теми же аргументами. `--output` атомарно записывает результат по явно выбранному пути. Без аргумента результат поступает в stdout. Код 0 означает корректный JSON-результат, в том числе при инженерном отказе. Код 2 сопровождает ошибку запроса, код 3 — техническую ошибку. Сообщение об ошибке записывается в stderr.
 
 [Номинальный запрос](../architecture/examples/geometry-request.json), [пробный запрос с ошибкой геометрии](../architecture/examples/geometry-request-partial.json), [результат диагностики](../architecture/examples/geometry-diagnostic-result.json).
+
+## Case Studio Web
+
+Frontend использует Node.js 24, npm 11 и общий lockfile. Из корня выполните:
+
+```sh
+npm ci
+npm run dev:web
+npm run build:web
+npm run test:web
+npm run check
+```
+
+Vite по умолчанию слушает `127.0.0.1:5173`. Рабочая область открывается через `/` или напрямую через `/workspace/case-body`. Сборка записывается в `apps/web/dist/`. Отдельный Python-процесс при запуске frontend не требуется. Приложение читает архивный GeometryPlan из локальной сборки.
+
+При необходимости пересоздания снимка выполните `npm run fixture:web` в среде с установленными требованиями Python и проверенным чертежом Apple. Для проверки SHA-256 используйте `node scripts/check-geometry-plan.mjs apps/web/src/services/fixtures/iphone16-v64.json` после `npm run build`.
+
+[Архитектура frontend](../architecture/frontend-architecture.md), [интерфейс сервиса](../architecture/frontend-calculation-service.md).

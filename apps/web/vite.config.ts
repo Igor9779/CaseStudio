@@ -1,0 +1,31 @@
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+import tailwind from "@tailwindcss/vite";
+import appPackage from "./package.json" with { type: "json" };
+
+export default defineConfig({
+  plugins: [react(), tailwind()],
+  define: { __APP_VERSION__: JSON.stringify(appPackage.version) },
+  server: { host: "127.0.0.1" },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (
+            /\/(phone-profiles|case-templates|case-configurations)\//.test(id) ||
+            /\/config-schema\/(src|dist)\/data\//.test(id)
+          )
+            return "reference-library";
+          if (id.includes("/packages/config-schema/") || id.includes("/node_modules/ajv/")) {
+            return "contract-validation";
+          }
+        },
+      },
+    },
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
+});
