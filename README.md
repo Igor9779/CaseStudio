@@ -8,6 +8,8 @@ Phase 2C.3A рассчитывает асимметричный и скругл�
 
 Phase 2C.3B рассчитывает отдельную пространственную рамку, H-образный паз, удерживающие выступы, гребень и внутренний скос. Вырез TPU, отверстия кожи и подкладки используют общий контур и фактический пакет слоёв. Инженерный режим также поддерживает сквозной вырез без рамки. [Камерная рамка](docs/architecture/parametric-camera-frame.md), [паритет V6.4](docs/architecture/phase-2c3b-parity-report.md).
 
+Phase 2C.3C проверяет рассчитанные поверхности, доступные оптические меридианы, толщину, посадку, защиту объективов, Keepout и предварительную геометрию FDM. Результаты сохраняют доказанные нарушения, условные оценки и невыполненные проверки. [Политика валидации](docs/architecture/engineering-validation-policy.md), [паритет и сценарии](docs/architecture/phase-2c3c-parity-report.md).
+
 ## Что есть в проекте
 
 | Путь                                                 | Содержание                                                                                                                          |
@@ -84,6 +86,18 @@ npm run test:frame
 
 `frame:check` строит математический план архивной V6.4, `frame:parity` сравнивает независимый пересчёт с исходными кольцами, `frame:scenarios` выводит результаты инженерных проб. Геометрические тесты и сравнения выполняются с `python -S`.
 
+## Инженерная проверка Phase 2C.3C
+
+```sh
+npm run engineering:check
+npm run engineering:check -- --json
+npm run engineering:parity
+npm run engineering:scenarios
+npm run test:engineering
+```
+
+`engineering:check` и `engineering:scenarios` используют локальный PDF iPhone 16 и зависимости анализа из инструкции ниже. `engineering:parity` и математические тесты выполняются с `python -S`. Код завершения аудита показывает, выполнен ли расчёт. Допуск изделия указан в самих результатах.
+
 ## Исходные офлайн-тесты
 
 Для 118 тестов исходных генераторов дополнительно установите NumPy и PyMuPDF из [файла зависимостей](analysis/requirements-analysis.txt).
@@ -108,7 +122,7 @@ npm run test:legacy
 | `apps/api/`     | Локальный API на Node.js и Express. Ajv для контрактов, SQLite для сохранения проектов и конфигураций.  |
 | `fusion-addin/` | Локальная интеграция с Fusion для получения проверенных заданий и публикации событий построения.        |
 
-Phase 2C.3C охватывает полную пространственную оптику, механику и Keepout новых вариантов. Geometry Plan и нативное построение следуют отдельными этапами. [Дорожная карта CAD Engine](docs/architecture/migration-roadmap.md).
+Phase 2C.4 объединит рассчитанные компоненты и результаты инженерных проверок в Geometry Plan. Нативное построение следует отдельным этапом. [Дорожная карта CAD Engine](docs/architecture/migration-roadmap.md).
 
 ## Локальные файлы
 

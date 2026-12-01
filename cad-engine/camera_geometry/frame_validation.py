@@ -30,6 +30,8 @@ class ShellWitness:
     euler_characteristic: int
     minimum_triangle_area_mm2: float
     signed_volume_mm3: float
+    minimum_normal_start: Point3D | None = None
+    minimum_normal_exit: Point3D | None = None
 
 
 def displacement_lower_bound(sweep) -> float:
@@ -180,8 +182,8 @@ def sample_shell(sweep):
     # edges by construction. The chosen diagonal gives exactly 3*n*m edges.
     if minimum_area <= epsilon**2 or volume <= epsilon**3:
         raise GeometryError("frame.shell", "The sampled sweep is degenerate or has inverted orientation.")
-    witness = ShellWitness(n, count, n * columns - 3 * n * columns + count, minimum_area, volume)
     minimum = math.inf
+    critical = (None, None)
     ray_limit = width + sweep.height.maximum_depth - sweep.groove.inner_bottom_depth_mm + cell_size
     for face, origin, direction in rays:
         end = origin + direction * ray_limit
@@ -191,7 +193,10 @@ def sample_shell(sweep):
                   default=math.inf)
         if not math.isfinite(hit) or hit > ray_limit:
             raise GeometryError("frame.normalProbe", "A local inner-face normal did not exit the sampled shell.")
-        minimum = min(minimum, hit)
+        if hit < minimum:
+            minimum = hit
+            critical = (origin, origin + direction*hit)
     if not rays:
         raise GeometryError("frame.normalProbe", "No usable local spatial normal was sampled.")
+    witness = ShellWitness(n, count, n * columns - 3 * n * columns + count, minimum_area, volume, *critical)
     return witness, minimum, len(rays)

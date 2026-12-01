@@ -20,6 +20,10 @@ const targets = {
   frameGeometry: ["-S", "-m", "unittest", "discover", "-s", "tests/frame_geometry_python", "-v"],
   frameParity: ["-S", "tests/frame_geometry_python/frame_parity.py"],
   frameScenarios: ["-S", "tests/frame_geometry_python/frame_scenarios.py"],
+  engineering: ["cad-engine/engineering_library.py"],
+  engineeringGeometry: ["-S", "-m", "unittest", "discover", "-s", "tests/engineering_python", "-v"],
+  engineeringParity: ["-S", "tests/engineering_python/parity.py"],
+  engineeringScenarios: ["tests/engineering_python/scenarios.py"],
 };
 const selected = process.argv[2];
 if (!Object.hasOwn(targets, selected))
@@ -27,7 +31,7 @@ if (!Object.hasOwn(targets, selected))
 const windows = process.platform === "win32";
 const local = join(root, windows ? ".venv/Scripts/python.exe" : ".venv/bin/python");
 const python = process.env.PYTHON ?? (existsSync(local) ? local : windows ? "python" : "python3");
-const run = spawnSync(python, targets[selected], {
+const run = spawnSync(python, [...targets[selected], ...process.argv.slice(3)], {
   cwd: root,
   encoding: "utf8",
   stdio: "inherit",

@@ -32,6 +32,7 @@ class CameraFramePlan:
     thickness: FrameThickness | None
     shell: ShellWitness | None
     checks: tuple[CameraCheck, ...]
+    body: CasePlan | None = None
 
     @property
     def applicability(self) -> str:
@@ -131,7 +132,7 @@ def _calculate_frame(phone, template, configuration, body, limits, camera, offse
         plan = result.plan
         openings = material_openings(plan, body, frame.enabled)
         if not frame.enabled:
-            return FrameCalculation(CameraFramePlan(plan, openings, None, None, None, plan.checks), warnings=warnings)
+            return FrameCalculation(CameraFramePlan(plan, openings, None, None, None, plan.checks, body), warnings=warnings)
         path = contour_path(plan.aperture)
         periodic = plan.strategy == "asymmetric"
         height = make_height(phone, plan.aperture, path, bounds, height_inputs, periodic=periodic, archived=controls)
@@ -144,7 +145,7 @@ def _calculate_frame(phone, template, configuration, body, limits, camera, offse
         radial, checks = certify_frame(sweep, body, limits, frame.groove)
         shell, normal, rays = sample_shell(sweep)
         thickness = FrameThickness(offsets.wall, *radial, normal, rays)
-        return FrameCalculation(CameraFramePlan(plan, openings, sweep, thickness, shell, plan.checks + checks),
+        return FrameCalculation(CameraFramePlan(plan, openings, sweep, thickness, shell, plan.checks + checks, body),
                                 warnings=warnings)
     except GeometryError as error:
         return FrameCalculation(None, (error.diagnostic,), warnings)

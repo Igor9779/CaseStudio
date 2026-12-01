@@ -32,9 +32,13 @@
     "frame:parity": "node scripts/python-tests.mjs frameParity",
     "frame:scenarios": "node scripts/python-tests.mjs frameScenarios",
     "test:frame": "node scripts/python-tests.mjs frameGeometry",
+    "engineering:check": "node scripts/python-tests.mjs engineering",
+    "engineering:parity": "node scripts/python-tests.mjs engineeringParity",
+    "engineering:scenarios": "node scripts/python-tests.mjs engineeringScenarios",
+    "test:engineering": "node scripts/python-tests.mjs engineeringGeometry",
     "geometry:parity": "node scripts/python-tests.mjs parity",
     "test:legacy": "node scripts/python-tests.mjs legacy",
-    "test": "npm run test:ts && npm run test:python && npm run test:geometry && npm run test:case-body && npm run test:camera && npm run test:frame",
+    "test": "npm run test:ts && npm run test:python && npm run test:geometry && npm run test:case-body && npm run test:camera && npm run test:frame && npm run test:engineering",
     "check": "npm run contracts:check && npm run reference:check && npm run typecheck && npm run lint && npm run format:check && npm test && npm run test:legacy"
   },
   "devDependencies": {
