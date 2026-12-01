@@ -205,7 +205,7 @@ function ProjectBar() {
       </div>
       {project && (
         <div className="project-badges">
-          <span className="mobile-fixture-badge">Fixture</span>
+          {source === "reference" && <span className="mobile-fixture-badge">Fixture</span>}
           <span className="project-device">
             <LockKeyhole size={13} aria-hidden="true" />
             {project.profile.identity.modelName}

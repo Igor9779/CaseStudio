@@ -31,6 +31,8 @@ Phase 3.2 добавляет Parameter Inspector, Measurement Explorer, Componen
 
 Phase 3.3 добавляет локальный инженерный черновик, редактирование разрешённых параметров, историю и сравнение изменений. Запрос из интерфейса можно экспортировать для офлайн Python CLI. [Черновик конфигурации](docs/architecture/configuration-draft-editor.md), [состав полей](docs/architecture/schema-driven-parameter-editor.md), [отчёт Phase 3.3](docs/architecture/phase-3-3-report.md).
 
+Phase 5.1 добавляет **Prepare Fusion Build** на вкладке Export. Пакет связывает рассчитанный GeometryPlan с BuildRequest. Пользователь подтвердил полный файловый обмен с Autodesk Fusion 360 для задания `build.43f70bae-b77d-4a27-9492-c258838f2b21`. CaseStudioFusionBridge прочитал скачанный пакет, успешно проверил 41 декларативную CAD-операцию и сохранил `preflight.json`. Case Studio приняла отчёт обратно в то же задание. Статусы Native build и Native BRep — `notRun`, Production — `blocked`. [Ручной запуск на macOS](docs/development/fusion-bridge-manual-setup.md) · [Отчёт Phase 5.1](docs/architecture/phase-5-1-report.md#ручная-проверка-в-autodesk-fusion-360).
+
 ## Что есть в проекте
 
 | Путь                                                 | Содержание                                                                                                                          |

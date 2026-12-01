@@ -117,7 +117,7 @@ export const sections = {
     name: "Export",
     icon: Download,
     group: "review",
-    description: "Inspect the archived GeometryPlan and the template’s supported CAD targets.",
+    description: "Download GeometryPlan and prepare manual Fusion preflight.",
     categories: ["export"],
     measurements: [],
   },

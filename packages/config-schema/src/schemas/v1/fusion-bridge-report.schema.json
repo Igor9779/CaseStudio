@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/fusion-bridge-report.schema.json",
+  "title": "FusionBridgeReport",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "FusionBridgeReport"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "bridgeVersion": {
+      "const": "1.0.0"
+    },
+    "manifestSha256": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+    },
+    "geometryPlanRef": {
+      "$ref": "https://schemas.casestudio.local/v1/geometry-plan.schema.json#/$defs/GeometryPlanRef"
+    },
+    "preflight": {
+      "const": "pass"
+    },
+    "nativeBuild": {
+      "const": "notRun"
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/FusionPreflightOperation"
+      }
+    },
+    "result": {
+      "$ref": "https://schemas.casestudio.local/v1/build-result.schema.json"
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "bridgeVersion",
+    "manifestSha256",
+    "geometryPlanRef",
+    "preflight",
+    "nativeBuild",
+    "operations",
+    "result"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "FusionPreflightOperation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "kind": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "componentRef": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "plannedStatus": {
+          "enum": ["planned", "unresolved"]
+        },
+        "implementation": {
+          "const": "notImplemented"
+        },
+        "status": {
+          "enum": ["unsupported", "blocked", "skipped"]
+        },
+        "blockedBy": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "componentRef",
+        "plannedStatus",
+        "implementation",
+        "status",
+        "blockedBy"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

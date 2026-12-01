@@ -30,7 +30,8 @@ class Contracts(unittest.TestCase):
 
     def test_meta_schemas_and_local_references(self):
         self.assertTrue(FIXTURES["synthetic"])
-        self.assertEqual(18, len(SCHEMAS))
+        self.assertEqual(20, len(SCHEMAS))
+        self.assertTrue({"FusionBuildPackage", "FusionBridgeReport"}.issubset(SCHEMAS))
 
         def refs(value):
             if isinstance(value, dict):
@@ -55,6 +56,8 @@ class Contracts(unittest.TestCase):
             "Common", "CameraStrategyRegistry", "CaseValidationPolicy", "GeometryCalculationRequest",
             "GeometryPlan", "GeometryPlanDiagnostics", "GeometryLibraryManifest",
         }
+        # The bridge suite validates both envelopes with a real GeometryPlan and BuildResult.
+        covered_elsewhere.update({"FusionBuildPackage", "FusionBridgeReport"})
         self.assertEqual(set(SCHEMAS) - covered_elsewhere, set(FIXTURES["valid"]))
         for name, value in FIXTURES["valid"].items():
             with self.subTest(contract=name):

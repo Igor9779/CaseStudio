@@ -12,6 +12,8 @@ export type ContractDocument =
   | CaseTemplate
   | CaseValidationPolicy
   | ExportArtifact
+  | FusionBridgeReport
+  | FusionBuildPackage
   | GeometryCalculationRequest
   | GeometryLibraryManifest
   | GeometryPlanDiagnostics
@@ -126,6 +128,11 @@ export type Count = number;
  * via the `definition` "ImplementationStatus".
  */
 export type ImplementationStatus = "implemented" | "partial" | "planned" | "unsupported";
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionPhysicalTarget".
+ */
+export type FusionPhysicalTarget = "TPU_Case" | "Camera_Frame";
 /**
  * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
  * via the `definition` "EngineMode".
@@ -659,6 +666,82 @@ export interface CaseValidationPolicy {
     mode: "experimental";
     evidence: PinnedFile;
   }[];
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionBridgeReport".
+ */
+export interface FusionBridgeReport {
+  type: "FusionBridgeReport";
+  schemaVersion: "1.0.0";
+  bridgeVersion: "1.0.0";
+  manifestSha256: Sha256;
+  geometryPlanRef: GeometryPlanRef;
+  preflight: "pass";
+  nativeBuild: "notRun";
+  /**
+   * @minItems 1
+   * @maxItems 256
+   */
+  operations: [FusionPreflightOperation, ...FusionPreflightOperation[]];
+  result: BuildResult;
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionPreflightOperation".
+ */
+export interface FusionPreflightOperation {
+  id: Identifier;
+  kind: Identifier;
+  componentRef: Identifier;
+  plannedStatus: "planned" | "unresolved";
+  implementation: "notImplemented";
+  status: "unsupported" | "blocked" | "skipped";
+  blockedBy: Identifier[];
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionBuildPackage".
+ */
+export interface FusionBuildPackage {
+  type: "FusionBuildPackage";
+  schemaVersion: "1.0.0";
+  manifest: FusionBuildManifest;
+  files: {
+    "build-request.json": string;
+    "geometry-plan.json": string;
+  };
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionBuildManifest".
+ */
+export interface FusionBuildManifest {
+  bridgeProtocol: "1.0.0";
+  requestId: Identifier;
+  calculationJobId: string;
+  calculationRequestSha256: Sha256;
+  draftRevision: number;
+  geometryPlanRef: GeometryPlanRef;
+  policy: "experimentalPreflight";
+  acknowledgement: "experimental-preflight-v1";
+  /**
+   * @minItems 1
+   * @maxItems 2
+   */
+  targetComponents: [FusionPhysicalTarget] | [FusionPhysicalTarget, FusionPhysicalTarget];
+  files: {
+    "build-request.json": FusionPackageFile;
+    "geometry-plan.json": FusionPackageFile;
+  };
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionPackageFile".
+ */
+export interface FusionPackageFile {
+  bytes: number;
+  sha256: Sha256;
 }
 /**
  * This interface was referenced by `ContractTypeIndex`'s JSON-Schema

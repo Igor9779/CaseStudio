@@ -40,7 +40,7 @@
     "test:engineering": "node scripts/python-tests.mjs engineeringGeometry",
     "geometry:parity": "node scripts/python-tests.mjs parity",
     "test:legacy": "node scripts/python-tests.mjs legacy",
-    "test": "npm run test:ts && npm run test:python && npm run test:geometry && npm run test:case-body && npm run test:camera && npm run test:frame && npm run test:engineering && npm run geometry-plan:check && npm run test:web && npm run test:api",
+    "test": "npm run test:ts && npm run test:python && npm run test:geometry && npm run test:case-body && npm run test:camera && npm run test:frame && npm run test:engineering && npm run geometry-plan:check && npm run test:web && npm run test:api && npm run test:fusion-bridge",
     "check": "npm run contracts:check && npm run reference:check && npm run typecheck && npm run lint && npm run format:check && npm test && npm run test:legacy",
     "geometry-plan": "node scripts/python-tests.mjs geometryPlan",
     "geometry-plan:check": "node scripts/python-tests.mjs geometryPlanTests",
@@ -52,7 +52,8 @@
     "dev": "npm run build:api && node scripts/dev.mjs",
     "dev:api": "npm run build:api && npm run dev -w @case-studio/api",
     "build:api": "npm run build && npm run build -w @case-studio/api",
-    "test:api": "npm run build && npm run test -w @case-studio/api"
+    "test:api": "npm run build && npm run test -w @case-studio/api",
+    "test:fusion-bridge": "node scripts/python-tests.mjs fusionBridge"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

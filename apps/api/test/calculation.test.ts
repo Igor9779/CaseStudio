@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { once } from "node:events";
@@ -10,6 +11,8 @@ import type { CalculationHealth, CalculationJob } from "@case-studio/shared/loca
 import { loopback, projectRoot, readConfig } from "../src/config.js";
 import { createEngineProbe } from "../src/engine.js";
 import { createHttpApp } from "../src/http.js";
+import { createFusionBuilds } from "../src/fusion-builds.js";
+import { validateContract } from "@case-studio/config-schema";
 import { createJobQueue } from "../src/jobs.js";
 import { createPythonRunner } from "../src/python-runner.js";
 import {
@@ -40,7 +43,8 @@ async function setup(overrides: Partial<typeof config> = {}) {
   const runner = createPythonRunner(settings);
   const engine = createEngineProbe(runner, policy);
   const jobs = createJobQueue(settings, runner, engine);
-  const server = createHttpApp(settings, policy, engine, jobs).listen(0, loopback);
+  const builds = createFusionBuilds(settings.python, jobs);
+  const server = createHttpApp(settings, policy, engine, jobs, builds).listen(0, loopback);
   await once(server, "listening");
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("Loopback test server unavailable.");
@@ -69,13 +73,14 @@ async function setup(overrides: Partial<typeof config> = {}) {
     async close() {
       const closed = new Promise<void>((resolve) => server.close(() => resolve()));
       server.closeAllConnections();
-      await Promise.all([closed, jobs.close(), runner.close()]);
+      await Promise.all([closed, jobs.close(), runner.close(), builds.close()]);
     },
   };
 }
 
 async function completed(api: Awaited<ReturnType<typeof setup>>, id: string) {
-  for (let i = 0; i < 300; i++) {
+  const deadline = Date.now() + config.pythonTimeoutMs + 10000;
+  while (Date.now() < deadline) {
     const status = await api.get(`/api/calculations/${id}`);
     expect(status.ok).toBe(true);
     const job: CalculationJob = await status.json();
@@ -87,6 +92,18 @@ async function completed(api: Awaited<ReturnType<typeof setup>>, id: string) {
 
 describe("real loopback and Python", () => {
   let api: Awaited<ReturnType<typeof setup>>;
+  let nominalJob: Promise<CalculationJob> | undefined;
+  function getNominalJob() {
+    return (nominalJob ??= (async () => {
+      const request = trial({});
+      const response = await api.post("/api/calculations", request);
+      expect(response.status).toBe(202);
+      const queued: CalculationJob = await response.json();
+      expect(queued.requestSha256).toBe(sha256(request));
+      expect(response.headers.get("location")).toBe(`/api/calculations/${queued.id}`);
+      return completed(api, queued.id);
+    })());
+  }
   beforeAll(async () => {
     api = await setup();
     await api.engine.refresh();
@@ -146,33 +163,34 @@ describe("real loopback and Python", () => {
       expect((await api.post("/api/calculations", value)).status).toBe(status);
   });
 
-  it("runs the actual unchanged dynamic pipeline with the nominal groove regression", async () => {
-    const request = trial({});
-    const response = await api.post("/api/calculations", request);
-    expect(response.status).toBe(202);
-    const queued: CalculationJob = await response.json();
-    expect(queued.requestSha256).toBe(sha256(request));
-    expect(response.headers.get("location")).toBe(`/api/calculations/${queued.id}`);
-    const job = await completed(api, queued.id);
-    expect(job.status).toBe("completed");
-    expect(job.timings?.pipelineMs).toBeGreaterThan(0);
-    const result = await api.get(`/api/calculations/${job.id}/result`);
-    const bytes = Buffer.from(await result.arrayBuffer());
-    const plan = checkPlan(bytes, request, "1.0.0");
-    expect(plan.identity.resultSha256).toBe(job.resultSha256);
-    expect(plan.provenance.archivedBinding).toBeNull();
-    expect(
-      plan.validation.records.find(
-        ({ result: row }) => row.checkId === "optics.flash.rear-flash.outer-screen",
-      )?.result.measured,
-    ).toBeCloseTo(0.08614897694729073, 9);
-    expect(plan.readiness.production).toBe("blocked");
-    expect(() => checkPlan(bytes, trial({ "fusion.wallThickness": 1.8 }), "1.0.0")).toThrow(
-      /binding/,
-    );
-    plan.readiness.production = "eligible";
-    expect(() => checkPlan(Buffer.from(JSON.stringify(plan)), request, "1.0.0")).toThrow(/SHA-256/);
-  }, 35000);
+  it(
+    "runs the actual unchanged dynamic pipeline with the nominal groove regression",
+    async () => {
+      const request = trial({});
+      const job = await getNominalJob();
+      expect(job.status).toBe("completed");
+      expect(job.timings?.pipelineMs).toBeGreaterThan(0);
+      const result = await api.get(`/api/calculations/${job.id}/result`);
+      const bytes = Buffer.from(await result.arrayBuffer());
+      const plan = checkPlan(bytes, request, "1.0.0");
+      expect(plan.identity.resultSha256).toBe(job.resultSha256);
+      expect(plan.provenance.archivedBinding).toBeNull();
+      expect(
+        plan.validation.records.find(
+          ({ result: row }) => row.checkId === "optics.flash.rear-flash.outer-screen",
+        )?.result.measured,
+      ).toBeCloseTo(0.08614897694729073, 9);
+      expect(plan.readiness.production).toBe("blocked");
+      expect(() => checkPlan(bytes, trial({ "fusion.wallThickness": 1.8 }), "1.0.0")).toThrow(
+        /binding/,
+      );
+      plan.readiness.production = "eligible";
+      expect(() => checkPlan(Buffer.from(JSON.stringify(plan)), request, "1.0.0")).toThrow(
+        /SHA-256/,
+      );
+    },
+    config.pythonTimeoutMs + 15000,
+  );
 
   it("keeps a failed job for inspection and expires it without retaining corrupt output", async () => {
     const queue = createJobQueue(
@@ -210,6 +228,90 @@ describe("real loopback and Python", () => {
     expect(plan.geometry.body).not.toBeNull();
     expect(plan.geometry.camera).toBeNull();
     expect(plan.diagnostics.map(({ code }) => code)).toContain("stack.envelope");
+  }, 20000);
+  it(
+    "prepares and downloads a real package and imports an independently generated bound BuildResult",
+    async () => {
+      const done = await getNominalJob();
+      const intent = {
+        calculationJobId: done.id,
+        calculationRequestSha256: done.requestSha256,
+        resultSha256: done.resultSha256,
+        draftRevision: 3,
+        targetComponents: ["TPU_Case", "Camera_Frame"],
+        acknowledgement: "experimental-preflight-v1",
+      };
+      expect(
+        (await api.post("/api/builds/prepare", { ...intent, acknowledgement: "" })).status,
+      ).toBe(422);
+      expect(
+        (await api.post("/api/builds/prepare", { ...intent, resultSha256: "a".repeat(64) })).status,
+      ).toBe(409);
+      const response = await api.post("/api/builds/prepare", intent);
+      expect(response.status).toBe(201);
+      const summary = await response.json();
+      expect(summary.report).toBeNull();
+      expect((await api.get(`/api/builds/${summary.id}`)).status).toBe(200);
+      const download = await api.get(`/api/builds/${summary.id}/package`);
+      expect(download.headers.get("content-disposition")).toContain(".build.json");
+      const raw = await download.text();
+      const packageResult = validateContract("FusionBuildPackage", JSON.parse(raw));
+      if (!packageResult.ok) throw new Error("Expected an issued Build Package.");
+      expect(packageResult.value.files["geometry-plan.json"]).toBe(
+        await (await api.get(`/api/calculations/${done.id}/result`)).text(),
+      );
+      const verify = spawnSync(
+        config.python,
+        [
+          "-I",
+          "-B",
+          join(projectRoot, "fusion-bridge/CaseStudioFusionBridge/preflight_cli.py"),
+          "-",
+        ],
+        { input: raw, encoding: "utf8", timeout: 20000, maxBuffer: 65536 },
+      );
+      expect(verify.status, verify.stderr).toBe(0);
+      const imported = await (
+        await api.post(`/api/builds/${summary.id}/result`, JSON.parse(verify.stdout))
+      ).json();
+      expect(imported.report).toMatchObject({
+        preflight: "pass",
+        nativeBuild: "notRun",
+        result: { status: "partial", exports: [] },
+      });
+      expect(imported.report.operations).toHaveLength(41);
+      const second = await (
+        await api.post("/api/builds/prepare", { ...intent, targetComponents: ["TPU_Case"] })
+      ).json();
+      expect((await api.post(`/api/builds/${second.id}/result`, imported.report)).status).toBe(409);
+      expect(
+        (
+          await api.post(`/api/builds/${summary.id}/result`, {
+            ...imported.report,
+            nativeBuild: "success",
+          })
+        ).status,
+      ).toBe(422);
+    },
+    config.pythonTimeoutMs + 45000,
+  );
+
+  it("rejects experimental package preparation for an authentic partial plan", async () => {
+    const job: CalculationJob = await (
+      await api.post("/api/calculations", trial({ "v64.LEATHER": 0.7 }))
+    ).json();
+    const done = await completed(api, job.id);
+    expect(done.status).toBe("partial");
+    const response = await api.post("/api/builds/prepare", {
+      calculationJobId: done.id,
+      calculationRequestSha256: done.requestSha256,
+      resultSha256: done.resultSha256,
+      draftRevision: 2,
+      targetComponents: ["TPU_Case"],
+      acknowledgement: "experimental-preflight-v1",
+    });
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ error: { code: "build.calculation" } });
   }, 20000);
 });
 

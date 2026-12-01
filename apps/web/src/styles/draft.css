@@ -245,3 +245,60 @@
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
+
+.fusion-build-panel,
+.fusion-build-form,
+.fusion-build-result {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.fusion-build-panel {
+  padding: 14px 16px;
+  font-size: 13px;
+}
+.fusion-build-panel p,
+.fusion-build-panel ul,
+.fusion-build-panel fieldset,
+.fusion-build-panel h3,
+.fusion-build-panel dl {
+  margin: 0;
+}
+.fusion-build-form fieldset {
+  padding: 8px 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.fusion-build-form > button {
+  justify-self: start;
+}
+.fusion-build-findings {
+  padding-inline-start: 20px;
+  overflow-wrap: anywhere;
+}
+.fusion-build-result {
+  padding: 12px 0;
+  border-block: 1px solid var(--border);
+}
+.fusion-build-result dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.fusion-build-result dd {
+  margin: 0;
+  font-weight: 650;
+}
+.fusion-import {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.fusion-import input {
+  max-width: 100%;
+}
+
+.fusion-build-result h3 {
+  font-weight: 650;
+}

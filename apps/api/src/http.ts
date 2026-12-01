@@ -10,12 +10,14 @@ import type { EngineProbe } from "./engine.js";
 import { ApiError, apiError, reportEvent } from "./errors.js";
 import type { createJobQueue } from "./jobs.js";
 import { checkRequest } from "./validation.js";
+import { createFusionBuilds } from "./fusion-builds.js";
 
 export function createHttpApp(
   config: ApiConfig,
   policy: DraftPolicy,
   engine: EngineProbe,
   jobs: ReturnType<typeof createJobQueue>,
+  builds: ReturnType<typeof createFusionBuilds> = createFusionBuilds(config.python, jobs),
 ) {
   const app = express();
   const attempts: number[] = [];
@@ -97,6 +99,18 @@ export function createHttpApp(
   );
   app.post("/api/calculations/:id/cancel", (req, res) =>
     res.status(202).json(jobs.cancel(req.params.id)),
+  );
+  app.post("/api/builds/prepare", async (req, res) => {
+    const summary = await builds.prepare(req.body);
+    res.location(`/api/builds/${summary.id}`).status(201).json(summary);
+  });
+  app.get("/api/builds/:id", (req, res) => res.json(builds.status(req.params.id)));
+  app.get("/api/builds/:id/package", (req, res) => {
+    const data = builds.package(req.params.id);
+    res.attachment(`case-studio-${req.params.id}.build.json`).type("application/json").send(data);
+  });
+  app.post("/api/builds/:id/result", (req, res) =>
+    res.json(builds.importReport(req.params.id, req.body)),
   );
   app.use((_req, _res, next) =>
     next(apiError(404, "http.notFound", "This local API route does not exist.")),

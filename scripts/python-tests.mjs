@@ -25,6 +25,7 @@ const targets = {
   engineeringParity: ["-S", "tests/engineering_python/parity.py"],
   engineeringScenarios: ["tests/engineering_python/scenarios.py"],
   geometryPlan: ["-m", "geometry_plan"],
+  fusionBridge: ["-B", "-m", "unittest", "discover", "-s", "tests/fusion_bridge_python", "-v"],
   geometryPlanTests: ["-m", "unittest", "discover", "-s", "tests/geometry_plan_python", "-v"],
   geometryPlanScenarios: ["tests/geometry_plan_python/scenarios.py"],
   engineeringRegression: ["-S", "tests/engineering_python/regression_d.py"],

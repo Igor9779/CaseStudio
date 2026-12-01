@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/fusion-build-package.schema.json",
+  "title": "FusionBuildPackage",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "FusionBuildPackage"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "manifest": {
+      "$ref": "#/$defs/FusionBuildManifest"
+    },
+    "files": {
+      "type": "object",
+      "properties": {
+        "build-request.json": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4194304
+        },
+        "geometry-plan.json": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4194304
+        }
+      },
+      "required": ["build-request.json", "geometry-plan.json"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["type", "schemaVersion", "manifest", "files"],
+  "additionalProperties": false,
+  "$defs": {
+    "FusionPhysicalTarget": {
+      "enum": ["TPU_Case", "Camera_Frame"]
+    },
+    "FusionPackageFile": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4194304
+        },
+        "sha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        }
+      },
+      "required": ["bytes", "sha256"],
+      "additionalProperties": false
+    },
+    "FusionBuildManifest": {
+      "type": "object",
+      "properties": {
+        "bridgeProtocol": {
+          "const": "1.0.0"
+        },
+        "requestId": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "calculationJobId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+        },
+        "calculationRequestSha256": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Sha256"
+        },
+        "draftRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "geometryPlanRef": {
+          "$ref": "https://schemas.casestudio.local/v1/geometry-plan.schema.json#/$defs/GeometryPlanRef"
+        },
+        "policy": {
+          "const": "experimentalPreflight"
+        },
+        "acknowledgement": {
+          "const": "experimental-preflight-v1"
+        },
+        "targetComponents": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/FusionPhysicalTarget"
+          }
+        },
+        "files": {
+          "type": "object",
+          "properties": {
+            "build-request.json": {
+              "$ref": "#/$defs/FusionPackageFile"
+            },
+            "geometry-plan.json": {
+              "$ref": "#/$defs/FusionPackageFile"
+            }
+          },
+          "required": ["build-request.json", "geometry-plan.json"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "bridgeProtocol",
+        "requestId",
+        "calculationJobId",
+        "calculationRequestSha256",
+        "draftRevision",
+        "geometryPlanRef",
+        "policy",
+        "acknowledgement",
+        "targetComponents",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

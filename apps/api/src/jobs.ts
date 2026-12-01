@@ -45,7 +45,7 @@ export function createJobQueue(config: Limits, runner: Runner, engine: EnginePro
   function finish(record: Record, status: JobStatus) {
     record.info.status = status;
     record.info.finishedAt = new Date().toISOString();
-    record.request = null;
+    if (!record.result) record.request = null;
     reportEvent("calculation.finished", { id: record.info.id, status });
   }
 
@@ -164,6 +164,16 @@ export function createJobQueue(config: Limits, runner: Runner, engine: EnginePro
           "There is no validated GeometryPlan for this job.",
         );
       return record.result;
+    },
+    buildSource(id: string) {
+      const record = lookup(id);
+      if (!record.request || !record.result || record.info.status !== "completed")
+        throw apiError(
+          409,
+          "build.calculation",
+          "A complete retained calculation is required for Fusion preflight.",
+        );
+      return { request: record.request, result: record.result, job: { ...record.info } };
     },
     cancel(id: string) {
       const record = lookup(id);

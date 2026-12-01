@@ -24,7 +24,11 @@
       "types": "./dist/local-calculation.d.ts",
       "import": "./dist/local-calculation.js"
     },
-    "./draft-metadata": "./dist/draft-metadata.json"
+    "./draft-metadata": "./dist/draft-metadata.json",
+    "./fusion-build": {
+      "types": "./dist/fusion-build.d.ts",
+      "import": "./dist/fusion-build.js"
+    }
   },
   "dependencies": {
     "@case-studio/config-schema": "0.2.0"

@@ -21,6 +21,7 @@ import {
   ValidationExplorer,
 } from "../components/engineering/Explorers";
 import { CameraStrategies, ParameterBrowser } from "../components/engineering/ParameterBrowser";
+import { FusionBuildPanel } from "../components/engineering/FusionBuildPanel";
 import { EngineeringSketch } from "../components/engineering/EngineeringSketch";
 import { InspectLink, PanelHeader } from "../components/engineering/elements";
 import { NotFound } from "./LibraryPages";
@@ -155,6 +156,7 @@ function Exports({ plan }: { plan: GeometryPlan }) {
           )}
         </div>
       </section>
+      <FusionBuildPanel />
       <section className="panel">
         <PanelHeader title="Native export targets" meta="Planned" />
         <table className="data-table">

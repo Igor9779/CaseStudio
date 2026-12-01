@@ -7,16 +7,18 @@ import schema4 from "../schemas/v1/case-template.schema.json" with { type: "json
 import schema5 from "../schemas/v1/case-validation-policy.schema.json" with { type: "json" };
 import schema6 from "../schemas/v1/common.schema.json" with { type: "json" };
 import schema7 from "../schemas/v1/export-artifact.schema.json" with { type: "json" };
-import schema8 from "../schemas/v1/geometry-calculation-request.schema.json" with { type: "json" };
-import schema9 from "../schemas/v1/geometry-library-manifest.schema.json" with { type: "json" };
-import schema10 from "../schemas/v1/geometry-plan-diagnostics.schema.json" with { type: "json" };
-import schema11 from "../schemas/v1/geometry-plan.schema.json" with { type: "json" };
-import schema12 from "../schemas/v1/parameter-catalog.schema.json" with { type: "json" };
-import schema13 from "../schemas/v1/parameter-definition.schema.json" with { type: "json" };
-import schema14 from "../schemas/v1/phone-profile.schema.json" with { type: "json" };
-import schema15 from "../schemas/v1/planned-feature-catalog.schema.json" with { type: "json" };
-import schema16 from "../schemas/v1/project-version.schema.json" with { type: "json" };
-import schema17 from "../schemas/v1/validation-result.schema.json" with { type: "json" };
+import schema8 from "../schemas/v1/fusion-bridge-report.schema.json" with { type: "json" };
+import schema9 from "../schemas/v1/fusion-build-package.schema.json" with { type: "json" };
+import schema10 from "../schemas/v1/geometry-calculation-request.schema.json" with { type: "json" };
+import schema11 from "../schemas/v1/geometry-library-manifest.schema.json" with { type: "json" };
+import schema12 from "../schemas/v1/geometry-plan-diagnostics.schema.json" with { type: "json" };
+import schema13 from "../schemas/v1/geometry-plan.schema.json" with { type: "json" };
+import schema14 from "../schemas/v1/parameter-catalog.schema.json" with { type: "json" };
+import schema15 from "../schemas/v1/parameter-definition.schema.json" with { type: "json" };
+import schema16 from "../schemas/v1/phone-profile.schema.json" with { type: "json" };
+import schema17 from "../schemas/v1/planned-feature-catalog.schema.json" with { type: "json" };
+import schema18 from "../schemas/v1/project-version.schema.json" with { type: "json" };
+import schema19 from "../schemas/v1/validation-result.schema.json" with { type: "json" };
 
 export const schemaDocuments = {
   BuildRequest: schema0,
@@ -27,14 +29,16 @@ export const schemaDocuments = {
   CaseValidationPolicy: schema5,
   Common: schema6,
   ExportArtifact: schema7,
-  GeometryCalculationRequest: schema8,
-  GeometryLibraryManifest: schema9,
-  GeometryPlanDiagnostics: schema10,
-  GeometryPlan: schema11,
-  ParameterCatalog: schema12,
-  ParameterDefinition: schema13,
-  PhoneProfile: schema14,
-  PlannedFeatureCatalog: schema15,
-  ProjectVersion: schema16,
-  ValidationResult: schema17,
+  FusionBridgeReport: schema8,
+  FusionBuildPackage: schema9,
+  GeometryCalculationRequest: schema10,
+  GeometryLibraryManifest: schema11,
+  GeometryPlanDiagnostics: schema12,
+  GeometryPlan: schema13,
+  ParameterCatalog: schema14,
+  ParameterDefinition: schema15,
+  PhoneProfile: schema16,
+  PlannedFeatureCatalog: schema17,
+  ProjectVersion: schema18,
+  ValidationResult: schema19,
 } as const;

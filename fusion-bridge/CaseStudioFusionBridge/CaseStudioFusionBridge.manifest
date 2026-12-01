@@ -1,0 +1,12 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Case Studio",
+  "description": {
+    "": "Verify a Case Studio Build Package and save a preflight BuildResult. Native build not run."
+  },
+  "supportedOS": "mac",
+  "version": "1.0.0",
+  "runOnStartup": false,
+  "editEnabled": true
+}
