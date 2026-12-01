@@ -93,16 +93,19 @@ export function InspectLink({
   selection,
   index,
   children,
+  onClick,
 }: {
   selection: Selection;
   index: EngineeringIndex;
   children?: ReactNode;
+  onClick?: () => void;
 }) {
   const active = useInspection();
   return (
     <Link
       className="inspect-link"
       to={selectionHref(selection, index)}
+      onClick={onClick}
       aria-current={sameSelection(selection, active) ? "true" : undefined}
       aria-label={children === undefined ? `Inspect ${index.label(selection)}` : undefined}
     >

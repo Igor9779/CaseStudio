@@ -33,6 +33,9 @@ import { buildEngineeringIndex, readSelection } from "../../domain/engineering";
 import { EngineeringContext, InspectionContext } from "../engineering/context";
 import { EntityInspector } from "../engineering/EntityInspector";
 import { GlobalSearch } from "../engineering/GlobalSearch";
+import { DraftToolbar } from "../engineering/DraftToolbar";
+import { createDraftPolicy } from "../../domain/configuration-draft";
+import { useEngineeringDraft } from "../../stores/engineering-draft";
 import type { CalculationService } from "../../services/calculation";
 import {
   selectCurrentPlan,
@@ -450,6 +453,13 @@ export function AppShell({ service }: { service: CalculationService }) {
     () => (library && currentPlan ? buildEngineeringIndex(library, currentPlan) : null),
     [library, currentPlan],
   );
+  const draftPolicy = useMemo(
+    () => (library && index ? createDraftPolicy(library, index) : null),
+    [library, index],
+  );
+  useEffect(() => {
+    if (draftPolicy) useEngineeringDraft.getState().mount(draftPolicy);
+  }, [draftPolicy]);
   const candidate = useMemo(() => readSelection(query), [query]);
   const selection = candidate && index?.has(candidate) ? candidate : null;
   const selectedKey = selection ? selection.kind + ":" + selection.id : null;
@@ -529,6 +539,7 @@ export function AppShell({ service }: { service: CalculationService }) {
             menuRef={menuRef}
           />
           <ProjectBar />
+          {index && workspaceRoute && <DraftToolbar index={index} />}
           <div className="workspace-grid" data-nav-hidden={navHidden}>
             <Navigation onClose={closeNavigation} />
             {navOpen && (

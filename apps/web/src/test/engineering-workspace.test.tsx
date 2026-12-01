@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -201,7 +201,9 @@ describe("engineering workspace", () => {
     show("/workspace/case-body?inspect=parameter&id=absent.parameter");
     await screen.findByRole("heading", { name: "Case Body" });
     await screen.findByRole("tab", { name: "Overview" });
-    expect(screen.getByTestId("route").textContent).toBe("/workspace/case-body");
+    await waitFor(() =>
+      expect(screen.getByTestId("route").textContent).toBe("/workspace/case-body"),
+    );
     await userEvent.click(screen.getByRole("link", { name: "Inspect Overall width" }));
     expect(
       await screen.findByRole("complementary", { name: "Measurement Inspector" }),

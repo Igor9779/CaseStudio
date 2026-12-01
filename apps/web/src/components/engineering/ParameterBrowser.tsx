@@ -20,6 +20,7 @@ import { sections } from "../../domain/sections";
 import type { SectionId } from "../../domain/sections";
 import { useExplorerFilters } from "../../stores/workspace";
 import { ParameterRow } from "../ui/data-rows";
+import { DraftSection } from "./DraftSection";
 import { Badge } from "../ui/presentation";
 import {
   FilterSelect,
@@ -168,6 +169,7 @@ export function ParameterBrowser({
         parameterLabel(a).localeCompare(parameterLabel(b));
   return (
     <div className="section-stack">
+      <DraftSection section={section} level={level} index={index} query={query} />
       {section === "camera-system" && <CameraStrategies plan={index.plan} />}
       <section className="panel" aria-label="Read-only parameters">
         <PanelHeader

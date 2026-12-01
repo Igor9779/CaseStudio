@@ -22,6 +22,13 @@ interface ConfigurationState {
   setDraft(configuration: CaseConfiguration): void;
 }
 
+function freezeReference(value: object) {
+  for (const child of Object.values(value)) {
+    if (child !== null && typeof child === "object") freezeReference(child);
+  }
+  Object.freeze(value);
+}
+
 function unavailable(error: unknown): CalculationIssue {
   return {
     code: "serviceUnavailable",
@@ -47,6 +54,7 @@ export const useConfiguration = create<ConfigurationState>((set, get) => ({
     try {
       const library = await service.loadReferenceLibrary();
       if (get().requestId !== id) return;
+      freezeReference(library.configuration);
       set({ library, draft: library.configuration });
       await get().calculate(service);
     } catch (error) {

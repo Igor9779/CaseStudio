@@ -132,8 +132,12 @@ function equalJson(left: JsonValue, right: JsonValue): boolean {
   );
 }
 
-function valueIssue(
-  parameter: ParameterDefinition,
+export function validateParameterValue(
+  parameter: {
+    dataType: ParameterDefinition["dataType"];
+    allowedValues?: readonly JsonValue[];
+    range?: { minimum?: number; maximum?: number };
+  },
   value: JsonValue,
   path: string,
 ): Issue | undefined {
@@ -197,7 +201,11 @@ export function validateDependencies(
       issues.push(issue("parameter.rangeOrder", `${path}/range`, "Minimum exceeds maximum."));
     }
     if (parameter.defaultValue !== undefined) {
-      const badDefault = valueIssue(parameter, parameter.defaultValue, `${path}/defaultValue`);
+      const badDefault = validateParameterValue(
+        parameter,
+        parameter.defaultValue,
+        `${path}/defaultValue`,
+      );
       if (badDefault) issues.push(badDefault);
     }
     if (
@@ -315,7 +323,7 @@ export function validateConfiguration(
       } else if (definition.category !== group) {
         issues.push(issue("parameter.category", path, "Override belongs to a different category."));
       } else {
-        const invalid = valueIssue(definition, value, path);
+        const invalid = validateParameterValue(definition, value, path);
         if (invalid) issues.push(invalid);
         else edits.push({ definition, path, value });
       }

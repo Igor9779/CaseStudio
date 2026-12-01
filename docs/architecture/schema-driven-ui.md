@@ -22,3 +22,7 @@
 ## Контракт GeometryPlan
 
 Конфигуратор может читать `GeometryLibraryManifest`, сохранять публичный каталог `readOnly`, проверять зависимости через `packages/shared` и передавать расчёт Python. Из результата берутся значения, размеры и причины готовности. Ключи сообщений и аргументы позволяют локализовать диагностику без разбора строк Python. [Интеграция Phase 3](frontend-integration-contract.md).
+
+## Черновик Phase 3.3
+
+На вкладках Parameters опубликованный браузер продолжает показывать эталон. Engineering Draft Mode подключает редактор поверх разрешённых входов Python. После изменений архивный план получает маркировку stale относительно черновика. [Редактор](schema-driven-parameter-editor.md), [политика](frontend-editing-policy.md), [жизненный цикл](configuration-draft-editor.md).

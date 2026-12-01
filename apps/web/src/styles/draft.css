@@ -1,0 +1,181 @@
+.draft-toolbar {
+  padding: 10px clamp(14px, 2.4vw, 34px);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.draft-actions,
+.draft-editor-tools,
+.draft-field-actions,
+.draft-field-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.draft-toolbar .button {
+  min-height: 32px;
+}
+.draft-file-menu {
+  position: relative;
+}
+.draft-file-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+.draft-file-menu summary::-webkit-details-marker {
+  display: none;
+}
+.draft-file-actions {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: max-content;
+  padding: 6px;
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+.draft-file-actions .button {
+  justify-content: flex-start;
+}
+.draft-message,
+.draft-stale {
+  margin: 8px 0 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.draft-stale {
+  padding: 6px 10px;
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-radius: 5px;
+}
+.draft-editor-note,
+.draft-editor-tools,
+.draft-fields {
+  padding-inline: 16px;
+}
+.draft-editor-note {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 12px 0;
+}
+.draft-editor-tools {
+  margin: 0 0 12px;
+}
+.draft-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  gap: 10px;
+  padding-block-end: 16px;
+}
+.draft-field {
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: grid;
+  gap: 9px;
+}
+.draft-field > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.draft-field header code,
+.draft-diff code {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.draft-field-data,
+.draft-control,
+.draft-field-foot {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.draft-field .select-shell .field {
+  width: 100%;
+}
+.draft-control label,
+.draft-impact-panel {
+  font-size: 13px;
+}
+.draft-field small,
+.draft-diff small {
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.draft-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+}
+.draft-input .field {
+  width: 100%;
+}
+.draft-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr));
+  gap: 9px;
+}
+.draft-impact {
+  min-width: 0;
+  font-size: 12px;
+}
+.draft-impact[open] {
+  flex: 0 1 100%;
+}
+.draft-impact summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.draft-impact-panel {
+  margin-top: 6px;
+  max-height: 220px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 6px;
+}
+.draft-impact-panel ul,
+.draft-diff {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.draft-diff {
+  display: grid;
+  gap: 10px;
+}
+.draft-diff li {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .draft-file-menu {
+    position: static;
+  }
+  .draft-toolbar {
+    position: relative;
+  }
+  .draft-file-actions {
+    top: auto;
+    left: 14px;
+    width: min(300px, calc(100% - 28px));
+  }
+}
