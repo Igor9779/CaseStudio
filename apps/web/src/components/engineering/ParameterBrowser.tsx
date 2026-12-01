@@ -96,7 +96,11 @@ export function CameraStrategies({ plan }: { plan: GeometryPlan }) {
           <div key={id} className={current?.strategy === id ? "strategy-current" : ""}>
             <span>{id === "auto" ? "Automatic" : nameOf(id)}</span>
             <Badge tone={current?.strategy === id ? "info" : "neutral"}>
-              {current?.strategy === id ? "Active in snapshot" : nameOf(support)}
+              {current?.strategy === id
+                ? plan.provenance.archivedBinding
+                  ? "Active in snapshot"
+                  : "Calculated strategy"
+                : nameOf(support)}
             </Badge>
           </div>
         ))}
@@ -247,7 +251,11 @@ export function ParameterBrowser({
                   <thead>
                     <tr>
                       <th scope="col">Parameter</th>
-                      <th scope="col">Reference value</th>
+                      <th scope="col">
+                        {index.plan.provenance.archivedBinding
+                          ? "Reference value"
+                          : "Resolved value"}
+                      </th>
                       <th scope="col">Access</th>
                     </tr>
                   </thead>

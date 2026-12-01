@@ -4,7 +4,8 @@ import type {
   ContractName,
   GeometryCalculationRequest,
 } from "@case-studio/config-schema";
-import { canonicalGeometryText } from "@case-studio/shared";
+import { contractIdentity } from "@case-studio/shared/request-identity";
+export { contractIdentity } from "@case-studio/shared/request-identity";
 import phoneJson from "../../../../phone-profiles/apple.iphone16/1.0.0.json";
 import templateJson from "../../../../case-templates/universal-leather-case/1.0.0.json";
 import configurationJson from "../../../../case-configurations/iphone16-v64-experimental/1.0.0.json";
@@ -41,12 +42,6 @@ function readLibrary(): ReferenceLibrary {
     configuration,
     request,
   };
-}
-
-// Callers pass data already checked by the contract validator. JSON serialization exposes
-// the structural JSON value accepted by the shared canonicalizer.
-export function contractIdentity(value: object): string {
-  return canonicalGeometryText(JSON.parse(JSON.stringify(value)));
 }
 
 function requestIdentity(request: GeometryCalculationRequest): string {

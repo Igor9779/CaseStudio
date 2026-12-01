@@ -20,12 +20,12 @@ Phase 3.1 добавляет локальное рабочее простран�
 
 ```sh
 npm ci
-npm run dev:web
+npm run dev
 npm run build:web
 npm run test:web
 ```
 
-Vite печатает локальный адрес, по умолчанию `http://127.0.0.1:5173/`. Интерфейс использует архивный fixture и показывает состояния Keepout 2, оптической проверки и производственной готовности. [Локальный запуск](docs/development/local-setup.md#case-studio-web), [отчёт Phase 3.1](docs/architecture/phase-3-1-report.md).
+Совместный запуск открывает интерфейс на `http://127.0.0.1:5174/` и API на `http://127.0.0.1:4317/`. После подготовки Python кнопка Calculate считает текущий черновик и позволяет скачать GeometryPlan. `npm run dev:web` открывает отдельный архивный режим на 5173, а `npm run dev:api` запускает только API. [Локальный запуск](docs/development/local-setup.md#case-studio-web) · [архитектура API](docs/architecture/local-calculation-api.md) · [отчёт Phase 4.1](docs/architecture/phase-4-1-report.md).
 
 Phase 3.2 добавляет Parameter Inspector, Measurement Explorer, Component Explorer, расширенную Validation и общий поиск Cmd+K / Ctrl+K. Переходы используют опубликованные ссылки GeometryPlan. [Инженерное рабочее пространство](docs/architecture/engineering-workspace.md), [отчёт Phase 3.2](docs/architecture/phase-3-2-report.md).
 
@@ -35,7 +35,8 @@ Phase 3.3 добавляет локальный инженерный черно�
 
 | Путь                                                 | Содержание                                                                                                                          |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| [`apps/web/`](apps/web/) | Локальное рабочее пространство React с архивным GeometryPlan и инженерной диагностикой. |
+| [`apps/web/`](apps/web/) | Локальное рабочее пространство React с редактором, инженерной диагностикой и живым GeometryPlan. |
+| [`apps/api/`](apps/api/) | Локальный Express API, очередь расчётов и исполнитель Python CLI. |
 | [`packages/config-schema/`](packages/config-schema/) | Канонические JSON Schema Draft 2020-12, TypeScript-типы, Ajv, каталог из 166 записей и отдельный перечень будущих опций.            |
 | [`packages/shared/`](packages/shared/)               | Правила переопределений, зависимости и чистые функции для будущего редактора.                                                       |
 | [`cad-engine/`](cad-engine/)                         | Офлайн-валидатор, математическое ядро и параметрический расчёт корпуса, зон доступа, MagSafe и камерных контуров.                   |

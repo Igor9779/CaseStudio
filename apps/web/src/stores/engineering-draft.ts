@@ -10,8 +10,8 @@ import {
   validateDraftValue,
 } from "../domain/configuration-draft";
 import type { DraftIssue, DraftPolicy } from "../domain/configuration-draft";
-import { manualOpeningSeed } from "../domain/draft-fields";
-import type { DraftPart, DraftValues } from "../domain/draft-fields";
+import { manualOpeningSeed } from "@case-studio/shared/draft-fields";
+import type { DraftPart, DraftValues } from "@case-studio/shared/draft-fields";
 import { contractIdentity } from "../services/reference-fixture";
 
 export const draftStorageKey = "case-studio:engineering-draft";
@@ -26,6 +26,7 @@ interface PendingInput {
 
 interface DraftState {
   policy: DraftPolicy | null;
+  revision: number;
   created: boolean;
   enabled: boolean;
   values: DraftValues;
@@ -87,7 +88,12 @@ export function createEngineeringDraftStore(getStorage: () => Storage | undefine
     const complete = (values: DraftValues) => {
       const state = get();
       if (contractIdentity(state.values) === contractIdentity(values)) return;
-      set({ values, past: [...state.past, state.values].slice(-draftHistoryLimit), future: [] });
+      set({
+        values,
+        revision: state.revision + 1,
+        past: [...state.past, state.values].slice(-draftHistoryLimit),
+        future: [],
+      });
     };
     const writableField = (id: string) => {
       const { enabled, values, policy } = get();
@@ -98,17 +104,24 @@ export function createEngineeringDraftStore(getStorage: () => Storage | undefine
     return {
       ...fresh,
       policy: null,
+      revision: 0,
       recovery: null,
       mount(policy) {
         if (get().policy?.referenceSha === policy.referenceSha) {
           if (get().policy !== policy) set({ policy });
           return;
         }
-        set({ ...fresh, policy, recovery: null, ...restore(getStorage(), policy) });
+        set({
+          ...fresh,
+          policy,
+          revision: get().revision + 1,
+          recovery: null,
+          ...restore(getStorage(), policy),
+        });
       },
       createDraft() {
         if (get().policy?.fields.size && !get().created)
-          set({ ...fresh, created: true, recovery: null });
+          set({ ...fresh, created: true, revision: get().revision + 1, recovery: null });
       },
       setEnabled(enabled) {
         if (get().created) set({ enabled });
@@ -171,6 +184,7 @@ export function createEngineeringDraftStore(getStorage: () => Storage | undefine
         if (created && previous)
           set({
             values: previous,
+            revision: get().revision + 1,
             past: past.slice(0, -1),
             future: [values, ...future],
             pending: {},
@@ -180,7 +194,13 @@ export function createEngineeringDraftStore(getStorage: () => Storage | undefine
         const { past, values, future, created } = get();
         const next = future[0];
         if (created && next)
-          set({ values: next, past: [...past, values], future: future.slice(1), pending: {} });
+          set({
+            values: next,
+            revision: get().revision + 1,
+            past: [...past, values],
+            future: future.slice(1),
+            pending: {},
+          });
       },
       replace(raw) {
         const { policy } = get();
@@ -193,7 +213,7 @@ export function createEngineeringDraftStore(getStorage: () => Storage | undefine
         return null;
       },
       discard() {
-        set({ ...fresh, recovery: null });
+        set({ ...fresh, revision: get().revision + 1, recovery: null });
         try {
           getStorage()?.removeItem(draftStorageKey);
         } catch {

@@ -8,5 +8,5 @@
     "tsBuildInfoFile": "dist/shared.tsbuildinfo"
   },
   "references": [{ "path": "../config-schema" }],
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "src/draft-metadata.json"]
 }

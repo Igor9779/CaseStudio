@@ -1,8 +1,22 @@
-import type { EditLevel, JsonValue, ParameterDefinition } from "@case-studio/config-schema";
-import type { EngineeringIndex } from "./engineering";
-import { parameterLabel, parameterSection } from "./engineering";
-import type { SectionId } from "./sections";
-import metadata from "../services/fixtures/draft-metadata.json";
+import type {
+  EditLevel,
+  GeometryPlan,
+  JsonValue,
+  ParameterDefinition,
+} from "@case-studio/config-schema";
+import metadata from "./draft-metadata.json" with { type: "json" };
+
+const sections = {
+  fitAndClearances: "case-body",
+  caseBody: "case-body",
+  screenProtection: "screen-protection",
+  functionalCutouts: "functional-zones",
+  buttons: "functional-zones",
+  magSafe: "magsafe",
+  leather: "materials",
+  innerLining: "materials",
+} as const satisfies Partial<Record<ParameterDefinition["category"], string>>;
+type SectionId = (typeof sections)[keyof typeof sections] | "camera-system";
 
 type Scalar = "number" | "integer" | "boolean" | "enum" | "string";
 export type DraftValues = Readonly<Record<string, JsonValue>>;
@@ -315,9 +329,14 @@ const limits: Record<string, string> = {
 const isScalar = (type: ParameterDefinition["dataType"]): type is Scalar =>
   type !== "array" && type !== "object";
 
-export function draftFields(index: EngineeringIndex): Map<string, DraftField> {
+export function draftFields(
+  plan: GeometryPlan,
+  definitions: readonly ParameterDefinition[],
+): Map<string, DraftField> {
+  const catalog = new Map(definitions.map((definition) => [definition.id, definition]));
+  const resolvedValues = plan.resolvedConfiguration?.values ?? {};
   const fields = new Map<string, DraftField>();
-  if (index.plan.input.configurationSha256 !== draftReferenceSha) return fields;
+  if (plan.input.configurationSha256 !== draftReferenceSha) return fields;
   const ordered = new Set([
     "fusion.wallThickness",
     "fusion.backThickness",
@@ -329,11 +348,9 @@ export function draftFields(index: EngineeringIndex): Map<string, DraftField> {
     ...fromEngine.map(([id]) => id),
   ]);
   for (const id of ordered) {
-    const entry = index.parameters.get(id);
-    const definition = entry?.definition;
-    const resolved = entry?.resolved;
+    const definition = catalog.get(id);
+    const resolved = resolvedValues[id];
     if (
-      !entry ||
       !resolved ||
       !trialIds.has(id) ||
       !["supported", "supportedWithLimits"].includes(resolved.support) ||
@@ -357,7 +374,7 @@ export function draftFields(index: EngineeringIndex): Map<string, DraftField> {
             (value) =>
               typeof value === "string" &&
               ["supported", "partial"].includes(
-                index.plan.resolvedConfiguration?.strategies[value] ?? "",
+                plan.resolvedConfiguration?.strategies[value] ?? "",
               ),
           )
         : profile
@@ -378,19 +395,26 @@ export function draftFields(index: EngineeringIndex): Map<string, DraftField> {
             ? [camera("grooveWidth")]
             : [];
     const original =
-      depth || width
-        ? (index.parameters.get(referenceIds[0]!)?.resolved?.value ?? null)
-        : (resolved.value ?? null);
+      depth || width ? (resolvedValues[referenceIds[0]!]?.value ?? null) : (resolved.value ?? null);
     fields.set(id, {
       id,
-      title: projection?.[1] ?? titles[id] ?? parameterLabel(entry),
+      title:
+        projection?.[1] ??
+        titles[id] ??
+        definition?.title.en ??
+        id
+          .slice(id.indexOf(".") + 1)
+          .replace(/([a-z])([A-Z])/g, "$1 $2")
+          .replace(/^./, (first) => first.toUpperCase()),
       section:
         projection?.[2] ??
         (id === camera("magsafeEnabled")
           ? "magsafe"
           : id === camera("leatherEnabled") || id === camera("liningEnabled")
             ? "materials"
-            : parameterSection(entry)),
+            : id.startsWith("camera-system.")
+              ? "camera-system"
+              : (sections[definition?.category as keyof typeof sections] ?? "case-body")),
       level: basic.has(id)
         ? "basic"
         : (definition?.level ?? (id === "preview.wallHeight" ? "advanced" : "expert")),

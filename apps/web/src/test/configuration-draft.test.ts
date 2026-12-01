@@ -14,7 +14,7 @@ import {
   parseDraftText,
 } from "../domain/configuration-draft";
 import { buildEngineeringIndex } from "../domain/engineering";
-import { getDraftParts } from "../domain/draft-fields";
+import { getDraftParts } from "@case-studio/shared/draft-fields";
 import { createFixtureService } from "../services/reference-fixture";
 import {
   createEngineeringDraftStore,
@@ -24,7 +24,7 @@ import {
 } from "../stores/engineering-draft";
 import { useConfiguration } from "../stores/configuration";
 import fixture from "../services/fixtures/iphone16-v64.json";
-import metadata from "../services/fixtures/draft-metadata.json";
+import metadata from "@case-studio/shared/draft-metadata";
 
 const service = createFixtureService(async () => fixture);
 async function setup() {
@@ -33,7 +33,7 @@ async function setup() {
   if (!response.ok) throw new Error(response.issue.detail);
   const { plan } = response;
   const index = buildEngineeringIndex(library, plan);
-  const policy = createDraftPolicy(library, index);
+  const policy = createDraftPolicy(library, index.plan);
   const store = createEngineeringDraftStore(() => undefined);
   store.getState().mount(policy);
   return { library, index, plan, policy, store };

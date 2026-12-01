@@ -11,5 +11,5 @@
 Метаданные редактора воспроизводятся из Python и проверяются в `test:web`. Тем же набором проверяется экспорт через офлайн CLI.
 
 ```sh
-.venv/bin/python scripts/generate-draft-metadata.py > apps/web/src/services/fixtures/draft-metadata.json
+.venv/bin/python scripts/generate-draft-metadata.py > packages/shared/src/draft-metadata.json
 ```

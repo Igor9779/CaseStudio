@@ -13,6 +13,10 @@ import {
 import { Button, Checkbox, Dialog } from "../ui/controls";
 import { Badge } from "../ui/presentation";
 import { InspectLink } from "./elements";
+import { LiveCalculationActions, LiveCalculationMessage } from "./LiveCalculationActions";
+import type { LiveService } from "../../services/http-calculation";
+import { downloadJson } from "../../services/download";
+import { useLiveCalculation, useWorkspacePlan } from "../../stores/live-calculation";
 
 export function draftDisplay(value: JsonValue): string {
   if (value === null) return "Automatic / unspecified";
@@ -21,13 +25,26 @@ export function draftDisplay(value: JsonValue): string {
   return String(value);
 }
 
-export function DraftToolbar({ index }: { index: EngineeringIndex }) {
+export function DraftToolbar({
+  index,
+  service,
+}: {
+  index: EngineeringIndex;
+  service: LiveService | null;
+}) {
   const created = useEngineeringDraft((state) => state.created);
   const enabled = useEngineeringDraft((state) => state.enabled);
   const policy = useEngineeringDraft((state) => state.policy);
   const count = useEngineeringDraft(selectDraftCount);
   const status = useEngineeringDraft(selectDraftStatus);
-  const planStatus = useEngineeringDraft(selectDraftPlanStatus);
+  const draftPlanStatus = useEngineeringDraft(selectDraftPlanStatus);
+  const { source } = useWorkspacePlan();
+  const planStatus =
+    source === "current"
+      ? "current"
+      : source === "previous" || draftPlanStatus === "stale"
+        ? "stale"
+        : "reference";
   const canExport = status !== "Invalid draft" && status !== "Editing draft";
   const canUndo = useEngineeringDraft((state) => state.past.length > 0);
   const canRedo = useEngineeringDraft((state) => state.future.length > 0);
@@ -78,14 +95,10 @@ export function DraftToolbar({ index }: { index: EngineeringIndex }) {
     }
     try {
       const identity = await draftRequestIdentity(result.value);
-      const url = URL.createObjectURL(
-        new Blob([JSON.stringify(result.value, null, 2) + "\n"], { type: "application/json" }),
+      downloadJson(
+        `case-studio-${calculate ? "calculation-request" : "configuration"}-${identity.slice(0, 12)}.json`,
+        JSON.stringify(result.value, null, 2) + "\n",
       );
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `case-studio-${calculate ? "calculation-request" : "configuration"}-${identity.slice(0, 12)}.json`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
       setNotice(
         `Exported ${calculate ? "calculation request" : "configuration"}. SHA-256 ${identity}`,
       );
@@ -206,22 +219,28 @@ export function DraftToolbar({ index }: { index: EngineeringIndex }) {
             if (file) void importFile(file);
           }}
         />
-        {created && (
-          <Button
-            disabled
-            title="Live calculation service is unavailable. Export a request for the Python CLI."
-          >
-            Calculate
-          </Button>
-        )}
+        {created &&
+          (service ? (
+            <LiveCalculationActions service={service} />
+          ) : (
+            <Button
+              disabled
+              title="Live calculation service is unavailable. Export a request for the Python CLI."
+            >
+              Calculate
+            </Button>
+          ))}
       </div>
+      {service && <LiveCalculationMessage />}
       {created && (planStatus === "stale" || status === "Invalid draft") && (
         <p className="draft-stale" role="status">
           <strong>Calculation required.</strong>{" "}
           {planStatus === "stale"
             ? "Reference / previous calculation is stale for this draft."
             : "Reference / previous calculation is shown while you correct the draft."}{" "}
-          Drawings, measurements and engineering findings below are V6.4 reference data.
+          {source === "previous"
+            ? "Drawings, measurements and engineering findings below belong to the earlier draft."
+            : "Drawings, measurements and engineering findings below are V6.4 reference data."}
         </p>
       )}
       {recovery && (
@@ -290,8 +309,10 @@ export function DraftToolbar({ index }: { index: EngineeringIndex }) {
           <Button
             variant="primary"
             onClick={() => {
-              if (dialog === "discard") useEngineeringDraft.getState().discard();
-              else reset();
+              if (dialog === "discard") {
+                if (service) void useLiveCalculation.getState().cancel(service);
+                useEngineeringDraft.getState().discard();
+              } else reset();
               setError("");
               setNotice("");
               close();

@@ -70,3 +70,18 @@ Vite по умолчанию слушает `127.0.0.1:5173`. Рабочая о�
 При необходимости пересоздания снимка выполните `npm run fixture:web` в среде с установленными требованиями Python и проверенным чертежом Apple. Для проверки SHA-256 используйте `node scripts/check-geometry-plan.mjs apps/web/src/services/fixtures/iphone16-v64.json` после `npm run build`.
 
 [Архитектура frontend](../architecture/frontend-architecture.md), [интерфейс сервиса](../architecture/frontend-calculation-service.md).
+
+## Живой локальный расчёт
+
+После установки зависимостей выполните `npm run dev`. Интерфейс по умолчанию доступен на `http://127.0.0.1:5174/`, API на `http://127.0.0.1:4317/`. Ctrl+C завершает оба процесса. Отдельно доступны `npm run dev:api` и `npm run dev:web`. Последняя команда по умолчанию показывает fixture на 5173.
+
+| Переменная | Назначение |
+| --- | --- |
+| `CASE_STUDIO_WEB_PORT` | Порт Vite и допустимый origin для отдельно запущенного API. |
+| `CASE_STUDIO_API_PORT` | Порт API и цель Vite proxy. |
+| `CASE_STUDIO_PYTHON` | Настраиваемый путь к Python. Затем проверяются `PYTHON`, `.venv` и системный Python. |
+| `CASE_STUDIO_PYTHON_TIMEOUT_MS` | Таймаут задания, по умолчанию 90000 мс. |
+| `CASE_STUDIO_IPHONE16_PDF` | Путь к локальному закреплённому чертежу, если он отсутствует в обычном месте. |
+| `VITE_CASE_STUDIO_MODE=local` | Выбор HTTP-провайдера при отдельном запуске Vite. Совместная команда задаёт это автоматически. |
+
+`npm run build:api` компилирует API, а `npm run test:api` проверяет реальные HTTP-запросы на временном loopback-порту и запуск Python. При отдельно запущенных сервисах задавайте одинаковые значения портов обоим процессам. [API](../architecture/local-calculation-api.md)

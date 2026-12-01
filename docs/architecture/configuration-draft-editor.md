@@ -22,6 +22,6 @@
 npm run geometry-plan -- case-studio-calculation-request-XXXXXXXXXXXX.json --output plan.json
 ```
 
-Успешный ответ CLI может содержать частичный расчёт или блокирующие инженерные результаты. Кнопка **Calculate** недоступна в режиме fixture. Состояния **Calculating**, **Calculated** и **Partial result** для черновика будут отображаться по состоянию запроса и фактическому `GeometryPlan.readiness.calculation` после подключения локального вычислительного сервиса.
+Успешный ответ CLI может содержать частичный расчёт или блокирующие инженерные результаты. Кнопка **Calculate** недоступна в режиме fixture. В Phase 4.1 локальный сервис показывает **Calculating**, **Calculated** и **Partial result** для черновика по состоянию запроса и фактическому `GeometryPlan.readiness.calculation`. [Живой расчёт](live-geometry-integration.md)
 
 [Политика редактирования](frontend-editing-policy.md) · [Состав полей](schema-driven-parameter-editor.md) · [История изменений](configuration-change-tracking.md)

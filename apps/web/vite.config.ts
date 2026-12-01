@@ -6,7 +6,17 @@ import appPackage from "./package.json" with { type: "json" };
 export default defineConfig({
   plugins: [react(), tailwind()],
   define: { __APP_VERSION__: JSON.stringify(appPackage.version) },
-  server: { host: "127.0.0.1" },
+  server: {
+    host: "127.0.0.1",
+    port: Number(process.env.CASE_STUDIO_WEB_PORT ?? 5173),
+    strictPort: true,
+    proxy: {
+      "/api": {
+        target: `http://127.0.0.1:${Number(process.env.CASE_STUDIO_API_PORT ?? 4317)}`,
+        changeOrigin: true,
+      },
+    },
+  },
   build: {
     rollupOptions: {
       output: {

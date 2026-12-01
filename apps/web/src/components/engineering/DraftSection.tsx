@@ -1,8 +1,8 @@
 import { useId, useState } from "react";
 import type { EditLevel, JsonValue } from "@case-studio/config-schema";
 import { canEdit, draftImpact, draftIssues, partValue } from "../../domain/configuration-draft";
-import { getDraftParts } from "../../domain/draft-fields";
-import type { DraftField, DraftPart } from "../../domain/draft-fields";
+import { getDraftParts } from "@case-studio/shared/draft-fields";
+import type { DraftField, DraftPart } from "@case-studio/shared/draft-fields";
 import type { EngineeringIndex, EntityKind } from "../../domain/engineering";
 import { matchesSearch } from "../../domain/engineering";
 import { nameOf } from "../../domain/display";

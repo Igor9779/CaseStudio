@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
+from time import perf_counter
 
 from . import InputError, ReferenceError, calculate_geometry_plan, describe_geometry_library, diagnostics_for_plan
 
@@ -43,11 +44,13 @@ def main(argv=None):
     parser.add_argument("request", nargs="?", help="JSON request file or '-' for stdin")
     parser.add_argument("--describe", action="store_true", help="Emit the read-only library manifest")
     parser.add_argument("--output", type=Path, help="Write the JSON result to this file")
+    parser.add_argument("--timings", action="store_true", help="Write calculation and serialization timings to stderr")
     parser.add_argument("--diagnostics-only", action="store_true", help="Emit checks and diagnostics without geometry")
     args = parser.parse_args(argv)
     if args.describe == (args.request is not None) or (args.describe and args.diagnostics_only):
         parser.error("Choose a request file, '-' for stdin or --describe.")
     try:
+        started = perf_counter()
         if args.describe:
             result = describe_geometry_library()
         else:
@@ -56,14 +59,21 @@ def main(argv=None):
                 request = json.loads(payload, object_pairs_hook=_unique_object)
             except (ValueError, UnicodeError, RecursionError) as error:
                 raise InputError("request.json","",str(error)) from error
+            started = perf_counter()
             result = calculate_geometry_plan(request)
             if args.diagnostics_only:
                 result = diagnostics_for_plan(result)
+        serialization = perf_counter()
         encoded = json.dumps(result,ensure_ascii=True,allow_nan=False,separators=(",",":")) + "\n"
         if args.output:
             _save(args.output, encoded)
         else:
             sys.stdout.write(encoded)
+        if args.timings:
+            print(json.dumps({"timings": {
+                "pipelineMs": (serialization - started) * 1000,
+                "serializationMs": (perf_counter() - serialization) * 1000,
+            }}), file=sys.stderr)
     except InputError as error:
         _error(error.code,error.path,str(error))
         return 2

@@ -36,6 +36,12 @@ import { GlobalSearch } from "../engineering/GlobalSearch";
 import { DraftToolbar } from "../engineering/DraftToolbar";
 import { createDraftPolicy } from "../../domain/configuration-draft";
 import { useEngineeringDraft } from "../../stores/engineering-draft";
+import { isLiveService } from "../../services/http-calculation";
+import {
+  useLiveCalculation,
+  useWorkspacePlan,
+  connectionLabel,
+} from "../../stores/live-calculation";
 import type { CalculationService } from "../../services/calculation";
 import {
   selectCurrentPlan,
@@ -77,11 +83,15 @@ function TopBar({
   onAbout,
   onSearch,
   menuRef,
+  live,
 }: {
   onAbout: () => void;
   onSearch: () => void;
   menuRef: RefObject<HTMLButtonElement | null>;
+  live: boolean;
 }) {
+  const connection = useLiveCalculation((state) => state.connection);
+  const providerLabel = live ? connectionLabel(connection) + " · Local API" : "Fixture mode";
   const toggleNavigation = useWorkspace((state) => state.toggleNavigation);
   const navHidden = useWorkspace((state) => state.navigationHidden);
   const navOpen = useWorkspace((state) => state.navigationOpen);
@@ -125,11 +135,11 @@ function TopBar({
           <span>Search</span>
           <kbd aria-hidden="true">⌘K</kbd>
         </Button>
-        <Button className="fixture-button" aria-label="Fixture mode" onClick={onAbout}>
+        <Button className="fixture-button" aria-label={providerLabel} onClick={onAbout}>
           <Database size={14} aria-hidden="true" />
-          <span className="fixture-label-wide">Fixture mode</span>
+          <span className="fixture-label-wide">{providerLabel}</span>
           <span className="fixture-label-short" aria-hidden="true">
-            Fixture
+            {live ? connectionLabel(connection) : "Fixture"}
           </span>
         </Button>
         <ThemeSelect />
@@ -166,6 +176,7 @@ function TopBar({
 }
 
 function ProjectBar() {
+  const { source } = useWorkspacePlan();
   const project = useConfiguration((state) => state.library);
   const match = useMatch("/workspace/:section");
   const current = match?.params.section;
@@ -179,7 +190,11 @@ function ProjectBar() {
       <div className="project-breadcrumb">
         <ClipboardList size={16} aria-hidden="true" />
         <Link to={base} className="project-name">
-          {project ? "iPhone 16 — V6.4" : "Reference workspace"}
+          {project
+            ? source === "reference"
+              ? "iPhone 16 — V6.4"
+              : "iPhone 16 — Draft"
+            : "Reference workspace"}
         </Link>
         {currentName && (
           <>
@@ -195,7 +210,7 @@ function ProjectBar() {
             <LockKeyhole size={13} aria-hidden="true" />
             {project.profile.identity.modelName}
           </span>
-          {project.configuration.reference?.mode === "experimental" && (
+          {source === "reference" && project.configuration.reference?.mode === "experimental" && (
             <Badge tone="warning">
               <FlaskConical size={13} aria-hidden="true" />
               Experimental
@@ -266,7 +281,7 @@ function Navigation({ onClose }: { onClose: () => void }) {
 }
 
 function Inspector() {
-  const plan = useConfiguration(selectCurrentPlan);
+  const { plan, source } = useWorkspacePlan();
   const library = useConfiguration((state) => state.library);
   const calculation = useConfiguration((state) => state.calculation);
   const changed = useConfiguration(selectDraftChanged);
@@ -280,6 +295,8 @@ function Inspector() {
     "keepout.dielectricThickness",
     "optics.flash.rear-flash",
     "verification.brep",
+    "verification.fit",
+    "verification.rf",
   ].flatMap((id) => plan?.validation.records.filter(({ result }) => result.checkId === id) ?? []);
   return (
     <aside className="inspector" id="workspace-inspector" aria-label="Workspace inspector">
@@ -299,8 +316,16 @@ function Inspector() {
             <dd>{library ? nameOf(library.template.id) : "—"}</dd>
           </div>
           <div>
-            <dt>Reference</dt>
-            <dd>{library?.configuration.reference ? "V6.4 Experimental" : "—"}</dd>
+            <dt>Data source</dt>
+            <dd>
+              {source === "current"
+                ? "Current calculation"
+                : source === "previous"
+                  ? "Previous calculation"
+                  : library?.configuration.reference
+                    ? "V6.4 Experimental"
+                    : "—"}
+            </dd>
           </div>
           <div>
             <dt>Parameter access</dt>
@@ -351,7 +376,7 @@ function Inspector() {
               const status = findingStatus[evidence.status];
               return (
                 <div key={result.checkId}>
-                  <dt>{findingLabels[result.checkId]}</dt>
+                  <dt>{findingLabels[result.checkId] ?? nameOf(result.checkId)}</dt>
                   <dd>
                     <Badge tone={status.tone}>{status.label}</Badge>
                   </dd>
@@ -387,14 +412,21 @@ function Inspector() {
           ) : readiness?.calculation === "failed" ? (
             <StatusIndicator tone="danger">Calculation failed</StatusIndicator>
           ) : readiness ? (
-            <StatusIndicator tone="info">Archived calculation</StatusIndicator>
+            <StatusIndicator tone={source === "previous" ? "warning" : "info"}>
+              {source === "current"
+                ? "Calculated"
+                : source === "previous"
+                  ? "Stale result"
+                  : "Archived calculation"}
+            </StatusIndicator>
           ) : (
             <StatusIndicator tone="neutral">Idle</StatusIndicator>
           )}
         </div>
         {plan && (
           <p className="inspector-footnote">
-            GeometryPlan {plan.schemaVersion} · reference fixture
+            GeometryPlan {plan.schemaVersion} ·{" "}
+            {source === "reference" ? "reference fixture" : "Python pipeline"}
           </p>
         )}
       </section>
@@ -406,8 +438,9 @@ function SlidersIcon() {
   return <Settings2 size={15} strokeWidth={1.75} aria-hidden="true" />;
 }
 
-function StatusBar() {
-  const plan = useConfiguration(selectCurrentPlan);
+function StatusBar({ live }: { live: boolean }) {
+  const { plan, source } = useWorkspacePlan();
+  const connection = useLiveCalculation((state) => state.connection);
   const changed = useConfiguration(selectDraftChanged);
   const loaded = useConfiguration((state) => Boolean(state.library));
   return (
@@ -419,12 +452,20 @@ function StatusBar() {
       <span>GeometryPlan {plan?.schemaVersion ?? "—"}</span>
       <span className="footer-config">
         <LockKeyhole size={12} aria-hidden="true" />
-        {changed ? "Draft changed" : loaded ? "Reference configuration" : "Configuration pending"}
+        {source === "current"
+          ? "Calculated configuration"
+          : source === "previous"
+            ? "Stale result"
+            : changed
+              ? "Draft changed"
+              : loaded
+                ? "Reference configuration"
+                : "Configuration pending"}
       </span>
       <span className="statusbar-spacer" />
       <span>
         <Database size={13} aria-hidden="true" />
-        Calculation service: disconnected
+        Calculation service: {live ? connectionLabel(connection).toLowerCase() : "disconnected"}
       </span>
       <span>
         <Plug size={13} aria-hidden="true" />
@@ -446,7 +487,22 @@ export function AppShell({ service }: { service: CalculationService }) {
   const issue = useConfiguration((state) => state.issue);
   const load = useConfiguration((state) => state.load);
   const calculate = useConfiguration((state) => state.calculate);
-  const currentPlan = useConfiguration(selectCurrentPlan);
+  const reference = useConfiguration(selectCurrentPlan);
+  const { plan: currentPlan, result } = useWorkspacePlan();
+  const live = isLiveService(service) ? service : null;
+  useEffect(() => {
+    if (!live) return;
+    const controller = new AbortController();
+    const check = () => {
+      void useLiveCalculation.getState().check(live, controller.signal);
+    };
+    check();
+    const timer = setInterval(check, 5000);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+    };
+  }, [live]);
   const location = useLocation();
   const [query, setQuery] = useSearchParams();
   const index = useMemo(
@@ -454,12 +510,16 @@ export function AppShell({ service }: { service: CalculationService }) {
     [library, currentPlan],
   );
   const draftPolicy = useMemo(
-    () => (library && index ? createDraftPolicy(library, index) : null),
-    [library, index],
+    () => (library && reference ? createDraftPolicy(library, reference) : null),
+    [library, reference],
   );
   useEffect(() => {
     if (draftPolicy) useEngineeringDraft.getState().mount(draftPolicy);
   }, [draftPolicy]);
+  const renderedJob = result?.job.id;
+  useEffect(() => {
+    if (renderedJob) useLiveCalculation.getState().recordRender(renderedJob);
+  }, [renderedJob]);
   const candidate = useMemo(() => readSelection(query), [query]);
   const selection = candidate && index?.has(candidate) ? candidate : null;
   const selectedKey = selection ? selection.kind + ":" + selection.id : null;
@@ -537,9 +597,10 @@ export function AppShell({ service }: { service: CalculationService }) {
             onAbout={() => setAbout(true)}
             onSearch={() => setSearch(true)}
             menuRef={menuRef}
+            live={Boolean(live)}
           />
           <ProjectBar />
-          {index && workspaceRoute && <DraftToolbar index={index} />}
+          {index && workspaceRoute && <DraftToolbar index={index} service={live} />}
           <div className="workspace-grid" data-nav-hidden={navHidden}>
             <Navigation onClose={closeNavigation} />
             {navOpen && (
@@ -586,11 +647,17 @@ export function AppShell({ service }: { service: CalculationService }) {
               <Inspector />
             )}
           </div>
-          <StatusBar />
-          <Dialog open={about} title="Reference data source" onClose={() => setAbout(false)}>
+          <StatusBar live={Boolean(live)} />
+          <Dialog
+            open={about}
+            title={live ? "Local calculation service" : "Reference data source"}
+            onClose={() => setAbout(false)}
+          >
             <p>
               <CircleHelp size={17} aria-hidden="true" />
-              This workspace loads the pinned iPhone 16 V6.4 Experimental GeometryPlan.
+              {live
+                ? "The local API runs the Python pipeline for engineering drafts. The archive remains available as reference."
+                : "This workspace loads the pinned iPhone 16 V6.4 Experimental GeometryPlan."}
             </p>
             {currentPlan && (
               <dl className="reference-details">
@@ -600,7 +667,7 @@ export function AppShell({ service }: { service: CalculationService }) {
                 </div>
                 <div>
                   <dt>Source</dt>
-                  <dd>{currentPlan.provenance.archivedBinding}</dd>
+                  <dd>{currentPlan.provenance.archivedBinding ?? "Local Python pipeline"}</dd>
                 </div>
                 <div>
                   <dt>Result SHA-256</dt>
@@ -608,7 +675,11 @@ export function AppShell({ service }: { service: CalculationService }) {
                 </div>
               </dl>
             )}
-            <p>Live calculation and Fusion are disconnected.</p>
+            {live ? (
+              <p>Fusion is disconnected.</p>
+            ) : (
+              <p>Live calculation and Fusion are disconnected.</p>
+            )}
           </Dialog>
           <GlobalSearch open={search} onClose={() => setSearch(false)} />
         </div>

@@ -9,8 +9,8 @@ import type {
 import { Grid2X2, Ruler } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../stores/settings";
-import { numeric } from "../../domain/display";
-import { Checkbox } from "../ui/controls";
+import { nameOf, numeric } from "../../domain/display";
+import { Checkbox, Select } from "../ui/controls";
 
 type Piece = PlanArc | PlanBezier | PlanLine;
 
@@ -53,6 +53,7 @@ function paint(
   plan: GeometryPlan,
   showMagSafe: boolean,
   showCamera: boolean,
+  cameraContourRef: string | undefined,
 ) {
   const { width, height } = canvas.getBoundingClientRect();
   const density = Math.min(window.devicePixelRatio || 1, 3);
@@ -112,7 +113,7 @@ function paint(
   ctx.stroke();
   ctx.setLineDash([]);
 
-  const camera = plan.geometry.camera && lookup.get(plan.geometry.camera.apertureRef);
+  const camera = cameraContourRef && lookup.get(cameraContourRef);
   if (showCamera && camera && camera.kind === "contour") {
     path(ctx, camera);
     ctx.fillStyle = color("aperture");
@@ -183,11 +184,10 @@ function paint(
     ctx.fillText(label, toX + (align === "right" ? -7 : 7), fromY + 4);
   };
   if (width >= 495) {
-    const platform = lookup.get("camera.aperture");
-    const cameraPiece = platform?.kind === "contour" ? platform.segments[0] : undefined;
+    const cameraPiece = camera && camera.kind === "contour" ? camera.segments[0] : undefined;
     if (showCamera && cameraPiece) {
       const anchor = start(cameraPiece);
-      leader("Camera aperture", ox + anchor.x * scale, oy + anchor.y * scale, left - 31, "right");
+      leader("Camera contour", ox + anchor.x * scale, oy + anchor.y * scale, left - 31, "right");
     }
     if (showMagSafe && plan.geometry.magSafe) {
       const center = plan.geometry.magSafe.center;
@@ -213,6 +213,18 @@ export function PlanPreview({
   plan: GeometryPlan;
   variant?: "case" | "camera" | "magsafe";
 }) {
+  const [sectionId, selectSection] = useState("");
+  const camera = plan.geometry.camera;
+  const cameraSections =
+    variant === "camera"
+      ? (camera?.sectionRefs ?? []).flatMap((id) => {
+          const section = plan.geometry.objects.find((item) => item.id === id)?.shape;
+          return section?.kind === "section" ? [{ id, ref: section.contourRef }] : [];
+        })
+      : [];
+  const selected = cameraSections.find((entry) => entry.id === sectionId);
+  const contourRef = selected?.ref ?? camera?.apertureRef;
+
   const canvas = useRef<HTMLCanvasElement>(null);
   const [showMagSafe, setShowMagSafe] = useState(true);
   const theme = useAppSettings((state) => state.theme);
@@ -227,6 +239,7 @@ export function PlanPreview({
           plan,
           variant === "magsafe" || (variant === "case" && showMagSafe),
           variant !== "magsafe",
+          contourRef,
         ),
       );
     };
@@ -244,7 +257,7 @@ export function PlanPreview({
       observer.disconnect();
       appearance.removeEventListener("change", redraw);
     };
-  }, [plan, showMagSafe, theme, variant]);
+  }, [contourRef, plan, showMagSafe, theme, variant]);
 
   return (
     <section className="panel preview-panel" aria-labelledby="rear-plan-title">
@@ -267,6 +280,7 @@ export function PlanPreview({
         <canvas
           ref={canvas}
           role="img"
+          data-plan-sha={plan.identity.resultSha256}
           aria-label={
             variant === "magsafe"
               ? "Rear XY outline and MagSafe pocket locations."
@@ -285,6 +299,20 @@ export function PlanPreview({
           <i aria-hidden="true" /> Case outline <i className="legend-profile" aria-hidden="true" />{" "}
           Device profile
         </span>
+        {cameraSections.length > 0 && (
+          <Select
+            aria-label="Camera section"
+            value={selected?.id ?? ""}
+            onChange={(event) => selectSection(event.currentTarget.value)}
+          >
+            <option value="">Free aperture</option>
+            {cameraSections.map((section) => (
+              <option key={section.id} value={section.id}>
+                {nameOf(section.id.split(".").at(-1) ?? section.id)}
+              </option>
+            ))}
+          </Select>
+        )}
         {variant === "case" && plan.geometry.magSafe && (
           <Checkbox
             label="Show MagSafe"

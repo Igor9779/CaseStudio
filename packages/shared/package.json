@@ -7,7 +7,24 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./draft-fields": {
+      "types": "./dist/draft-fields.d.ts",
+      "import": "./dist/draft-fields.js"
+    },
+    "./draft-policy": {
+      "types": "./dist/draft-policy.d.ts",
+      "import": "./dist/draft-policy.js"
+    },
+    "./request-identity": {
+      "types": "./dist/request-identity.d.ts",
+      "import": "./dist/request-identity.js"
+    },
+    "./local-calculation": {
+      "types": "./dist/local-calculation.d.ts",
+      "import": "./dist/local-calculation.js"
+    },
+    "./draft-metadata": "./dist/draft-metadata.json"
   },
   "dependencies": {
     "@case-studio/config-schema": "0.2.0"

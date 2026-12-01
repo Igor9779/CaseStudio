@@ -20,7 +20,7 @@ export function MeasurementRow({
       <th scope="row">{name ?? labelFor(measurement.id)}</th>
       <td title={String(measurement.value)}>
         <span className="digits">{numeric(measurement.value, digits)}</span>
-        {unit && <span className="measure-unit">{unit}</span>}
+        {unit && <span className="measure-unit"> {unit}</span>}
       </td>
     </tr>
   );

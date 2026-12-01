@@ -5,7 +5,10 @@ import { measurements, nameOf, numeric } from "../domain/display";
 import { isSectionId, sections } from "../domain/sections";
 import type { SectionId } from "../domain/sections";
 import { referencePlanUrl } from "../services/reference-fixture";
-import { selectCurrentPlan, useConfiguration } from "../stores/configuration";
+import { useWorkspacePlan } from "../stores/live-calculation";
+import { downloadJson, planFilename } from "../services/download";
+import { Button } from "../components/ui/controls";
+import { useConfiguration } from "../stores/configuration";
 import { useWorkspace } from "../stores/workspace";
 import { PlanPreview } from "../components/layout/PlanPreview";
 import { MeasurementRow } from "../components/ui/data-rows";
@@ -38,8 +41,18 @@ function Dimensions({ plan, ids }: { plan: GeometryPlan; ids: readonly string[] 
   const rows = measurements(plan, ids);
   if (!rows.length) return null;
   return (
-    <section className="panel" aria-label="Reference measurements">
-      <PanelHeader title="Reference measurements" meta="GeometryPlan" />
+    <section
+      className="panel"
+      aria-label={
+        plan.provenance.archivedBinding ? "Reference measurements" : "Calculated measurements"
+      }
+    >
+      <PanelHeader
+        title={
+          plan.provenance.archivedBinding ? "Reference measurements" : "Calculated measurements"
+        }
+        meta="GeometryPlan"
+      />
       <table className="data-table dimension-table">
         <thead>
           <tr>
@@ -100,19 +113,46 @@ function Openings({ plan }: { plan: GeometryPlan }) {
 
 function Exports({ plan }: { plan: GeometryPlan }) {
   const targets = useConfiguration((state) => state.library?.template.exportTargets);
+  const { result, source } = useWorkspacePlan();
   return (
     <div className="section-stack">
       <section className="panel">
-        <PanelHeader title="Archived calculation" meta={`JSON · v${plan.schemaVersion}`} />
+        <PanelHeader
+          title={
+            source === "current"
+              ? "Calculated GeometryPlan"
+              : source === "previous"
+                ? "Previous calculation"
+                : "Archived calculation"
+          }
+          meta={`JSON · v${plan.schemaVersion}`}
+        />
         <div className="panel-action-row">
-          <span>GeometryPlan reference snapshot</span>
-          <a
-            className="button button-primary"
-            href={referencePlanUrl}
-            download="iphone16-v64-geometry-plan.json"
-          >
-            <Download size={16} aria-hidden="true" /> Download JSON
-          </a>
+          {result ? (
+            <>
+              <span>
+                Result SHA-256 <code className="plan-digest">{plan.identity.resultSha256}</code>
+              </span>
+              <Button
+                variant="primary"
+                onClick={() => downloadJson(planFilename(plan.identity.resultSha256), result.json)}
+              >
+                <Download size={16} aria-hidden="true" />{" "}
+                {source === "previous" ? "Download previous GeometryPlan" : "Download JSON"}
+              </Button>
+            </>
+          ) : (
+            <>
+              <span>GeometryPlan reference snapshot</span>
+              <a
+                className="button button-primary"
+                href={referencePlanUrl}
+                download="iphone16-v64-geometry-plan.json"
+              >
+                <Download size={16} aria-hidden="true" /> Download JSON
+              </a>
+            </>
+          )}
         </div>
       </section>
       <section className="panel">
@@ -140,11 +180,52 @@ function Exports({ plan }: { plan: GeometryPlan }) {
   );
 }
 
+function PlanDiagnostics({ plan }: { plan: GeometryPlan }) {
+  if (plan.readiness.calculation === "complete") return null;
+  const codes = new Set(
+    plan.stages
+      .filter((stage) => stage.status === "failed")
+      .flatMap((stage) => stage.diagnosticCodes),
+  );
+  const diagnostics = plan.diagnostics.filter((item) => codes.has(item.code));
+  return (
+    <section className="panel" aria-label="Calculation diagnostics">
+      <PanelHeader
+        title={
+          plan.readiness.calculation === "partial" ? "Partial calculation" : "Calculation failed"
+        }
+      />
+      <div className="plan-diagnostics">
+        {plan.stages
+          .filter((stage) => stage.status === "failed" || stage.status === "skipped")
+          .map((stage) => (
+            <span key={stage.id}>
+              <strong>{nameOf(stage.id)}</strong> · {nameOf(stage.status)}
+            </span>
+          ))}
+        {diagnostics.map((entry, index) => (
+          <div key={`${entry.code}-${index}`}>
+            <code>{entry.code}</code>
+            <p>{entry.reason}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Overview({ section, plan }: { section: SectionId; plan: GeometryPlan }) {
   const library = useConfiguration((state) => state.library);
   const index = useEngineeringIndex();
   if (section === "validation")
-    return index && <ValidationExplorer index={index} records={plan.validation.records} />;
+    return (
+      index && (
+        <div className="section-stack">
+          <PlanDiagnostics plan={plan} />
+          <ValidationExplorer index={index} records={plan.validation.records} />
+        </div>
+      )
+    );
   if (section === "export") return <Exports plan={plan} />;
   if (section === "manufacturing")
     return (
@@ -162,17 +243,30 @@ function Overview({ section, plan }: { section: SectionId; plan: GeometryPlan })
   if (section === "functional-zones")
     return (
       <div className="section-stack">
+        <PlanDiagnostics plan={plan} />
         <EngineeringSketch plan={plan} kind="openings" />
         <Openings plan={plan} />
       </div>
     );
   return (
     <div className="section-stack">
+      <PlanDiagnostics plan={plan} />
       {section === "case-body" && plan.geometry.body && <PlanPreview plan={plan} />}
       {section === "camera-system" && (
         <>
           <CameraStrategies plan={plan} />
-          {plan.geometry.camera && <PlanPreview plan={plan} variant="camera" />}
+          {plan.geometry.camera && plan.geometry.body ? (
+            <PlanPreview plan={plan} variant="camera" />
+          ) : (
+            <EmptyState title="Camera geometry unavailable">
+              The current plan contains no camera contour to display.
+            </EmptyState>
+          )}
+          {plan.geometry.camera && !plan.geometry.camera.frameSurfaceRef && (
+            <EmptyState title="Camera frame surface unavailable">
+              See the component state and calculation diagnostics.
+            </EmptyState>
+          )}
         </>
       )}
       {section === "magsafe" && plan.geometry.magSafe && (
@@ -206,7 +300,7 @@ function WorkspaceSection({ section }: { section: SectionId }) {
     else options.set("view", next);
     setQuery(options, { replace: true });
   };
-  const plan = useConfiguration(selectCurrentPlan);
+  const { plan } = useWorkspacePlan();
   const calculation = useConfiguration((state) => state.calculation);
   const level = useWorkspace((state) => state.level);
   const setLevel = useWorkspace((state) => state.setLevel);
