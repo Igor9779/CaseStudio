@@ -21,9 +21,18 @@ class OperationState(str, Enum):
 
 
 class NativeAdapter(Protocol):
-    """A future adapter returns a native handle matching the registry's result kind."""
+    """Interface between the ordered graph and the isolated native runtime."""
 
-    def execute(self, operation, geometry, dependencies, coordinates) -> object:
+    def new_document(self, request_id) -> object:
+        ...
+
+    def execute(self, operation, dependencies, preparation, request_id) -> object:
+        ...
+
+    def measure(self, document, body, preparation, checks) -> tuple:
+        ...
+
+    def runtime_info(self) -> dict:
         ...
 
 

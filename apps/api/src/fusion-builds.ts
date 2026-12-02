@@ -18,8 +18,8 @@ import {
   fusionPlanEngineVersion,
   fusionPackageMaxBytes,
   fusionPlanIssue,
-  fusionReportMaxBytes,
   physicalTargets,
+  preflightOf,
   sha256Pattern,
 } from "@case-studio/shared/fusion-build";
 import type { FusionBuildSummary, PrepareFusionBuild } from "@case-studio/shared/fusion-build";
@@ -27,6 +27,8 @@ import { projectRoot } from "./config.js";
 import { apiError } from "./errors.js";
 import type { createJobQueue } from "./jobs.js";
 import { checkPlan, sha256 } from "./validation.js";
+import { checkNativePrototype } from "./native-body-report.js";
+import type { NativeReportMetadata } from "./native-body-report.js";
 
 type Source = ReturnType<ReturnType<typeof createJobQueue>["buildSource"]>;
 const keys = [
@@ -179,58 +181,63 @@ export function makeBuildPackage(
 
 function runPreflight(python: string, input: Buffer, signal: AbortSignal) {
   const path = join(projectRoot, "fusion-bridge", "CaseStudioFusionBridge", "preflight_cli.py");
-  return new Promise<FusionBridgeReport>((resolve, reject) => {
-    const child = execFile(
-      python,
-      ["-I", "-B", path, "-"],
-      {
-        cwd: projectRoot,
-        signal,
-        timeout: 15000,
-        killSignal: "SIGKILL",
-        maxBuffer: fusionReportMaxBytes,
-        encoding: "utf8",
-        windowsHide: true,
-      },
-      (error, stdout, stderr) => {
-        if (error) {
-          try {
-            const data: unknown = JSON.parse(stderr);
-            if (
-              isObject(data) &&
-              isObject(data.error) &&
-              typeof data.error.code === "string" &&
-              typeof data.error.detail === "string"
-            ) {
-              reject(apiError(422, data.error.code, data.error.detail));
-              return;
+  return new Promise<{ report: FusionBridgeReport; native: NativeReportMetadata | null }>(
+    (resolve, reject) => {
+      const child = execFile(
+        python,
+        ["-I", "-B", path, "-", "--native-metadata"],
+        {
+          cwd: projectRoot,
+          signal,
+          timeout: 15000,
+          killSignal: "SIGKILL",
+          maxBuffer: 128 * 1024,
+          encoding: "utf8",
+          windowsHide: true,
+        },
+        (error, stdout, stderr) => {
+          if (error) {
+            try {
+              const data: unknown = JSON.parse(stderr);
+              if (
+                isObject(data) &&
+                isObject(data.error) &&
+                typeof data.error.code === "string" &&
+                typeof data.error.detail === "string"
+              ) {
+                reject(apiError(422, data.error.code, data.error.detail));
+                return;
+              }
+            } catch {
+              /* Report a generic process failure below. */
             }
-          } catch {
-            /* Report a generic process failure below. */
+            reject(apiError(503, "build.verifier", "The offline bridge verifier could not run."));
+            return;
           }
-          reject(apiError(503, "build.verifier", "The offline bridge verifier could not run."));
-          return;
-        }
-        try {
-          const checked = validateContract("FusionBridgeReport", JSON.parse(stdout));
-          if (!checked.ok) throw new Error("Invalid verifier output.");
-          resolve(checked.value);
-        } catch {
-          reject(
-            apiError(
-              503,
-              "build.verifierResult",
-              "The offline bridge verifier returned an invalid report.",
-            ),
-          );
-        }
-      },
-    );
-    child.stdin?.on("error", () => {
-      /* The callback handles a closed verifier process. */
-    });
-    child.stdin?.end(input);
-  });
+          try {
+            const data: unknown = JSON.parse(stdout);
+            if (!isObject(data) || !(data.native === null || isObject(data.native)))
+              throw new Error("Invalid verifier metadata.");
+            const checked = validateContract("FusionBridgeReport", data.preflight);
+            if (!checked.ok) throw new Error("Invalid verifier output.");
+            resolve({ report: checked.value, native: data.native as NativeReportMetadata | null });
+          } catch {
+            reject(
+              apiError(
+                503,
+                "build.verifierResult",
+                "The offline bridge verifier returned an invalid report.",
+              ),
+            );
+          }
+        },
+      );
+      child.stdin?.on("error", () => {
+        /* The callback handles a closed verifier process. */
+      });
+      child.stdin?.end(input);
+    },
+  );
 }
 
 function reportSignature(report: FusionBridgeReport) {
@@ -244,6 +251,7 @@ interface Entry {
   summary: FusionBuildSummary;
   data: Buffer;
   expectedReport: string;
+  native: NativeReportMetadata | null;
 }
 
 export function createFusionBuilds(
@@ -255,7 +263,7 @@ export function createFusionBuilds(
   let inFlight: Promise<FusionBuildSummary> | null = null;
   let bytes = 0;
   const attempts: number[] = [];
-  const retention = 15 * 60 * 1000;
+  const retention = 60 * 60 * 1000;
 
   function evict(reserve = 0) {
     for (const [id, { summary, data }] of entries) {
@@ -285,7 +293,7 @@ export function createFusionBuilds(
     const id = "build." + randomUUID();
     const createdAt = new Date().toISOString();
     const { manifest, data } = makeBuildPackage(source, intent, id, createdAt);
-    const expected = await runPreflight(python, data, stop.signal);
+    const { report: expected, native } = await runPreflight(python, data, stop.signal);
     const manifestSha = sha256(manifest);
     if (expected.manifestSha256 !== manifestSha || expected.result.requestId !== id)
       throw apiError(
@@ -303,7 +311,7 @@ export function createFusionBuilds(
       report: null,
     };
     evict(data.length);
-    entries.set(id, { summary, data, expectedReport: reportSignature(expected) });
+    entries.set(id, { summary, data, expectedReport: reportSignature(expected), native });
     bytes += data.length;
     return summary;
   }
@@ -330,21 +338,40 @@ export function createFusionBuilds(
     package: (id: string) => lookup(id).data,
     importReport(id: string, raw: unknown) {
       const entry = lookup(id);
-      const checked = validateContract("FusionBridgeReport", raw);
+      const checked =
+        isObject(raw) && raw.type === "FusionNativeBodyReport"
+          ? validateContract("FusionNativeBodyReport", raw)
+          : validateContract("FusionBridgeReport", raw);
       if (!checked.ok)
         throw apiError(
           422,
           "build.reportContract",
-          "Expected a valid Phase 5.1 Fusion Bridge report.",
+          "Expected a valid Fusion Bridge preflight or Native Body Prototype report.",
           checked.issues[0]?.path,
         );
-      if (reportSignature(checked.value) !== entry.expectedReport)
+      const report = checked.value;
+      if (reportSignature(preflightOf(report)) !== entry.expectedReport)
         throw apiError(
           409,
           "build.reportBinding",
-          "The report belongs to another package or claims unsupported native work.",
+          "The report belongs to another package or conflicts with the verified preflight.",
         );
-      if (!entry.summary.report) entry.summary = { ...entry.summary, report: checked.value };
+      if (report.type === "FusionNativeBodyReport") {
+        checkNativePrototype(report, entry.native);
+        const previous = entry.summary.report;
+        if (
+          previous?.type === "FusionNativeBodyReport" &&
+          Date.parse(previous.result.finishedAt) > Date.parse(report.result.finishedAt)
+        )
+          throw apiError(
+            409,
+            "build.reportStale",
+            "A newer native report is already attached to this job.",
+          );
+        entry.summary = { ...entry.summary, report };
+      } else if (!entry.summary.report) {
+        entry.summary = { ...entry.summary, report };
+      }
       return entry.summary;
     },
     async close() {

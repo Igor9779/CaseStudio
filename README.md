@@ -33,6 +33,8 @@ Phase 3.3 добавляет локальный инженерный черно�
 
 Phase 5.1 добавляет **Prepare Fusion Build** на вкладке Export. Пакет связывает рассчитанный GeometryPlan с BuildRequest. Пользователь подтвердил полный файловый обмен с Autodesk Fusion 360 для задания `build.43f70bae-b77d-4a27-9492-c258838f2b21`. CaseStudioFusionBridge прочитал скачанный пакет, успешно проверил 41 декларативную CAD-операцию и сохранил `preflight.json`. Case Studio приняла отчёт обратно в то же задание. Статусы Native build и Native BRep — `notRun`, Production — `blocked`. [Ручной запуск на macOS](docs/development/fusion-bridge-manual-setup.md) · [Отчёт Phase 5.1](docs/architecture/phase-5-1-report.md#ручная-проверка-в-autodesk-fusion-360).
 
+В Phase 5.2 пользователь вручную построил четыре варианта базового `TPU_Case` в Autodesk Fusion и подтвердил полный файловый обмен для задания `build.9cef6ec9-7c23-4e3f-92f0-6bedeb735a89`. Все 22 сравнительных измерения каждого корпуса уложились в допуск 0,03 мм. Inspector показывает **TPU base body BRep** из привязанного отчёта и **Full case BRep** из GeometryPlan. Для проверенного номинала это `Pass` и `Not run` соответственно. Production остаётся `blocked`. Открытые ручные проверки перечислены в отчёте. [Отчёт Phase 5.2B](docs/architecture/phase-5-2-report.md#phase-52b-ручная-проверка) · [Проверка на macOS](docs/development/native-body-manual-test.md).
+
 ## Что есть в проекте
 
 | Путь                                                 | Содержание                                                                                                                          |

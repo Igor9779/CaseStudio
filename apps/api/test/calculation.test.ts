@@ -313,6 +313,90 @@ describe("real loopback and Python", () => {
     expect(response.status).toBe(409);
     expect(await response.json()).toMatchObject({ error: { code: "build.calculation" } });
   }, 20000);
+
+  it(
+    "imports a bound native failure report and rejects foreign, stale or altered evidence",
+    async () => {
+      const job = await getNominalJob();
+      const intent = {
+        calculationJobId: job.id,
+        calculationRequestSha256: job.requestSha256,
+        resultSha256: job.resultSha256,
+        draftRevision: 5,
+        targetComponents: ["TPU_Case"],
+        acknowledgement: "experimental-preflight-v1",
+      };
+      const prepared = await api.post("/api/builds/prepare", intent);
+      expect(prepared.status).toBe(201);
+      const summary = await prepared.json();
+      expect(Date.parse(summary.expiresAt) - Date.parse(summary.createdAt)).toBeGreaterThanOrEqual(
+        60 * 60 * 1000,
+      );
+      const raw = await (await api.get(`/api/builds/${summary.id}/package`)).text();
+      // The real Python preflight and orchestrator produce diagnostics before any CAD entity exists.
+      const run = spawnSync(
+        config.python,
+        [
+          "-I",
+          "-B",
+          "-c",
+          `
+import json
+import sys
+sys.path[:0] = ["fusion-bridge/CaseStudioFusionBridge", "cad-engine"]
+from bridge.native_executor import execute_native
+from bridge.native_plan import describe
+from bridge.protocol import preflight_and_plan
+
+class Offline:
+    def new_document(self, request_id):
+        raise RuntimeError("Offline test did not create a CAD document.")
+    def runtime_info(self):
+        return {"fusionVersion": "offline-test", "pythonVersion": "offline-test"}
+
+report, manifest, plan = preflight_and_plan(sys.stdin.buffer.read())
+print(json.dumps(execute_native(report, describe(plan, manifest["targetComponents"]), Offline())))
+`,
+        ],
+        { cwd: projectRoot, input: raw, encoding: "utf8", timeout: 20000, maxBuffer: 65536 },
+      );
+      expect(run.status, run.stderr).toBe(0);
+      const checked = validateContract("FusionNativeBodyReport", JSON.parse(run.stdout));
+      if (!checked.ok) throw new Error(JSON.stringify(checked.issues));
+      const report = checked.value;
+      const route = `/api/builds/${summary.id}/result`;
+      const accepted = await api.post(route, report);
+      expect(accepted.status, await accepted.clone().text()).toBe(200);
+      expect(await accepted.json()).toMatchObject({
+        report: {
+          type: "FusionNativeBodyReport",
+          nativeBuild: "failed",
+          nativeBRep: "notRun",
+          production: "blocked",
+          stage: "preparation",
+          result: { status: "failed", components: [], exports: [] },
+        },
+      });
+      const second = await (await api.post("/api/builds/prepare", intent)).json();
+      expect((await api.post(`/api/builds/${second.id}/result`, report)).status).toBe(409);
+      const altered = structuredClone(report);
+      altered.measurements[0]!.expected = 1;
+      expect(await (await api.post(route, altered)).json()).toMatchObject({
+        error: { code: "build.nativeEvidence" },
+      });
+      const stale = structuredClone(report);
+      const older = new Date(Date.parse(report.result.startedAt) - 1000).toISOString();
+      for (const result of [stale.preflight.result, stale.result])
+        result.startedAt = result.finishedAt = older;
+      expect(await (await api.post(route, stale)).json()).toMatchObject({
+        error: { code: "build.reportStale" },
+      });
+      expect(await (await api.post(route, report.preflight)).json()).toMatchObject({
+        report: { type: "FusionNativeBodyReport", nativeBuild: "failed" },
+      });
+    },
+    config.pythonTimeoutMs + 45000,
+  );
 });
 
 describe("runner and bounded job lifecycle", () => {

@@ -34,6 +34,10 @@ class FusionCoordinates:
         """Convert a measured Fusion length back to the plan's millimetres."""
         return finite(value) * 10.0
 
+    @staticmethod
+    def volume_cm(value):
+        return finite(value) * 1000.0
+
     def xy(self, point):
         return tuple(self.length_mm(point[key]) for key in ("x", "y"))
 

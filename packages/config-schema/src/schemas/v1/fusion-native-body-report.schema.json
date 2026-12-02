@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.casestudio.local/v1/fusion-native-body-report.schema.json",
+  "title": "FusionNativeBodyReport",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "FusionNativeBodyReport"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "bridgeVersion": {
+      "const": "1.1.0"
+    },
+    "executorVersion": {
+      "const": "1.0.0"
+    },
+    "mode": {
+      "const": "nativeBodyPrototype"
+    },
+    "preflight": {
+      "$ref": "https://schemas.casestudio.local/v1/fusion-bridge-report.schema.json"
+    },
+    "nativeBuild": {
+      "enum": ["bodyBuilt", "bodyBuiltUnverified", "failed"]
+    },
+    "nativeBRep": {
+      "enum": ["pass", "fail", "notRun", "inconclusive"]
+    },
+    "production": {
+      "const": "blocked"
+    },
+    "component": {
+      "const": "TPU_Case"
+    },
+    "stage": {
+      "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "fusionVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "pythonVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      },
+      "required": ["fusionVersion", "pythonVersion"],
+      "additionalProperties": false
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FusionNativeOperation"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FusionNativeMeasurement"
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FusionNativeCheck"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "result": {
+      "$ref": "https://schemas.casestudio.local/v1/build-result.schema.json"
+    }
+  },
+  "required": [
+    "type",
+    "schemaVersion",
+    "bridgeVersion",
+    "executorVersion",
+    "mode",
+    "preflight",
+    "nativeBuild",
+    "nativeBRep",
+    "production",
+    "component",
+    "stage",
+    "runtime",
+    "operations",
+    "measurements",
+    "checks",
+    "result"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "FusionNativeOperation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "status": {
+          "enum": ["completed", "failed", "skipped", "blocked"]
+        },
+        "blockedBy": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        }
+      },
+      "required": ["id", "status", "blockedBy"],
+      "additionalProperties": false
+    },
+    "FusionNativeMeasurement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "unit": {
+          "enum": ["mm", "mm3"]
+        },
+        "expected": {
+          "type": ["number", "null"]
+        },
+        "actual": {
+          "type": ["number", "null"]
+        },
+        "deviation": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "tolerance": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "toleranceSource": {
+          "enum": ["native-body-prototype.dimension.v1", null]
+        },
+        "status": {
+          "enum": ["pass", "fail", "measured", "notRun"]
+        }
+      },
+      "required": [
+        "id",
+        "unit",
+        "expected",
+        "actual",
+        "deviation",
+        "tolerance",
+        "toleranceSource",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "FusionNativeCheck": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://schemas.casestudio.local/v1/common.schema.json#/$defs/Identifier"
+        },
+        "status": {
+          "enum": ["pass", "fail", "notRun", "inconclusive"]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        }
+      },
+      "required": ["id", "status", "detail"],
+      "additionalProperties": false
+    }
+  }
+}

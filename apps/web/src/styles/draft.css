@@ -302,3 +302,8 @@
 .fusion-build-result h3 {
   font-weight: 650;
 }
+
+.fusion-measurements {
+  max-width: 100%;
+  overflow-x: auto;
+}

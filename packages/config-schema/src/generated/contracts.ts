@@ -14,6 +14,7 @@ export type ContractDocument =
   | ExportArtifact
   | FusionBridgeReport
   | FusionBuildPackage
+  | FusionNativeBodyReport
   | GeometryCalculationRequest
   | GeometryLibraryManifest
   | GeometryPlanDiagnostics
@@ -742,6 +743,85 @@ export interface FusionBuildManifest {
 export interface FusionPackageFile {
   bytes: number;
   sha256: Sha256;
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionNativeBodyReport".
+ */
+export interface FusionNativeBodyReport {
+  type: "FusionNativeBodyReport";
+  schemaVersion: "1.0.0";
+  bridgeVersion: "1.1.0";
+  executorVersion: "1.0.0";
+  mode: "nativeBodyPrototype";
+  preflight: FusionBridgeReport;
+  nativeBuild: "bodyBuilt" | "bodyBuiltUnverified" | "failed";
+  nativeBRep: "pass" | "fail" | "notRun" | "inconclusive";
+  production: "blocked";
+  component: "TPU_Case";
+  stage: Identifier;
+  runtime: {
+    fusionVersion: string;
+    pythonVersion: string;
+  };
+  /**
+   * @minItems 1
+   * @maxItems 256
+   */
+  operations: [FusionNativeOperation, ...FusionNativeOperation[]];
+  /**
+   * @minItems 1
+   * @maxItems 64
+   */
+  measurements: [FusionNativeMeasurement, ...FusionNativeMeasurement[]];
+  /**
+   * @minItems 5
+   * @maxItems 5
+   */
+  checks: [
+    FusionNativeCheck,
+    FusionNativeCheck,
+    FusionNativeCheck,
+    FusionNativeCheck,
+    FusionNativeCheck,
+  ];
+  result: BuildResult;
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionNativeOperation".
+ */
+export interface FusionNativeOperation {
+  id: Identifier;
+  status: "completed" | "failed" | "skipped" | "blocked";
+  /**
+   * @minItems 0
+   * @maxItems 256
+   */
+  blockedBy: Identifier[];
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionNativeMeasurement".
+ */
+export interface FusionNativeMeasurement {
+  id: Identifier;
+  unit: "mm" | "mm3";
+  expected: number | null;
+  actual: number | null;
+  deviation: number | null;
+  tolerance: number | null;
+  toleranceSource: "native-body-prototype.dimension.v1" | null;
+  status: "pass" | "fail" | "measured" | "notRun";
+}
+/**
+ * This interface was referenced by `ContractTypeIndex`'s JSON-Schema
+ * via the `definition` "FusionNativeCheck".
+ */
+export interface FusionNativeCheck {
+  id: Identifier;
+  status: "pass" | "fail" | "notRun" | "inconclusive";
+  detail: string;
 }
 /**
  * This interface was referenced by `ContractTypeIndex`'s JSON-Schema

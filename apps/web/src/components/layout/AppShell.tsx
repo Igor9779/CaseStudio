@@ -36,6 +36,7 @@ import { GlobalSearch } from "../engineering/GlobalSearch";
 import { DraftToolbar } from "../engineering/DraftToolbar";
 import { createDraftPolicy } from "../../domain/configuration-draft";
 import { useEngineeringDraft } from "../../stores/engineering-draft";
+import { isCurrentFusionBuild, useFusionBuilds } from "../../stores/fusion-builds";
 import { isLiveService } from "../../services/http-calculation";
 import {
   useLiveCalculation,
@@ -281,7 +282,9 @@ function Navigation({ onClose }: { onClose: () => void }) {
 }
 
 function Inspector() {
-  const { plan, source } = useWorkspacePlan();
+  const workspace = useWorkspacePlan();
+  const { plan, source } = workspace;
+  const build = useFusionBuilds((state) => state.last);
   const library = useConfiguration((state) => state.library);
   const calculation = useConfiguration((state) => state.calculation);
   const changed = useConfiguration(selectDraftChanged);
@@ -291,6 +294,9 @@ function Inspector() {
     ? measurements(plan, ["body.width", "body.height", "body.backThickness", "body.wallThickness"])
     : [];
   const readiness = plan?.readiness;
+  const imported = isCurrentFusionBuild(build, workspace) ? build.report : null;
+  const bodyBRep =
+    findingStatus[imported?.type === "FusionNativeBodyReport" ? imported.nativeBRep : "notRun"];
   const findingRows = [
     "keepout.dielectricThickness",
     "optics.flash.rear-flash",
@@ -370,6 +376,12 @@ function Inspector() {
                 <Badge tone={readinessStatus[readiness.geometry].tone}>
                   {readinessStatus[readiness.geometry].label}
                 </Badge>
+              </dd>
+            </div>
+            <div>
+              <dt>TPU base body BRep</dt>
+              <dd>
+                <Badge tone={bodyBRep.tone}>{bodyBRep.label}</Badge>
               </dd>
             </div>
             {findingRows.map(({ result, evidence }) => {

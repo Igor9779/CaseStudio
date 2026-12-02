@@ -1,6 +1,7 @@
 import type {
   FusionBridgeReport,
   FusionBuildManifest,
+  FusionNativeBodyReport,
   FusionPhysicalTarget,
   GeometryPlan,
 } from "@case-studio/config-schema";
@@ -14,6 +15,12 @@ export const physicalTargets: readonly FusionPhysicalTarget[] = ["TPU_Case", "Ca
 export const buildIdPattern = /^build\.[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 export const calculationIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 export const sha256Pattern = /^[0-9a-f]{64}$/;
+
+export type FusionImportedReport = FusionBridgeReport | FusionNativeBodyReport;
+
+export function preflightOf(report: FusionImportedReport): FusionBridgeReport {
+  return report.type === "FusionNativeBodyReport" ? report.preflight : report;
+}
 
 export function availableFusionTargets(plan: GeometryPlan) {
   return physicalTargets.filter((id) =>
@@ -64,5 +71,5 @@ export interface FusionBuildSummary {
   createdAt: string;
   expiresAt: string;
   packageBytes: number;
-  report: FusionBridgeReport | null;
+  report: FusionImportedReport | null;
 }

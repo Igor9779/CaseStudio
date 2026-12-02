@@ -61,9 +61,13 @@ describe("canonical schemas and shared Python fixtures", () => {
   it("registers every Draft 2020-12 schema, including the shared definitions", () => {
     expect(fixtures.synthetic).toBe(true);
     const ajv = new Ajv2020({ strict: true });
-    expect(Object.keys(schemaDocuments)).toHaveLength(20);
+    expect(Object.keys(schemaDocuments)).toHaveLength(21);
     expect(Object.keys(schemaDocuments)).toEqual(
-      expect.arrayContaining(["FusionBuildPackage", "FusionBridgeReport"]),
+      expect.arrayContaining([
+        "FusionBuildPackage",
+        "FusionBridgeReport",
+        "FusionNativeBodyReport",
+      ]),
     );
     for (const schema of Object.values(schemaDocuments)) {
       expect(schema.$schema).toBe("https://json-schema.org/draft/2020-12/schema");

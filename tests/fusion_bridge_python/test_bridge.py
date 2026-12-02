@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 from math import pi
+from functools import lru_cache
 import sys
 import unittest
 
@@ -49,6 +50,13 @@ def run(package):
     return preflight(json.dumps(package).encode())
 
 
+@lru_cache(maxsize=1)
+def real_case():
+    request = json.loads((ROOT / "docs/architecture/examples/geometry-request.json").read_text())
+    request["exportIntent"] = [{"format": "json", "targetRole": "assembly"}]
+    return request, calculate_geometry_plan(request)
+
+
 class Coordinates(unittest.TestCase):
     def test_lengths_axes_and_rear_depth(self):
         adapter = FusionCoordinates()
@@ -83,9 +91,7 @@ class Coordinates(unittest.TestCase):
 class RealPlanPreflight(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.request = json.loads((ROOT / "docs/architecture/examples/geometry-request.json").read_text())
-        cls.request["exportIntent"] = [{"format": "json", "targetRole": "assembly"}]
-        cls.plan = calculate_geometry_plan(cls.request)
+        cls.request, cls.plan = real_case()
         cls.package = package_for(cls.request, cls.plan)
 
     def test_contracts_and_all_operation_types(self):

@@ -1,14 +1,33 @@
 import { create } from "zustand";
-import type { FusionBridgeReport } from "@case-studio/config-schema";
-import type { FusionBuildSummary, PrepareFusionBuild } from "@case-studio/shared/fusion-build";
+import type {
+  FusionBuildSummary,
+  FusionImportedReport,
+  PrepareFusionBuild,
+} from "@case-studio/shared/fusion-build";
 import { prepareBuild, importBuildResult } from "../services/fusion-builds";
+import type { useWorkspacePlan } from "./live-calculation";
+
+export function isCurrentFusionBuild(
+  entry: FusionBuildSummary | null,
+  { plan, source, result }: ReturnType<typeof useWorkspacePlan>,
+): entry is FusionBuildSummary {
+  return (
+    entry !== null &&
+    source === "current" &&
+    result !== null &&
+    entry.manifest.calculationJobId === result.job.id &&
+    entry.manifest.calculationRequestSha256 === result.job.requestSha256 &&
+    entry.manifest.draftRevision === result.revision &&
+    entry.manifest.geometryPlanRef.resultSha256 === plan?.identity.resultSha256
+  );
+}
 
 interface FusionBuildState {
   last: FusionBuildSummary | null;
   phase: "idle" | "preparing" | "importing";
   issue: string | null;
   prepare(intent: PrepareFusionBuild): Promise<void>;
-  importReport(entry: FusionBuildSummary, report: FusionBridgeReport): Promise<void>;
+  importReport(entry: FusionBuildSummary, report: FusionImportedReport): Promise<void>;
 }
 
 const message = (error: unknown) =>

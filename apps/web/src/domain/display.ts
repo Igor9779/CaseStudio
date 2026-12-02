@@ -101,7 +101,7 @@ export const findingLabels: Partial<Record<string, string>> = {
   "optics.flash.rear-flash": "Flash envelope",
   "optics.lens.rear-camera-1": "Camera 1 field of view",
   "optics.lens.rear-camera-2": "Camera 2 field of view",
-  "verification.brep": "Native BRep",
+  "verification.brep": "Full case BRep",
   "verification.fit": "Physical fit",
   "verification.rf": "RF validation",
   "thickness.normal": "Spatial thickness",

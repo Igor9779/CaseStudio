@@ -163,7 +163,7 @@ def iso_now():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
-def preflight(raw):
+def preflight_and_plan(raw):
     started = iso_now()
     try:
         manifest, request, plan = read_package(raw)
@@ -178,7 +178,7 @@ def preflight(raw):
     except (ValueError, RecursionError, OverflowError) as error:
         raise PreflightError("package.invalid", "The package cannot be verified in the canonical coordinate or JSON model.") from error
     not_run = ("mathematics", "nativeBRep", "physicalFit", "export")
-    return contract("FusionBridgeReport", {
+    report = contract("FusionBridgeReport", {
         "type": "FusionBridgeReport", "schemaVersion": VERSION, "bridgeVersion": VERSION,
         "manifestSha256": digest(manifest), "geometryPlanRef": pin, "preflight": "pass",
         "nativeBuild": "notRun", "operations": operations,
@@ -196,3 +196,9 @@ def preflight(raw):
             }],
         },
     })
+    return report, manifest, plan
+
+
+def preflight(raw):
+    report, _, _ = preflight_and_plan(raw)
+    return report
