@@ -14,4 +14,6 @@
 
 Отчёт содержит `expected`, `actual`, `unit`, `deviation`, `tolerance`, `toleranceSource` и статус для каждой величины. Первичные измерения сравниваются с промежуточным корпусом перед вырезами. При нарушении проверенного допуска результат имеет `failed`. Если тело построено и наблюдения неполны, фиксируется `bodyBuiltUnverified`. Для успешных первичных проверок используется `bodyBuilt` с общим статусом BuildResult `partial`.
 
+В Phase 5.2B все 22 линейных сравнения каждого отчёта A–D прошли. Внешние габариты и зазоры XY зафиксированы по нативным BRep-отчётам. Пользователь отдельно замерил стенку и панель в Fusion. Продольные и поперечные сечения подтвердили видимую открытую полость и непрерывность панели. Точные смещения плоскостей доступны на снимках A. Для B–D снимки подтверждают вид сечения, численные смещения независимо не подтверждены. Full Case BRep остаётся `notRun`, а `native.transitions` — `inconclusive`. [Ручные и автоматические результаты](phase-5-2-report.md#phase-52b-ручная-проверка).
+
 [Политика допусков](geometry-tolerance-policy.md) · [BRepShell](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_BRepShell.htm) · [Измерительный луч Fusion](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_Component_findBRepUsingRay.htm).
